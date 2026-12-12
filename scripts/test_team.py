@@ -7,6 +7,8 @@ import contextlib
 import io
 import itertools
 import sys
+import urllib.error
+import urllib.request
 
 import linear_team as lt
 import model
@@ -17,6 +19,9 @@ TPL = M["team"]["template"]["key"]
 
 class FakeLinear(lt.Api):
     """Just enough of Linear to create a team and bring it into line."""
+
+    refuse = ()            # mutations Linear declines, answering success: false
+    sla_error = None       # an error to raise when the SLA rules are read
 
     def __init__(self, sla_readable=True):
         self.ids = itertools.count(1)
@@ -51,6 +56,8 @@ class FakeLinear(lt.Api):
         return self.label_list
 
     def sla_rules(self, team_id):
+        if self.sla_error:
+            raise self.sla_error
         return self.rules if self.sla_readable else None
 
     def user_id(self, email):
@@ -58,6 +65,8 @@ class FakeLinear(lt.Api):
 
     def mutate(self, name, v):
         self.calls.append(name)
+        if name in self.refuse:
+            return {"success": False}
         i = v.get("input", {})
         if name == "teamCreate":
             unknown = set(i) - {"name", "key", "cycleDuration", "cycleStartDay", "cycleCooldownTime"} - lt.CREATE_FIELDS
@@ -191,6 +200,132 @@ def t_unreadable_sla_rules_are_a_finding():
     api = FakeLinear(sla_readable=False)
     api.new_team("PAY")
     assert any("couldn't be read" in g.message for g in lt.check_all(api, M, ["PAY"])["PAY"])
+
+
+def t_a_refused_change_is_not_called_fixed():
+    api = FakeLinear()
+    api.new_team("PAY")
+    api.refuse = ("teamUpdate",)
+    code, out = run(api, "align", "PAY", "--apply")
+    assert code == 2 and "fixed" not in out and "did not carry out teamUpdate" in out, out
+    api = FakeLinear()
+    api.refuse = ("teamCreate",)
+    code, out = run(api, "new", "--name", "Payments", "--key", "PAY", "--apply")
+    assert code == 2 and "created" not in out, out
+
+
+def t_sla_rule_must_really_cover_the_kind():
+    rule = lambda name, conditions=None: {"name": name, "conditions": conditions or {}}
+    assert not lt.covers(rule("Unsupported regions"), "support", "L1")
+    assert lt.covers(rule("Customer support"), "support", "L1")
+    assert lt.covers(rule("P1", {"labels": {"in": ["L1"]}}), "support", "L1")
+    assert not lt.covers(rule("Support", {"labels": {"nin": ["L1"]}}), "support", "L1")
+    assert not lt.covers(rule("Everything else", {"not": {"labels": ["L1"]}}), "support", "L1")
+    assert lt.covers(rule("Support"), "support", None)
+
+
+def t_sla_read_failure_is_not_blamed_on_the_plan():
+    api = FakeLinear()
+    api.new_team("PAY")
+    api.sla_error = lt.LinearError("slow down", "ratelimited")
+    code, out = run(api, "check", "PAY")
+    assert code == 2 and "slow down" in out and "plan" not in out, out
+
+
+def t_real_api_sorts_sla_errors():
+    class Stub(lt.Api):
+        def __init__(self, err):
+            self.err = err
+
+        def gql(self, q, variables=None):
+            raise self.err
+    assert Stub(lt.LinearError("no", "feature not accessible")).sla_rules("t") is None
+    assert Stub(lt.LinearError("no", "Forbidden")).sla_rules("t") is None
+    try:
+        Stub(lt.LinearError("slow down", "ratelimited")).sla_rules("t")
+        raise AssertionError("a rate limit was swallowed")
+    except lt.LinearError:
+        pass
+
+
+def t_network_failure_is_a_plain_message():
+    import os
+    real, os.environ["LINEAR_API_KEY"] = urllib.request.urlopen, "x"
+
+    def answer(body):
+        return lambda *a, **k: contextlib.closing(io.BytesIO(body))
+    try:
+        for fake, expect in [
+            (lambda *a, **k: (_ for _ in ()).throw(urllib.error.URLError("no route")), "couldn't reach Linear"),
+            (lambda *a, **k: (_ for _ in ()).throw(TimeoutError("timed out")), "couldn't reach Linear"),
+            (answer(b"<html>"), "wasn't JSON"),
+            (answer(b"{}"), "no data"),
+            (answer(b'{"errors": [{"message": "Query too complex"}]}'), "Query too complex"),
+        ]:
+            urllib.request.urlopen = fake
+            try:
+                lt.Api().gql("query { viewer { id } }")
+                raise AssertionError(f"no error for {expect}")
+            except lt.LinearError as err:
+                assert expect in str(err), err
+    finally:
+        urllib.request.urlopen = real
+        del os.environ["LINEAR_API_KEY"]
+
+
+def t_labels_match_whatever_their_case():
+    api = FakeLinear()
+    run(api, "new", "--name", "Payments", "--key", "PAY", "--apply")
+    before = len(api.label_list)
+    for lb in api.label_list:
+        if lb["isGroup"]:
+            lb["name"] = lb["name"].capitalize()
+        elif lb["parent"]:
+            lb["parent"]["name"] = lb["parent"]["name"].capitalize()
+    run(api, "align", "PAY", "--apply")
+    assert len(api.label_list) == before and checks(api, "PAY") == ["duty", "sla"]
+
+
+def t_a_label_in_the_way_is_left_to_a_person():
+    api = FakeLinear()
+    api.label_list.append({"id": "x1", "name": "bau", "isGroup": False, "parent": None, "team": None})
+    api.label_list.append({"id": "x2", "name": "type", "isGroup": True, "parent": None, "team": None})
+    api.label_list.append({"id": "x3", "name": "Bug", "isGroup": False, "parent": None, "team": None})
+    api.label_list.append({"id": "x4", "name": "spike", "isGroup": False, "parent": None, "team": {"id": "t"}})
+    code, out = run(api, "new", "--name", "Payments", "--key", "PAY", "--apply")
+    assert code == 1, out                              # it finishes, and lists what is left
+    assert "isn't a group" in out and "outside the type/ group" in out and "belongs to one team" in out, out
+    created = [l["name"] for l in api.label_list if l["id"].startswith("id-")]
+    assert "bau" not in created and "bug" not in created and "spike" not in created, created
+
+
+def t_missing_description_file_is_a_finding():
+    api = FakeLinear()
+    run(api, "new", "--name", "Payments", "--key", "PAY", "--apply")
+    api.team_list[0]["templates"]["nodes"] = []
+    bau = {**M["bau"], "incident": {**M["bau"]["incident"], "template": {"description": "template-nope"}}}
+    gaps = lt.check_all(api, {**M, "bau": bau}, ["PAY"])["PAY"]
+    assert any("template-nope.md doesn't exist" in g.message and g.action is None for g in gaps)
+
+
+def t_align_reports_what_is_really_left():
+    api = FakeLinear()
+    api.new_team("PAY")
+    real, passes = lt.apply, []
+    lt.apply = lambda a, gaps: passes.append(1) or real(a, gaps) or 1      # every pass claims progress
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            gaps = lt.align(api, "PAY", M, write=True)
+    finally:
+        lt.apply = real
+    assert len(passes) == 6 and sorted({g.check for g in gaps}) == ["duty", "sla"], (passes, gaps)
+
+
+def t_template_command_gives_no_circular_hint():
+    _, out = run(FakeLinear(), "template", "--apply")
+    assert "run `task team:template" not in out, out
+    _, out = run(FakeLinear(), "new", "--name", "Payments", "--key", "PAY")
+    assert "run `task team:template" in out, out
 
 
 def t_unknown_team_is_an_error():

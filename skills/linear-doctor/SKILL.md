@@ -26,7 +26,8 @@ The [five hard rules](https://hungovercoders.github.io/linear-work-management/ha
 1. **Initiatives declare Key Results.** The description names measurable KRs with targets.
 2. **Projects name a KR + delta**, once past discovery (`Planned` onward).
 3. **Every issue is classified**: in a project or exactly one `bau/*` label. Flag
-   *unclassified* (neither) and *both*.
+   *unclassified* (neither) and *both*. A sub-issue with neither is classified by its parent,
+   so check the parent before flagging it.
 4. **Single named owner.** Initiatives have an owner, projects a lead.
 5. **Time-bounds.** Active initiatives have a target date; `Planned`-plus projects have a start
    and target-end.
@@ -56,6 +57,9 @@ Plus the operational layer:
 - Pre-model workspaces: if the taxonomy groups don't exist yet, report *that* (rule 3 is
   unsatisfiable until they do) instead of listing every issue.
 - Slack connections aren't API-visible, so note them as unverified.
+- Team setup: whether each team matches the template team (Triage, cycles, parents closing
+  with their last sub-issue, the BAU templates, SLA rules) is checked by the headless script
+  and by `task team:check`. This skill can't read those settings, so say so.
 - Languishing is a proxy: Linear stores no entered-state timestamp outside per-issue history,
   so the check reads last activity instead. Any touch resets it, meaning it understates the
   true wait and every finding is real. It also matches the shared state *names*, which is safe

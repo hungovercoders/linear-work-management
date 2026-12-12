@@ -42,7 +42,7 @@ nearest its decision-clock limit.
 | Outcome | Do this |
 |---|---|
 | Accept into a project | Set the **project** + a **`type/*`**, drop the `bau/*`; it's planned work now. Shape the body with a [`linear-issue`](../linear-issue/SKILL.md) template if it needs one. |
-| Accept as BAU | Keep the **one `bau/*`** label, **no project**; set priority; leave it in the workflow. |
+| Accept as BAU | Keep the **one `bau/*`** label, **no project**; set priority; leave it in the workflow. If it will take more than one release, it becomes a parent, with a sub-issue for each. |
 | Redirect | **Move it to the right team** (change `team`) — it moves to that team's Triage. |
 | Merge | **Mark duplicate of** / merge into the existing issue (`duplicateOf`). |
 | Decline | **Cancel** it with a reason. |

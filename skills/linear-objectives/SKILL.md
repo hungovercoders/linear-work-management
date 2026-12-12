@@ -27,6 +27,9 @@ link new ones.
   (committed) or a stretch (measured).
 - Each Key Result names where its evidence comes from.
 - No objective for keeping the lights on. That is BAU, and its SLAs measure it.
+- The whole team chose them. For each decision, everyone writes an answer alone or in twos,
+  each group reads theirs out, then the team agrees one list.
+- The projects that follow are spread across the team, so that everyone leads one.
 
 ## Flow
 
@@ -43,7 +46,7 @@ link new ones.
 5. Sleep on it. Suggest confirming the next day. Objectives often look different then.
 6. First hypotheses. For each objective, ask what the team believes would move a Key
    Result. Each hypothesis becomes a project in `Idea`, with a lead and a line on what it
-   explores.
+   explores. Ask who will lead each, and prefer someone who isn't leading one already.
 7. Write them up. Fill [`template.md`](template.md) once for the quarter. Give the team an
    initiative description for each objective (why it matters, the Key Results, what's out of
    scope) to create in Linear with the team as lead team.

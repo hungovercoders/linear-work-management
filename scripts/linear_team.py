@@ -24,6 +24,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 import urllib.error
 import urllib.request
@@ -38,16 +39,18 @@ STATE_COLOUR = {"triage": "#FC7840", "backlog": "#bec2c8", "unstarted": "#e2e2e2
 
 TEAM_FIELDS = """id key name triageEnabled requirePriorityToLeaveTriage cyclesEnabled cycleDuration
   autoCloseParentIssues
-  states(first: 100) { nodes { id name type position } }
-  templates(first: 100) { nodes { id name type templateData } }
+  states(first: 50) { nodes { id name type position } }
+  templates(first: 50) { nodes { id name type templateData } }
   triageResponsibility { id }
   members(first: 1) { nodes { id } }"""
 
-Q_TEAMS = "query($after: String) { teams(first: 50, after: $after) { nodes { %s } pageInfo { hasNextPage endCursor } } }" % TEAM_FIELDS
+# Linear scores a query by multiplying each list by its page size and refuses a large one,
+# so teams are read a few at a time.
+Q_TEAMS = "query($after: String) { teams(first: 10, after: $after) { nodes { %s } pageInfo { hasNextPage endCursor } } }" % TEAM_FIELDS
 Q_LABELS = """query($after: String) { issueLabels(first: 100, after: $after) {
   nodes { id name isGroup parent { name } team { id } } pageInfo { hasNextPage endCursor } } }"""
 Q_SLA = "query($team: String!) { slaConfigurations(teamId: $team) { id name removesSla conditions } }"
-Q_USER = "query($email: String!) { users(filter: { email: { eq: $email } }) { nodes { id } } }"
+Q_USER = "query($email: String!) { users(filter: { email: { eqIgnoreCase: $email } }) { nodes { id } } }"
 
 MUTATIONS = {
     "teamCreate": "mutation($input: TeamCreateInput!, $copy: String) { teamCreate(input: $input, copySettingsFromTeamId: $copy) { success team { id key } } }",
@@ -68,7 +71,16 @@ CREATE_FIELDS = {"triageEnabled", "requirePriorityToLeaveTriage", "cyclesEnabled
 
 
 class LinearError(Exception):
-    pass
+    """Linear refused or couldn't be reached. `kind` is Linear's own name for the error."""
+
+    def __init__(self, message: str, kind: str = ""):
+        super().__init__(message)
+        self.kind = kind.lower()
+
+
+# Linear's error types that mean "you may not read this", as opposed to "try again".
+NOT_ALLOWED = ("forbidden", "feature not accessible", "feature_not_accessible", "authorization")
+NEGATION = re.compile(r"^(nin|neq|not|notin|notcontains|none|exclude[a-z]*|except)$", re.IGNORECASE)
 
 
 @dataclass
@@ -90,15 +102,25 @@ class Api:
             API, data=json.dumps({"query": q, "variables": variables or {}}).encode(),
             headers={"Authorization": key, "Content-Type": "application/json"})
         try:
-            with urllib.request.urlopen(req) as resp:
+            with urllib.request.urlopen(req, timeout=60) as resp:
                 payload = json.load(resp)
         except urllib.error.HTTPError as err:
             try:
                 payload = json.load(err)
             except ValueError:
-                raise LinearError(f"Linear answered {err.code}") from err
+                raise LinearError(f"Linear answered {err.code}", "ratelimited" if err.code == 429 else "") from err
+        except (urllib.error.URLError, OSError) as err:
+            raise LinearError(f"couldn't reach Linear ({getattr(err, 'reason', err)})") from err
+        except ValueError as err:
+            raise LinearError("Linear's answer wasn't JSON") from err
+        if not isinstance(payload, dict):
+            raise LinearError("Linear's answer wasn't a JSON object")
         if payload.get("errors"):
-            raise LinearError(payload["errors"][0]["message"])
+            first = payload["errors"][0]
+            ext = first.get("extensions") or {}
+            raise LinearError(first.get("message", "unknown error"), f"{ext.get('type', '')} {ext.get('code', '')}")
+        if not isinstance(payload.get("data"), dict):
+            raise LinearError("Linear's answer had no data in it")
         return payload["data"]
 
     def _pages(self, q: str, root: str) -> list[dict]:
@@ -117,11 +139,17 @@ class Api:
         return self._pages(Q_LABELS, "issueLabels")
 
     def sla_rules(self, team_id: str) -> list[dict] | None:
-        """The SLA rules that could apply to a team, or None if they can't be read."""
+        """The SLA rules that could apply to a team, or None if this key may not read them.
+
+        Any other failure (a rate limit, a server error) is raised, so it isn't mistaken
+        for a plan without SLAs.
+        """
         try:
             return self.gql(Q_SLA, {"team": team_id})["slaConfigurations"]
-        except LinearError:
-            return None
+        except LinearError as err:
+            if any(word in err.kind for word in NOT_ALLOWED):
+                return None
+            raise
 
     def user_id(self, email: str) -> str | None:
         nodes = self.gql(Q_USER, {"email": email})["users"]["nodes"]
@@ -131,17 +159,65 @@ class Api:
         return self.gql(MUTATIONS[name], variables)[name]
 
 
+def change(api: Api, name: str, variables: dict) -> None:
+    """Make one change, and stop if Linear says it didn't happen."""
+    result = api.mutate(name, variables)
+    if not (result or {}).get("success"):
+        raise LinearError(f"Linear did not carry out {name}")
+
+
 def label_ids(labels: list[dict]) -> dict[str, str]:
-    """`bau/incident` -> id for workspace labels, and `bau/` -> id for the groups."""
+    """`bau/incident` -> id for workspace labels, and `bau/` -> id for the groups.
+
+    Keys are lower case, because Linear treats `Type` and `type` as the same name.
+    """
     out = {}
     for lb in labels:
         if lb.get("team"):
             continue
         if lb["isGroup"]:
-            out[lb["name"] + "/"] = lb["id"]
+            out[lb["name"].lower() + "/"] = lb["id"]
         elif lb["parent"]:
-            out[f"{lb['parent']['name']}/{lb['name']}"] = lb["id"]
+            out[f"{lb['parent']['name']}/{lb['name']}".lower()] = lb["id"]
     return out
+
+
+def label_in_the_way(labels: list[dict], name: str, group: str | None) -> str | None:
+    """Why a label can't simply be created: one with that name already exists elsewhere."""
+    for lb in labels:
+        if lb["name"].lower() != name.lower():
+            continue
+        if lb.get("team"):
+            return f"a label called {lb['name']} belongs to one team; make it a workspace label"
+        if group is None and not lb["isGroup"]:
+            return f"a label called {lb['name']} exists but isn't a group; make it a label group"
+        if group is not None and (lb["parent"] or {}).get("name", "").lower() != group:
+            return f"a label called {lb['name']} exists outside the {group}/ group; move it into the group"
+    return None
+
+
+def covers(rule: dict, kind: str, label: str | None) -> bool:
+    """Whether an SLA rule applies to one kind of BAU.
+
+    A rule covers a kind if its conditions name the kind's label, other than to exclude it.
+    Failing that, its name must contain the kind as a whole word.
+    """
+    found = []
+
+    def walk(node, negated: bool) -> None:
+        if isinstance(node, dict):
+            for key, value in node.items():
+                walk(value, negated or bool(NEGATION.match(str(key))))
+        elif isinstance(node, list):
+            for value in node:
+                walk(value, negated)
+        elif label and node == label:
+            found.append(negated)
+
+    walk(rule.get("conditions") or {}, False)
+    if found:
+        return not all(found)
+    return re.search(rf"\b{re.escape(kind)}\b", rule["name"], re.IGNORECASE) is not None
 
 
 def template_data(node: dict) -> dict:
@@ -156,7 +232,10 @@ def template_data(node: dict) -> dict:
 
 def description_for(name: str) -> str:
     """An issue description template from the linear-issue skill, without its guidance comment."""
-    text = (model.ROOT / "skills" / "linear-issue" / f"{name}.md").read_text(encoding="utf-8")
+    path = model.ROOT / "skills" / "linear-issue" / f"{name}.md"
+    if not path.exists():
+        raise LinearError(f"docs/model.yml names the description {name}, and skills/linear-issue/{name}.md doesn't exist")
+    text = path.read_text(encoding="utf-8")
     start = text.find("-->")
     return (text[start + 3:] if text.lstrip().startswith("<!--") and start >= 0 else text).strip() + "\n"
 
@@ -202,13 +281,15 @@ def team_gaps(team: dict, labels: list[dict], sla_rules: list[dict] | None, m: d
 
     for group in ("type", "bau"):
         if group + "/" not in ids:
-            gaps.append(Gap("templates", f"the workspace label group {group}/ is missing",
-                            ("issueLabelCreate", {"input": {"name": group, "isGroup": True}})))
+            blocked = label_in_the_way(labels, group, None)
+            gaps.append(Gap("templates", f"the workspace label group {group}/ is missing" + (f": {blocked}" if blocked else ""),
+                            None if blocked else ("issueLabelCreate", {"input": {"name": group, "isGroup": True}})))
             continue
         for value in m["labels"][group]["values"]:
             if f"{group}/{value}" not in ids:
-                gaps.append(Gap("templates", f"the workspace label {group}/{value} is missing",
-                                ("issueLabelCreate", {"input": {"name": value, "parentId": ids[group + "/"]}})))
+                blocked = label_in_the_way(labels, value, group)
+                gaps.append(Gap("templates", f"the workspace label {group}/{value} is missing" + (f": {blocked}" if blocked else ""),
+                                None if blocked else ("issueLabelCreate", {"input": {"name": value, "parentId": ids[group + "/"]}})))
 
     issue_templates = [template_data(t) for t in team["templates"]["nodes"] if t["type"] == "issue"]
     for kind, bau in m["bau"].items():
@@ -220,8 +301,12 @@ def team_gaps(team: dict, labels: list[dict], sla_rules: list[dict] | None, m: d
             gaps.append(Gap("templates", message + " (the label has to exist first)"))
             continue
         tpl = bau.get("template", {})
-        data = {"title": "", "description": description_for(tpl.get("description", "template-action")),
-                "labelIds": [label]}
+        try:
+            body = description_for(tpl.get("description", "template-action"))
+        except LinearError as err:
+            gaps.append(Gap("templates", f"{message}, and it can't be created: {err}"))
+            continue
+        data = {"title": "", "description": body, "labelIds": [label]}
         if tpl.get("priority") in PRIORITY:
             data["priority"] = PRIORITY[tpl["priority"]]
         gaps.append(Gap("templates", message, ("templateCreate", {"input": {
@@ -232,11 +317,9 @@ def team_gaps(team: dict, labels: list[dict], sla_rules: list[dict] | None, m: d
         gaps.append(Gap("sla", "the SLA rules couldn't be read (SLAs need a Business or Enterprise plan, "
                                "and a key that can see the team's settings)"))
     else:
-        setting = [(r["name"].lower(), json.dumps(r.get("conditions") or {})) for r in sla_rules
-                   if not r.get("removesSla")]
+        setting = [r for r in sla_rules if not r.get("removesSla")]
         for kind in m["sla_required"]:
-            label = ids.get(f"bau/{kind}", "\0")
-            if not any(kind in name or label in conditions for name, conditions in setting):
+            if not any(covers(rule, kind, ids.get(f"bau/{kind}")) for rule in setting):
                 gaps.append(Gap("sla", f"no SLA rule covers bau/{kind} (Settings → SLAs; Linear's API can't create one)"))
 
     return [g for g in gaps if g.check not in accepted]
@@ -247,7 +330,7 @@ def apply(api: Api, gaps: list[Gap]) -> int:
     for gap in gaps:
         if gap.action:
             name, variables = gap.action
-            api.mutate(name, variables)
+            change(api, name, variables)
             print(f"  + fixed: {gap.message}")
             done += 1
     return done
@@ -260,14 +343,17 @@ def gaps_for(api: Api, team: dict, m: dict, labels: list[dict] | None = None,
 
 def align(api: Api, key: str, m: dict, duty_user: str | None = None, write: bool = False) -> list[Gap]:
     """Bring one team into line. Returns what is still different afterwards."""
-    for _ in range(4):                      # a label has to exist before a template can set it
+    def current() -> list[Gap]:
         team = next((t for t in api.teams() if t["key"] == key), None)
         if team is None:
             raise LinearError(f"there is no team with the key {key}")
-        gaps = gaps_for(api, team, m, duty_user=duty_user)
+        return gaps_for(api, team, m, duty_user=duty_user)
+
+    for _ in range(6):                      # a group, then its labels, then the templates that set them
+        gaps = current()
         if not write or not apply(api, gaps):
             return gaps
-    return gaps
+    return current()                        # what is really left, after the last pass
 
 
 def create(api: Api, name: str, key: str, m: dict, write: bool) -> bool:
@@ -277,15 +363,19 @@ def create(api: Api, name: str, key: str, m: dict, write: bool) -> bool:
         print(f"{key} already exists, so it will be brought into line.")
         return True
     template = next((t for t in teams if t["key"] == spec["template"]["key"]), None)
-    source = f"copying its settings from {template['name']}" if template else \
-        "from the model file (there is no template team yet: run `task team:template -- --apply`)"
+    if template:
+        source = f"copying its settings from {template['name']}"
+    elif key == spec["template"]["key"]:
+        source = "from the model file"
+    else:
+        source = "from the model file (there is no template team yet: run `task team:template -- --apply`)"
     if not write:
         print(f"Would create the team {name} ({key}), {source}.")
         return False
     settings = {k: v for k, v in spec["settings"].items() if k in CREATE_FIELDS}
     variables = {"input": {"name": name, "key": key, **settings, **spec["defaults"]},
                  "copy": template["id"] if template else None}
-    api.mutate("teamCreate", variables)
+    change(api, "teamCreate", variables)
     print(f"  + created the team {name} ({key}), {source}")
     return True
 
