@@ -94,8 +94,8 @@ An idea you want to explore
 :   A project in `Idea`. It needs a lead and a line on what you're exploring. This is the easiest
     way to start anything.
 
-In Linear: [your inbox](https://linear.app/happydevs/inbox) · [My Issues](https://linear.app/happydevs/my-issues/assigned) ·
-[initiatives](https://linear.app/happydevs/initiatives) · [projects](https://linear.app/happydevs/projects/all)
+In Linear: [your inbox]({{ linear }}/inbox) · [My Issues]({{ linear }}/my-issues/assigned) ·
+[initiatives]({{ linear }}/initiatives) · [projects]({{ linear }}/projects/all)
 
 ## Let the skills do the routine parts
 

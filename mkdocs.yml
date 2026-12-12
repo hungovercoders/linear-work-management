@@ -68,6 +68,10 @@ extra_css:
 plugins:
   - search
 
+# Fills in {{ linear }} and the other Linear placeholders from docs/model.yml.
+hooks:
+  - scripts/mkdocs_hooks.py
+
 nav:
   - Start here:
       - index.md

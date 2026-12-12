@@ -103,6 +103,25 @@ team:
       duty: nobody works in the template team
       members: nobody works in the template team
 
+# Where our Linear workspace lives. A guide page writes {{ linear }}, {{ workspace }},
+# {{ team }} or {{ view: Name }}, and the build fills it in from here. To point the guide at
+# another workspace, change these values and nothing else.
+linear:
+  url: https://linear.app/happydevs   # the workspace's address, with no slash at the end
+  workspace: happydevs                # its name, as it appears in that address
+  team: GRI                           # the team key used in example links and issue ids
+  # The id at the end of each shared view's address. A view with no id here links to the
+  # list of views instead, so a new workspace can leave this empty to begin with.
+  views:
+    Unclassified issues: af5ea30a-d34e-4175-8410-8be8337441f8
+    Project and BAU at once: 82cdb693-867e-455e-83ad-4a6feeb2c4a9
+    Ownerless projects: d07503b5-d1ea-4de2-9090-8b397b9787b0
+    Ownerless initiatives: 3b3f664d-ba6f-41e9-967b-1532aff6724b
+    Undated delivery projects: 5e8e8163-9f0c-4fee-a210-c781f8c92707
+    Violated dependencies: 4c475feb-953d-466e-af97-9dcc29bc2cfc
+    SLA health: c51ef229-df32-4d64-970e-335c369c81ac
+    Delivery ranking: 4f97a6df-2be4-4e8a-b143-181cd18f7585
+
 # What the whole workspace shares. `task workspace:setup` creates what is missing, and the
 # doctor reports it. The label groups above are part of it. See docs/setup.md.
 workspace:

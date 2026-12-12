@@ -43,7 +43,7 @@ def section_of(page: str, heading: str) -> str:
     path = DOCS / page
     if not path.exists():
         raise DeckError(f"{page}: page not found")
-    text = re.sub(r"\A---\n.*?\n---\n", "", path.read_text(encoding="utf-8"), flags=re.DOTALL)
+    text = re.sub(r"\A---\n.*?\n---\n", "", model.expand(path.read_text(encoding="utf-8"), MODEL), flags=re.DOTALL)
     lines = text.split("\n")
     if heading == "intro":
         out = []

@@ -33,6 +33,12 @@ for each kind of BAU, update cadences and the doctor's thresholds. Change a valu
 `task model:check` (and CI) then names any page or skill that still states the old one. The
 doctor reads its labels and thresholds from the same file.
 
+`linear` in the same file holds the workspace's address, its name, an example team key and
+the ids of the shared views. A guide page never writes the workspace address. It writes
+`{{ linear }}/inbox`, `{{ team }}`, `{{ workspace }}` or `{{ view: SLA health }}`, and the
+site build, the slides and `llms.txt` fill those in. `task model:check` fails on a page that
+names the workspace outright.
+
 The file also says who owns the guide and when Linear's own features were last checked
 (`guide`), and which statements are fixed, a default or an example (`standing`).
 `docs/linear-now.md` is the one page for detail that depends on Linear's plans and newest

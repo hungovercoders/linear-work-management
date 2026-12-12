@@ -143,6 +143,6 @@ Set a priority as you decide. It orders the work and can drive the deadline.
     Most arrive without your help. When you do need to write one, the
     [`linear-issue`](../skills/index.md) skill sets the single `bau/*` label and writes the
     description. By hand, create it in the
-    [team's view](https://linear.app/happydevs/team/GRI/all) with one `bau/*` label and no
+    [team's view]({{ linear }}/team/{{ team }}/all) with one `bau/*` label and no
     project, using `template-bug` for a defect, `template-analysis` for a query and
     `template-action` for anything else.
