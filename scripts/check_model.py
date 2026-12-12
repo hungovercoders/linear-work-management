@@ -73,6 +73,11 @@ def main() -> int:
     for field in m["team"]["settings"]:
         if field not in __import__("linear_team").SETTING_CHECK:
             problems.append(f"docs/model.yml: team.settings.{field} has no check in scripts/linear_team.py")
+    for kind, bau in m["bau"].items():
+        name = bau.get("template", {}).get("description", "template-action")
+        if not (ROOT / "skills" / "linear-issue" / f"{name}.md").exists():
+            problems.append(f"docs/model.yml: bau.{kind}.template.description names {name}, "
+                            f"and skills/linear-issue/{name}.md doesn't exist")
     key = m["team"]["template"]["key"]
     need("docs/team-setup.md", f"({key})", "the template team's key")
     need("docs/team-setup.md", "task team:new", "the command that creates a team")
