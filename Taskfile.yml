@@ -49,6 +49,11 @@ tasks:
     cmds:
       - "{{.PY}} scripts/gen_llms.py"
 
+  slides:
+    desc: Build the one-hour slide deck (docs/slides/) from the guide pages named in docs/slides.yml.
+    cmds:
+      - "{{.PY}} scripts/gen_slides.py"
+
   model:check:
     desc: Check the guide and skills agree with docs/model.yml, the one source of the model.
     cmds:
@@ -56,13 +61,13 @@ tasks:
 
   serve:
     desc: Live-preview the docs site locally.
-    deps: [setup, skills:index, diagrams:check, model:check, llms]
+    deps: [setup, skills:index, diagrams:check, model:check, llms, slides]
     cmds:
       - "{{.MKDOCS}} serve"
 
   build:
     desc: Build the static site into ./site (fails on warnings).
-    deps: [setup, skills:index, diagrams:check, model:check, llms]
+    deps: [setup, skills:index, diagrams:check, model:check, llms, slides]
     cmds:
       - "{{.MKDOCS}} build --strict"
 

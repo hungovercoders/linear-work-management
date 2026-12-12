@@ -73,6 +73,7 @@ nav:
       - index.md
       - The five rules: hard-rules.md
       - Worked example: examples.md
+      - Slides: slides.md
   - Guides:
       - Initiatives: initiatives.md
       - Projects: projects.md

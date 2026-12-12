@@ -1,0 +1,170 @@
+# The one-hour deck. Each slide takes its content from a section of a guide page, so the
+# deck changes when the guide does. `task slides` builds docs/slides/deck.html and fails
+# if a page, section or block named here no longer exists.
+#
+#   from     the guide page
+#   section  the heading to take from ("intro" is everything above the first heading)
+#   show     which blocks to take, in page order: p, list, dl, table, note, levels, rules,
+#            cards, flow, need, node. Add :N for the first N (p:1, dl:3).
+#   say      the presenter's note for the slide
+#   minutes  how long to spend. The total must not pass 60.
+
+title: How we use Linear
+subtitle: Linear Ways of Working, in an hour
+
+sections:
+  - name: The idea
+    slides:
+      - title: Why we work this way
+        from: index.md
+        section: intro
+        show: [p:1]
+        minutes: 2
+        say: Open with the problem. Nobody could trace a task back to a reason. Everything in the next hour serves that one line.
+      - title: Three levels of planned work, plus BAU
+        from: index.md
+        section: Three levels of planned work, plus BAU
+        show: [p:1, levels]
+        minutes: 3
+        say: Walk down the levels using the dogadopt example on each card. Stress that BAU is not second-class work.
+      - title: One real chain
+        from: examples.md
+        section: intro
+        show: [levels]
+        minutes: 2
+        say: The same picture with real content. Point people at the worked example page for the full descriptions.
+      - title: The five rules
+        from: index.md
+        section: The five rules
+        show: [p:1, rules]
+        minutes: 4
+        say: These are the only fixed things. Spend most of the time on rules 2 and 3, which are the ones people get wrong.
+
+  - name: Planned work
+    slides:
+      - title: Initiatives
+        from: initiatives.md
+        section: What every initiative needs
+        show: [need]
+        minutes: 3
+        say: An initiative is an outcome and how we measure it. Four things, and no project goes underneath until the Key Results are written.
+      - title: Writing Key Results
+        from: initiatives.md
+        section: Writing Key Results
+        show: [p:1, dl]
+        minutes: 3
+        say: Two kinds. Don't force a number where one doesn't belong. Ask the room for one of each from their own work.
+      - title: "Projects: from idea to done"
+        from: projects.md
+        section: From idea to done
+        show: [p:1, flow]
+        minutes: 3
+        say: Anyone can start a project in Idea. It needs a lead and a line on what it explores, and nothing else.
+      - title: Becoming planned
+        from: projects.md
+        section: Becoming planned
+        show: [p:1, cards, need]
+        minutes: 3
+        say: This is the moment an idea becomes a commitment. Completed means the Key Result moved, however much shipped.
+      - title: Issues
+        from: issues/index.md
+        section: Write it so someone can start
+        show: [p]
+        minutes: 2
+        say: The description is the brief, for a colleague or an agent. If they would have to come and ask, it isn't finished.
+      - title: The states an issue moves through
+        from: issues/index.md
+        section: The states
+        show: [flow, p:1]
+        minutes: 2
+        say: Backlog is a parking place and nobody counts it. Planning is where the team has said yes. Nothing starts before Todo.
+
+  - name: BAU
+    slides:
+      - title: Why BAU exists
+        from: issues/triage.md
+        section: Why BAU exists
+        show: [p:1]
+        minutes: 2
+        say: BAU is the work of keeping promises that never expire. That is how to judge anything that arrives.
+      - title: How work arrives
+        from: issues/triage.md
+        section: How work arrives
+        show: [p:1, list, p:2]
+        minutes: 2
+        say: Each team has an asks channel in Slack. Show the ticket emoji if you can do it live.
+      - title: Five things you can do with an item
+        from: issues/triage.md
+        section: Five things you can do with an item
+        show: [node, cards]
+        minutes: 3
+        say: One person is on duty and decides. Leaving it there is not an option. The small label is the button in Linear.
+      - title: BAU, measured with Linear's SLAs
+        from: team-setup.md
+        section: BAU, measured with Linear's SLAs
+        show: [p:1, table:1]
+        minutes: 3
+        say: One SLA rule for each kind of BAU. The share achieved is the team's standing measure. Ask what the room's incident promise is.
+
+  - name: Teams
+    slides:
+      - title: Where teams fit
+        from: how-teams-work.md
+        section: From initiative down to issue
+        show: [p:1, levels]
+        minutes: 3
+        say: This is where people get confused. A team can lead a project or an initiative, and others still contribute. Only an issue belongs to one team.
+      - title: What every team should have
+        from: team-setup.md
+        section: What every team should have
+        show: [need]
+        minutes: 2
+        say: A starting point, to be changed in the team's own retrospectives.
+      - title: The rhythm
+        from: team-setup.md
+        section: The rhythm
+        show: [table]
+        minutes: 3
+        say: Read across the left-hand column only. The time limits are maximums. Finish sooner if you can.
+
+  - name: Staying on track
+    slides:
+      - title: Who posts what
+        from: communications.md
+        section: Who posts what
+        show: [cards, p:1]
+        minutes: 2
+        say: A skill can draft it. A named person is still responsible for it going out, and for the health it claims.
+      - title: Views that should be empty
+        from: dashboards.md
+        section: Views that should be empty
+        show: [p:1, dl]
+        minutes: 2
+        say: Open one of these live. Anything in it is a conversation to have this week.
+      - title: Where work gets stuck
+        from: flow.md
+        section: What a long wait means
+        show: [dl]
+        minutes: 3
+        say: A long wait in a state names the bottleneck. The numbers are there to start a conversation with evidence.
+
+  - name: Getting going
+    slides:
+      - title: Working with agents
+        from: agents.md
+        section: What an agent may do
+        show: [dl]
+        minutes: 3
+        say: An agent can do much of the work. A person stays accountable. Issues are assigned to people and delegated to agents.
+      - title: Let the skills do the routine parts
+        from: index.md
+        section: Let the skills do the routine parts
+        show: [p]
+        minutes: 2
+        say: Show the skills page. Run linear-team-setup on a real team if there is time.
+      - title: Set a team up this week
+        from: team-setup.md
+        section: Set it up in Linear
+        show: [list]
+        minutes: 3
+        say: This is the ask. Each team owner leaves with these steps. Offer to sit with the first team.
