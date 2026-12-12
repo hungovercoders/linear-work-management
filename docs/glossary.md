@@ -17,7 +17,7 @@ Team
 :   The group that owns a set of issues, with its own Triage, cycles and states. A team can lead projects and initiatives that other teams also work on. An issue belongs to one team only. [Teams](how-teams-work.md)
 
 Template team
-:   A team nobody works in, holding the recommended settings. New teams copy it, and the doctor checks every team against it. [Set up a team](team-setup.md#the-template-team)
+:   The team that owns the ways of working and works to them. It holds the recommended settings, new teams copy it, and the doctor checks every team against it. [Raise something](raise.md) [Set up a team](team-setup.md#the-template-team)
 
 Squad
 :   A team of four to six where every member leads a project. Small enough to follow what everyone's agents are doing, with enough people to cover for each other. [Run a team](team-rhythm.md#squads)

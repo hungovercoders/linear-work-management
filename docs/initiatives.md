@@ -78,7 +78,7 @@ say so in yours.
 
     1. Create an initiative in [Linear]({{ linear }}/initiatives).
     2. Set the owner, status (`Proposed`) and target date in Linear's own fields.
-    3. Paste [`template.md`](https://github.com/hungovercoders/linear-work-management/blob/main/skills/linear-initiative/template.md)
+    3. Paste [`template.md`]({{ repo }}/blob/main/skills/linear-initiative/template.md)
        into the description and fill it in.
     4. Connect the `#initiative-updates` Slack channel.
 

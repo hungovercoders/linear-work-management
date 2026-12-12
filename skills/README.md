@@ -6,7 +6,7 @@ Claude Code plugin and are the executable half of the guide, and every skill has
 companion page in the docs.
 
 Each skill lives in `skills/<name>/` and follows the conventions below. New skills conform to
-these, and `linear-doctor` (GRI-77) maintains them. Skill prose follows the
+these, and `linear-doctor` maintains them. Skill prose follows the
 [writing style](../STYLE.md), checked by `task lint:prose`.
 
 ## Layout

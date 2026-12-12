@@ -20,7 +20,7 @@ import model
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
-SITE = "https://hungovercoders.github.io/linear-work-management/"
+SITE = model.load()["guide"]["site"].rstrip("/") + "/"
 
 
 def nav_pages() -> list[str]:

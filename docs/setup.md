@@ -79,7 +79,8 @@ says what is still open.
 
 #### The template team: [what new teams copy](team-setup.md#the-template-team)
 
-- [ ] The template team exists (`task team:template -- --apply`)
+- [ ] The template team exists, with someone on Triage duty (`task team:template -- --duty you@example.com --apply`)
+- [ ] This repository is linked to the template team in Linear's GitHub settings, so [what people raise](raise.md) arrives in its Triage
 
 #### Issue states: [the shared set](teams.md#issue-states)
 

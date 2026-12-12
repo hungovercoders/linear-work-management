@@ -265,6 +265,11 @@ def main() -> int:
         flag("the guide is due a check",
              f"Linear's features were last checked {age} days ago; {guide['owner']} should read "
              "Linear's changelog, correct docs/linear-now.md and move guide.linear_checked")
+    age = (datetime.now(timezone.utc).date() - guide["practices_reviewed"]).days
+    if age > guide["review_after_days"]:
+        flag("the guide is due a check",
+             f"the practices were last reviewed {age} days ago; {guide['owner']} should go through "
+             "the open issues about the guide with the team, then move guide.practices_reviewed")
 
     # ---- Report -----------------------------------------------------------------------
     print("linear-doctor — reports drift; does not fix.\n")

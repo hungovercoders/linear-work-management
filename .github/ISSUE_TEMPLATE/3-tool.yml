@@ -1,0 +1,25 @@
+name: A skill or script misbehaved
+description: A skill, a task or the doctor did the wrong thing or failed.
+title: "Tool: "
+labels: ["bau/defect"]
+body:
+  - type: input
+    id: which
+    attributes:
+      label: Which skill or task?
+      description: Such as linear-triage, or task team:new.
+    validations:
+      required: true
+  - type: textarea
+    id: did
+    attributes:
+      label: What did you ask for, and what happened?
+      description: Paste the output if there was any. Take out anything private first.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true

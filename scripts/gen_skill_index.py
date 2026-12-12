@@ -55,8 +55,8 @@ def main() -> int:
         "Install them as a Claude Code plugin:",
         "",
         "```text",
-        "/plugin marketplace add hungovercoders/linear-work-management",
-        "/plugin install linear-work-management@linear-work-management",
+        "/plugin marketplace add {{ marketplace }}",
+        "/plugin install {{ plugin }}@{{ plugin }}",
         "```",
         "",
         "They work on your Linear workspace through the Linear MCP server, so connect that first.",
@@ -74,7 +74,7 @@ def main() -> int:
             guide = f"[{label}](../{s['doc']})"
         else:
             guide = "—"
-        src = f"[`{s['name']}`](https://github.com/hungovercoders/linear-work-management/tree/main/{s['dir']})"
+        src = f"[`{s['name']}`]({{{{ repo }}}}/tree/main/{s['dir']})"
         lines.append(f"| {src} | {s['description']} | {guide} |")
 
     lines.append("")

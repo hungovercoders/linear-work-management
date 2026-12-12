@@ -26,12 +26,14 @@ import re
 import sys
 import urllib.request
 
+import model
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SKILLS_DIR = ROOT / "skills"
 MAP_FILE = SKILLS_DIR / ".linear-skills.json"
 API = "https://api.linear.app/graphql"
-GUIDE_BASE = "https://hungovercoders.github.io/linear-work-management"
-TEAM_KEY = os.environ.get("LINEAR_TEAM", "GRI")
+GUIDE_BASE = model.load()["guide"]["site"].rstrip("/")
+TEAM_KEY = os.environ.get("LINEAR_TEAM", model.load()["linear"]["team"])
 
 FRONTMATTER = re.compile(r"^---\s*\n(.*?)\n---\s*\n", re.DOTALL)
 DOC_MARKER = re.compile(r"^<!--\s*doc:\s*(?P<doc>\S+)\s*-->\s*$\n?", re.MULTILINE)

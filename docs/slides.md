@@ -7,9 +7,9 @@ take their facts from these pages, so they say what the pages say.
 
 <div class="lwm-cards" markdown="block">
 
-[<span class="lwm-kicker">First hour</span><b>Linear 101</b><span>For people new to Linear: what you'll see, and what to do in your first week.</span>](https://hungovercoders.github.io/linear-work-management/slides/linear-101.html){ .lwm-card .is-slate }
+[<span class="lwm-kicker">First hour</span><b>Linear 101</b><span>For people new to Linear: what you'll see, and what to do in your first week.</span>]({{ site }}/slides/linear-101.html){ .lwm-card .is-slate }
 
-[<span class="lwm-kicker">Second hour</span><b>How we use Linear</b><span>For people who know the basics: the levels, the five rules, BAU, teams and agents.</span>](https://hungovercoders.github.io/linear-work-management/slides/deck.html){ .lwm-card .is-amber }
+[<span class="lwm-kicker">Second hour</span><b>How we use Linear</b><span>For people who know the basics: the levels, the five rules, BAU, teams and agents.</span>]({{ site }}/slides/deck.html){ .lwm-card .is-amber }
 
 </div>
 
@@ -62,8 +62,8 @@ A diagram
 
 The slide titles, the questions, the requests in each exercise and the presenter's notes
 are written for the talk. Those, the running order and the timings are in
-[`slides-101.yml`](https://github.com/hungovercoders/linear-work-management/blob/main/docs/slides-101.yml)
-and [`slides.yml`](https://github.com/hungovercoders/linear-work-management/blob/main/docs/slides.yml).
+[`slides-101.yml`]({{ repo }}/blob/main/docs/slides-101.yml)
+and [`slides.yml`]({{ repo }}/blob/main/docs/slides.yml).
 If anything a slide names is renamed or removed, or the talk runs past 45 minutes, the build
 fails and says which slide to fix. An exercise answer that isn't a type or a kind of BAU in the model file
 fails it too.

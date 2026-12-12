@@ -68,7 +68,8 @@ extra_css:
 plugins:
   - search
 
-# Fills in {{ linear }} and the other Linear placeholders from docs/model.yml.
+# Fills in {{ linear }}, {{ repo }} and the other placeholders from docs/model.yml, and ends
+# each page with a link that raises an issue about it.
 hooks:
   - scripts/mkdocs_hooks.py
 
@@ -80,6 +81,7 @@ nav:
       - What's fixed and what's yours: whats-fixed.md
       - Worked example: examples.md
       - Slides: slides.md
+      - Raise something: raise.md
   - Guides:
       - Initiatives: initiatives.md
       - Projects: projects.md
@@ -103,3 +105,5 @@ nav:
       - Skills: skills/index.md
       - Glossary: glossary.md
       - Further reading: further-reading.md
+      - What changed: changelog.md
+      - Adopt this guide: adopt.md

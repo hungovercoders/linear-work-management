@@ -1,0 +1,35 @@
+name: We work differently now
+description: A practice has changed, or should. Propose a new default, or a change to a rule.
+title: "Practice: "
+labels: ["practice"]
+body:
+  - type: textarea
+    id: today
+    attributes:
+      label: What does the guide recommend today?
+    validations:
+      required: true
+  - type: textarea
+    id: instead
+    attributes:
+      label: What do you do instead, or want to?
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: What have you seen that says it's better?
+      description: A number, a retrospective, or what went wrong the old way.
+    validations:
+      required: true
+  - type: dropdown
+    id: standing
+    attributes:
+      label: Is it one of the five rules, or a default?
+      description: The guide's "What's fixed and what's yours" page says which is which.
+      options:
+        - A default
+        - One of the five rules
+        - Not sure
+    validations:
+      required: true

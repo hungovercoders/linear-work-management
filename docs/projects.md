@@ -99,7 +99,7 @@ moved, say that.
 
     1. Create a project in [Linear]({{ linear }}/projects/all).
     2. Set the lead and status, plus everything in the list above if it's planned.
-    3. Paste [`template.md`](https://github.com/hungovercoders/linear-work-management/blob/main/skills/linear-project/template.md)
+    3. Paste [`template.md`]({{ repo }}/blob/main/skills/linear-project/template.md)
        into the description and fill it in.
     4. Connect the `#project-updates` Slack channel.
 

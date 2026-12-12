@@ -11,7 +11,7 @@ set up once in [Linear settings]({{ linear }}/settings/integrations).
 ## GitHub
 
 The [GitHub integration](https://linear.app/docs/github-integration) is connected to the
-[hungovercoders](https://github.com/hungovercoders) organisation. For code
+[{{ org }}](https://github.com/{{ org }}) organisation. For code
 work, you never need to move an issue by hand.
 
 1. Copy the branch name from the issue (`Cmd/Ctrl` `Shift` `.`) and create your branch with it.

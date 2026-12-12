@@ -1,0 +1,43 @@
+# Raising something about the guide: the ways in, what it becomes, and how the change ships.
+# Shown on the Raise something page (see `task diagrams`).
+# Three columns, read left to right; each column reads top to bottom.
+...@shared/classes
+
+grid-columns: 3
+grid-gap: 50
+
+in: "Four ways in" {
+  class: band
+  label.near: top-left
+  grid-columns: 1
+  grid-gap: 26
+  slack: "Slack\nthe owning team's asks channel" {class: plain}
+  github: "GitHub\none of three forms" {class: plain}
+  page: "The link at the foot\nof any page" {class: plain}
+  claude: "Claude\nthe feedback skill" {class: plain}
+}
+
+triage: "The owning team's Triage" {
+  class: band
+  label.near: top-left
+  grid-columns: 1
+  grid-gap: 26
+  defect: "Wrong or broken\nbau/defect, with a deadline" {class: bau}
+  query: "Unclear\nbau/query" {class: bau}
+  practice: "We work differently now\nan issue in a project" {class: planned}
+}
+
+ship: "The change ships" {
+  class: band
+  label.near: top-left
+  grid-columns: 1
+  grid-gap: 26
+  model: "model.yml first\nthe checks name what's stale" {class: key}
+  pr: "A pull request\nthe owner merges" {class: gate}
+  log: "What changed\nand a new version" {class: done}
+  model -> pr: {class: to-gate}
+  pr -> log: {class: to-done}
+}
+
+in -> triage: {class: to-bau}
+triage -> ship: {class: to-planned}

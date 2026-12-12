@@ -59,6 +59,16 @@ tasks:
     cmds:
       - "{{.PY}} scripts/check_model.py"
 
+  adopt:
+    desc: Point the guide at your organisation, Linear workspace and team (-- --org O --workspace W --team K [--apply]).
+    cmds:
+      - "{{.PY}} scripts/adopt.py {{.CLI_ARGS}}"
+
+  adopt:check:
+    desc: Check the files that can't read docs/model.yml still agree with it.
+    cmds:
+      - "{{.PY}} scripts/adopt.py --check"
+
   serve:
     desc: Live-preview the docs site locally.
     deps: [setup, skills:index, diagrams:check, model:check, llms, slides]
@@ -72,7 +82,7 @@ tasks:
       - "{{.MKDOCS}} build --strict"
 
   doctor:
-    desc: Audit the Linear workspace against the documented rules (see GRI-77).
+    desc: Audit the Linear workspace against the documented rules.
     cmds:
       - "{{.PY}} scripts/linear_doctor.py"
 
@@ -127,7 +137,7 @@ tasks:
       - "{{.PY}} scripts/prose_lint.py"
 
   deck:
-    desc: Emit a Marp stakeholder deck from live Linear state (see GRI-81).
+    desc: Emit a Marp stakeholder deck from live Linear state.
     cmds:
       - "{{.PY}} scripts/linear_deck.py"
 

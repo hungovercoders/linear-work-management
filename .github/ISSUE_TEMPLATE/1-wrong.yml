@@ -1,0 +1,26 @@
+name: Something in the guide is wrong
+description: A rule, a default or a page says something that is wrong, unclear or out of date.
+title: "Guide: "
+labels: ["bau/defect"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Which page?
+      description: The page's name or its address.
+    validations:
+      required: true
+  - type: textarea
+    id: says
+    attributes:
+      label: What does it say?
+      description: Quote the sentence if you can.
+    validations:
+      required: true
+  - type: textarea
+    id: should
+    attributes:
+      label: What should it say, and why?
+      description: What happened when you followed it, or what Linear does now.
+    validations:
+      required: true

@@ -26,12 +26,15 @@ PLACEHOLDER = re.compile(r"\{\{\s*(\w+)\s*(?::\s*([^}]+?))?\s*\}\}")
 
 
 def expand(text: str, model: dict | None = None) -> str:
-    """Fill in a page's {{ linear }}, {{ workspace }}, {{ team }} and {{ view: Name }}.
+    """Fill in a page's placeholders from docs/model.yml.
 
-    The values are under `linear` in docs/model.yml, so the workspace a guide page links
-    to is set in one place. An unknown placeholder is an error, which catches a typo.
+    {{ linear }}, {{ workspace }}, {{ team }} and {{ view: Name }} come from `linear`, and
+    {{ site }}, {{ repo }}, {{ org }}, {{ plugin }} and {{ marketplace }} from `guide`. So the workspace a page links
+    to, and where the guide itself lives, are each set in one place. An unknown placeholder
+    is an error, which catches a typo.
     """
-    linear = (model or load())["linear"]
+    model = model or load()
+    linear, guide = model["linear"], model["guide"]
     url = linear["url"].rstrip("/")
 
     def fill(m: re.Match) -> str:
@@ -40,6 +43,12 @@ def expand(text: str, model: dict | None = None) -> str:
             return url
         if name in ("workspace", "team") and not arg:
             return str(linear[name])
+        if name in ("site", "repo") and not arg:
+            return guide[name].rstrip("/")
+        if name in ("org", "plugin") and not arg:               # the owner, and the repo's own name
+            return guide["repo"].rstrip("/").split("/")[-2 if name == "org" else -1]
+        if name == "marketplace" and not arg:                  # owner/repo, as `/plugin marketplace add` takes it
+            return "/".join(guide["repo"].rstrip("/").split("/")[-2:])
         if name == "view" and arg:
             view = (linear.get("views") or {}).get(arg)
             return f"{url}/view/{view}" if view else f"{url}/views/issues"

@@ -53,7 +53,7 @@ The type decides which [template](https://linear.app/docs/issue-templates) the d
     1. Create the issue in the [project]({{ linear }}/projects/all).
     2. Set the `type/*` label, the project's `product/*` label, an assignee and a priority.
     3. Paste the matching template from the
-       [`linear-issue` folder](https://github.com/hungovercoders/linear-work-management/tree/main/skills/linear-issue)
+       [`linear-issue` folder]({{ repo }}/tree/main/skills/linear-issue)
        into the description.
 
 Then take it through [Backlog, Planning and

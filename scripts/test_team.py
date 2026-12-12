@@ -165,12 +165,15 @@ def t_unknown_duty_email_stops_before_writing():
     assert code == 2 and not api.calls, out
 
 
-def t_template_team_is_copied_and_exempt():
+def t_template_team_is_copied_and_held_to_the_standard():
     api = FakeLinear()
     run(api, "template", "--apply")
-    assert checks(api, TPL) == ["sla"], checks(api, TPL)      # duty and members are accepted differences
+    assert checks(api, TPL) == ["duty", "sla"], checks(api, TPL)   # it is a working team: no exemptions
     api.team_list[0]["members"]["nodes"] = []
-    assert checks(api, TPL) == ["sla"]
+    assert checks(api, TPL) == ["duty", "members", "sla"], checks(api, TPL)
+    api.team_list[0]["members"]["nodes"] = [{"id": "me"}]
+    run(api, "template", "--apply", "--duty", "known@example.com")
+    assert checks(api, TPL) == ["sla"], checks(api, TPL)
     _, out = run(api, "new", "--name", "Payments", "--key", "PAY", "--apply")
     assert "copying its settings from" in out, out
 
