@@ -40,8 +40,8 @@ Duties move round
     each cycle. Nobody becomes the only person who knows how.
 
 Everyone reviews
-:   With agents doing more of the building, review is where the team's judgement is needed. Review
-    each other's work, including work an agent did for someone else.
+:   Agents do more of the building now, so review is where the team's judgement counts.
+    Review each other's work, including work an agent did for someone else.
 
 Objectives are chosen together
 :   Use the same three steps for each decision in the quarterly sessions. Everyone writes
@@ -63,8 +63,8 @@ likely to reach, and say which ones are must-haves. In this guide a must-have is
 Then use the objectives for every decision about priority. A request that serves none of them is a
 fair "no", and because other teams can see your objectives, they can see why.
 
-
-BAU is measured separately, against [service levels that don't change each quarter](team-setup.md#service-levels).
+The team measures BAU separately, against
+[service levels that stay the same every quarter](team-setup.md#service-levels).
 
 ## The rhythm
 
@@ -83,7 +83,6 @@ BAU is measured separately, against [service levels that don't change each quart
 Linear supports each of these. The cycle review feeds the weekly
 [project update](communications.md). The service level check uses the
 [SLA health and drift views](dashboards.md). Refinement uses the [Flow](flow.md) views.
-
 
 Two [skills](skills/index.md) help here. `linear-objectives` helps choose the quarter's
 objectives, and `linear-service-level-check` runs the weekly check.

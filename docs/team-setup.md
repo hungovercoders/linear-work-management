@@ -76,9 +76,8 @@ say so under `team.differences` in `model.yml`, with the reason. The doctor then
 reporting it, and the choice is on record.
 
 The `linear-team-setup` [skill](skills/index.md) talks an owner through what is still
-missing. The [adoption checklist](setup.md) has the same steps as a list to tick off, along
-with what the whole workspace needs once.
-
+missing. The [adoption checklist](setup.md) has the same steps as a list to tick off, and
+adds what the whole workspace needs once.
 
 ## BAU, measured with Linear's SLAs { #service-levels }
 
