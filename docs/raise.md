@@ -66,7 +66,7 @@ A default
     need to wait: it [records its difference](team-setup.md#staying-set-up) and carries on.
 
 One of the five rules
-:   The team owners together, in the quarterly review. A rule changes rarely, and everyone
+:   The team owners together, in the quarterly review. A rule rarely changes, and everyone
     affected hears first.
 
 An example

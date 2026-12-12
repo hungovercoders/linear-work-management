@@ -1,6 +1,6 @@
 ---
 name: linear-guide-feedback
-description: Turn a complaint, question or suggestion about the Ways of Working into a well-formed issue for the team that owns the guide. Works out whether it is a fault in the guide or a tool (bau/defect), a question (bau/query) or a change of practice, finds the page and the sentence it concerns, drafts the issue from the template, and raises it in that team's Triage once the person agrees. Use when someone says a rule doesn't work for them, a page is wrong or out of date, a skill or script misbehaved, or their team has started working differently and the guide should catch up.
+description: Turn a complaint, question or suggestion about the Ways of Working into a clear issue for the team that owns the guide. Works out whether it is a fault in the guide or a tool (bau/defect), a question (bau/query) or a change of practice, finds the page and the sentence it concerns, drafts the issue from the template, and raises it in that team's Triage once the person agrees. Use when someone says a rule doesn't work for them, a page is wrong or out of date, a skill or script misbehaved, or their team has started working differently and the guide should catch up.
 linear_skill: true
 ---
 
@@ -9,7 +9,7 @@ linear_skill: true
 # linear-guide-feedback
 
 Help someone tell the guide's owners that something in the Ways of Working is wrong, unclear
-or out of date. The guide only stays useful if that is easy to do. This skill drafts the issue.
+or out of date. The guide stays useful only if that is easy. This skill drafts the issue.
 The person decides whether to send it.
 
 **Requires:** the **Linear MCP server** connected, to raise the issue. Without it, the skill

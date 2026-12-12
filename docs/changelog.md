@@ -15,8 +15,8 @@ Changed defaults
 - A squad is four to six people, and every member leads a project.
 - Work is shaped as a parent issue with a sub-issue for each release. The parent closes when
   its last sub-issue is done.
-- The template team owns the ways of working and works to them. It is no longer excused from
-  having members and someone on Triage duty.
+- The template team owns the ways of working and works to them. It now needs members and
+  someone on Triage duty, like any other team.
 
 Added
 
