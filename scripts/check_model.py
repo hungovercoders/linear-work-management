@@ -97,6 +97,10 @@ def main() -> int:
         page = "docs/flow.md" if view["name"].startswith("Waiting in") else "docs/dashboards.md"
         need(page, view["name"], "shared view")
     need("docs/setup.md", "task workspace:setup", "the command that sets the workspace up")
+    try:
+        __import__("linear_workspace").check_spec(m)
+    except Exception as err:                                  # the script's own check of the section
+        problems.append(str(err))
 
     # 7. The dated Linear page carries the date and the owner's recheck period.
     checked, recheck = m["guide"]["linear_checked"], m["guide"]["recheck_after_days"]

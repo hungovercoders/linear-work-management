@@ -59,39 +59,76 @@ class Api(lt.Api):
 
 def label_gaps(existing: list[dict], groups: dict, mutation: str, what: str) -> list[Gap]:
     """Missing groups and values among one kind of label. `groups` maps a group to its values."""
-    ids, gaps = lt.label_ids(existing), []
+    ids, gaps = lt.label_ids(existing), []          # its keys are lower case
     for group, values in groups.items():
-        if group + "/" not in ids:
+        group_id = ids.get(group.lower() + "/")
+        if not group_id:
             blocked = lt.label_in_the_way(existing, group, None)
             gaps.append(Gap("labels", f"the {what} group {group}/ is missing" + (f": {blocked}" if blocked else ""),
                             None if blocked else (mutation, {"input": {"name": group, "isGroup": True}})))
             continue
         for value in values:
-            if f"{group}/{value}" not in ids:
+            if f"{group}/{value}".lower() not in ids:
                 blocked = lt.label_in_the_way(existing, value, group)
                 gaps.append(Gap("labels", f"the {what} {group}/{value} is missing" + (f": {blocked}" if blocked else ""),
-                                None if blocked else (mutation, {"input": {"name": value, "parentId": ids[group + "/"]}})))
+                                None if blocked else (mutation, {"input": {"name": value, "parentId": group_id}})))
     return gaps
+
+
+def check_spec(m: dict) -> None:
+    """Stop with a plain message if the model's workspace section is out of step with itself."""
+    spec, wrong = m["workspace"], []
+    for name in m["states"]["project"]:
+        kind = spec["project_status_types"].get(name)
+        if kind not in STATUS_COLOUR:
+            wrong.append(f"workspace.project_status_types needs a Linear type for {name} "
+                         f"(one of {', '.join(sorted(STATUS_COLOUR))})")
+    for group in spec["project_labels"]:
+        if group not in m["labels"]:
+            wrong.append(f"workspace.project_labels names {group}, which isn't a group under labels")
+    for view in spec["views"]:
+        missing = [k for k in ("name", "lists", "about", "filter") if not view.get(k)]
+        if missing:
+            wrong.append(f"the view {view.get('name', '(unnamed)')} has no {', '.join(missing)}")
+        elif view["lists"] not in FILTER_FIELD:
+            wrong.append(f"the view {view['name']} lists {view['lists']!r}; use one of {', '.join(FILTER_FIELD)}")
+    if wrong:
+        raise LinearError("docs/model.yml: " + "; ".join(wrong))
 
 
 def workspace_gaps(issue_labels: list[dict], project_labels: list[dict], statuses: list[dict],
                    views: list[dict], m: dict) -> list[Gap]:
     """Everything the workspace is missing, in the order to create it. Pure, for the tests."""
+    check_spec(m)
     spec = m["workspace"]
     values = {g: ([] if s["values"] == "open" else list(s["values"])) for g, s in m["labels"].items()}
     gaps = label_gaps(issue_labels, values, "issueLabelCreate", "label")
     gaps += label_gaps(project_labels, {g: values[g] for g in spec["project_labels"]}, "projectLabelCreate", "project label")
 
     have = {s["name"].lower(): s for s in statuses}
-    last = max((s["position"] for s in statuses), default=0.0)
-    for name in m["states"]["project"]:
-        if name.lower() in have:
+    order, before = m["states"]["project"], None        # `before` is the position of the status ahead
+    for i, name in enumerate(order):
+        kind, found = spec["project_status_types"][name], have.get(name.lower())
+        if found:
+            before = found["position"]
+            if found["type"] != kind:
+                gaps.append(Gap("statuses", f"the project status {name} has Linear's type {found['type']} and should "
+                                            f"be {kind}; change it in Settings → Projects"))
             continue
-        kind = spec["project_status_types"][name]
-        last += 1
+        # Put it where the model has it: between the status ahead and the next one that exists.
+        after = next((have[n.lower()]["position"] for n in order[i + 1:] if n.lower() in have), None)
+        if before is not None and after is not None and after > before:
+            position = (before + after) / 2
+        elif before is not None:
+            position = before + 1
+        elif after is not None:
+            position = after - 1
+        else:
+            position = 0.0
+        before = position
         gaps.append(Gap("statuses", f"the project status {name} is missing",
                         ("projectStatusCreate", {"input": {"name": name, "type": kind, "color": STATUS_COLOUR[kind],
-                                                           "position": last}})))
+                                                           "position": position}})))
 
     by_name = {}
     for v in views:
@@ -114,11 +151,12 @@ def current(api: Api, m: dict) -> list[Gap]:
     return workspace_gaps(api.labels(), api.project_labels(), api.project_statuses(), api.views(), m)
 
 
-def setup(api: Api, m: dict) -> tuple[list[Gap], list[str]]:
-    """Create what is missing. Returns what is still missing, and what Linear refused.
+def setup(api: Api, m: dict) -> tuple[list[Gap], dict[str, str]]:
+    """Create what is missing. Returns what is still missing, and what Linear refused and why.
 
     A refusal doesn't stop the run, because one thing Linear won't create (a status of a
-    type the API doesn't accept, say) shouldn't hold up the views.
+    type the API doesn't accept, say) shouldn't hold up the views. A rate limit or a lost
+    connection does stop it: nothing was refused, and running it again picks up where it left.
     """
     refused: dict[str, str] = {}
     for _ in range(4):                       # a label group has to exist before its values
@@ -130,23 +168,25 @@ def setup(api: Api, m: dict) -> tuple[list[Gap], list[str]]:
                 lt.change(api, *gap.action)
                 print(f"  + created: {gap.message.replace(' is missing', '')}")
             except LinearError as err:
+                if any(word in err.kind for word in lt.TRY_AGAIN):
+                    raise LinearError(f"{err}. Stopped part-way; run it again to carry on", err.kind) from err
                 refused[gap.message] = str(err)
-    return current(api, m), [f"{message} ({why})" for message, why in refused.items()]
+    return current(api, m), refused
 
 
-def report(gaps: list[Gap], refused: list[str] = (), note: bool = True) -> None:
+def report(gaps: list[Gap], refused: dict[str, str] | None = None, note: bool = True) -> None:
+    refused = refused or {}
     if not gaps:
         print("The workspace has every shared label, project status and view.")
         return
-    refused_messages = {r.split(" (")[0] for r in refused}
-    print(f"The workspace is missing {len(gaps)} thing(s).")
+    print(f"The workspace has {len(gaps)} thing(s) to put right.")
     for g in gaps:
-        if g.message in refused_messages:
+        if g.message in refused:
             continue
         how = "this script can create it" if g.action else "by hand"
         print(f"  - {g.message}" + (f"  [{how}]" if note else ""))
-    for line in refused:
-        print(f"  - Linear refused: {line}  [by hand]")
+    for message, why in refused.items():
+        print(f"  - Linear refused: {message} ({why})  [by hand]")
 
 
 def main(argv: list[str] | None = None, api: Api | None = None) -> int:
