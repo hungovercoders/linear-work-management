@@ -71,6 +71,7 @@ plugins:
 nav:
   - Start here:
       - index.md
+      - Linear 101: linear-101.md
       - The five rules: hard-rules.md
       - What's fixed and what's yours: whats-fixed.md
       - Worked example: examples.md

@@ -1,0 +1,46 @@
+# A day in Linear, for someone new: where to look, how an issue moves, how to raise work.
+# Shown on the Linear 101 page (see `task diagrams`).
+# Three columns, read left to right; each column reads top to bottom.
+...@shared/classes
+
+grid-columns: 3
+grid-gap: 50
+
+look: "Each morning, look at" {
+  class: band
+  label.near: top-left
+  grid-columns: 1
+  grid-gap: 34
+  inbox: "Inbox\nwhat changed for you" {class: plain}
+  mine: "My Issues\nwhat you hold" {class: plain}
+  cycle: "The current cycle\nwhat the team agreed" {class: key}
+  inbox -> mine: {class: to-quiet}
+  mine -> cycle: {class: to-quiet}
+}
+
+do: "Take an issue through" {
+  class: band
+  label.near: top-left
+  grid-columns: 1
+  grid-gap: 34
+  todo: "Todo\nassign it to yourself" {class: planned}
+  progress: "In Progress\npush your branch" {class: planned}
+  review: "In Review\nopen a pull request" {class: gate}
+  done: "Done\nmerge" {class: done}
+  todo -> progress: {class: to-planned}
+  progress -> review: {class: to-gate}
+  review -> done: {class: to-done}
+}
+
+raise: "Raise new work" {
+  class: band
+  label.near: top-left
+  grid-columns: 1
+  grid-gap: 34
+  planned: "Planned\nan issue in a project" {class: planned}
+  broke: "Broken, or a request\nthe asks channel in Slack" {class: bau}
+  triage: "Triage\nwhoever is on duty decides" {class: bau}
+  broke -> triage: {class: to-bau}
+}
+
+look -> do: {class: to-planned}

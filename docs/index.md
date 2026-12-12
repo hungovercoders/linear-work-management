@@ -14,6 +14,7 @@ anyone can see why they're doing what they're doing. Five minutes here is enough
 
 [See a real example](examples.md){ .md-button .md-button--primary }
 [The five rules](hard-rules.md){ .md-button }
+[New to Linear?](linear-101.md){ .md-button }
 
 </div>
 

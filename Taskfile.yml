@@ -50,7 +50,7 @@ tasks:
       - "{{.PY}} scripts/gen_llms.py"
 
   slides:
-    desc: Build the one-hour slide deck (docs/slides/) from the guide pages named in docs/slides.yml.
+    desc: Build the one-hour slide decks (docs/slides/) from the guide pages named in docs/slides*.yml.
     cmds:
       - "{{.PY}} scripts/gen_slides.py"
 

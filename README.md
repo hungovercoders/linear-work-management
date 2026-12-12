@@ -40,7 +40,7 @@ Everything else here expands on those; see **[The five rules](docs/hard-rules.md
 | `llms.txt`, `llms-full.txt` | The guide as plain text for agents. Generated at build time by `task llms` and served from the site root; not committed. |
 | [`scripts/linear_team.py`](scripts/linear_team.py) | Creates a Linear team to the recommended setup and checks teams against the template team. Run it with `task team:new`, `task team:align` and `task team:check`. |
 | [`scripts/linear_workspace.py`](scripts/linear_workspace.py) | Creates the workspace's shared labels, project statuses and views. Run it with `task workspace:setup` and `task workspace:check`. |
-| [`docs/slides.yml`](docs/slides.yml) | The running order of a one-hour talk. `task slides` builds the deck from the guide pages it names, served at `/slides/deck.html`. |
+| [`docs/slides-101.yml`](docs/slides-101.yml), [`docs/slides.yml`](docs/slides.yml) | The running orders of two one-hour talks: Linear 101 for newcomers, then How we use Linear. `task slides` builds each from the guide pages it names, served under `/slides/`. |
 | `skills/` | Claude Code skills — the source of the installable plugin. |
 | `scripts/` | Shared helpers used by skills, `Taskfile.yml` and CI (no duplication). |
 

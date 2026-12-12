@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""Build the one-hour slide deck (docs/slides/deck.html) from the guide.
+"""Build the one-hour slide decks (docs/slides/*.html) from the guide.
 
-docs/slides.yml is the running order of a talk. A slide can put a question to the room,
+Each docs/slides*.yml is the running order of one talk, and its `file` names the page it
+builds: slides.yml is "How we use Linear" (deck.html) and slides-101.yml is "Linear 101"
+(linear-101.html), the talk to give first. A slide can put a question to the room,
 show a diagram, show numbers from docs/model.yml, run a sorting exercise, or take blocks
 from a section of a guide page. The facts come from the guide and the model at build time,
 so the deck changes when they do. The build fails if anything a slide names no longer
 exists, or if the talk runs past its talk_minutes: that failure keeps the deck in step.
 
-The deck is a build output (git-ignored), published at /slides/deck.html, beside the
-Slides page that introduces it.
+The decks are build outputs (git-ignored), published under /slides/, beside the Slides page
+that introduces them.
 
     task slides      # or: python scripts/gen_slides.py
 """
@@ -25,7 +27,7 @@ from gen_llms import absolute_links
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
-OUT = DOCS / "slides" / "deck.html"
+OUT = DOCS / "slides"
 HOUR = 60
 COMPONENTS = ("levels", "rules", "cards", "flow", "need", "node")
 MODEL = model.load()
@@ -193,13 +195,19 @@ def body_of(s: dict) -> str:
             raise DeckError(f"{name}: no diagram called {s['diagram']!r} in docs/diagrams")
         out.append(f"<img class='diagram' src='../diagrams/{s['diagram']}.svg' alt='{html.escape(s.get('alt', name))}'>")
     if "sort" in s:
-        kinds, items = MODEL["labels"]["bau"]["values"], []
+        kinds, types, items = MODEL["labels"]["bau"]["values"], MODEL["labels"]["type"]["values"], []
         for item in s["sort"]:
             answer = item["answer"]
-            if answer != "project" and answer not in kinds:
+            if answer.startswith("type/"):                    # a type of project issue
+                if answer[5:] not in types:
+                    raise DeckError(f"{name}: {answer!r} is not a type in docs/model.yml")
+                chip = f"<span class='answer step is-planned'>{html.escape(answer)}</span>"
+            elif answer == "project":
+                chip = "<span class='answer step is-planned'>into a project</span>"
+            elif answer in kinds:
+                chip = f"<span class='answer step is-bau'>bau/{answer}</span>"
+            else:
                 raise DeckError(f"{name}: {answer!r} is not a kind of BAU in docs/model.yml")
-            chip = ("<span class='answer step is-planned'>into a project</span>" if answer == "project"
-                    else f"<span class='answer step is-bau'>bau/{answer}</span>")
             items.append(f"<div class='sort-item'><q>{html.escape(item['text'])}</q>{chip}</div>")
         out.append(f"<div class='sort'>{''.join(items)}</div>")
     if "from" in s:
@@ -211,8 +219,8 @@ def body_of(s: dict) -> str:
     return "".join(out)
 
 
-def build() -> tuple[str, int, int, int]:
-    deck = yaml.safe_load((DOCS / "slides.yml").read_text(encoding="utf-8"))
+def build(source: pathlib.Path) -> tuple[str, str, int, int, int]:
+    deck = yaml.safe_load(source.read_text(encoding="utf-8"))
     budget = int(deck.get("talk_minutes", HOUR))
     core, extra, total, problems = [], [], 0, []
     for section in deck["sections"]:
@@ -243,7 +251,7 @@ def build() -> tuple[str, int, int, int]:
     agenda += f"<li class='is-gate'><b>Questions</b>{HOUR - total} minutes</li>"
     title = (f"<h1>{html.escape(deck['title'])}</h1><p class='sub'>{html.escape(deck['subtitle'])}</p>"
              f"<ol class='lwm-flow agenda'>{agenda}</ol>")
-    slides = [("title", "", title, "Say what the hour covers, and that every slide is a page on the site.", 0)]
+    slides = [("title", "", title, deck.get("say", "Say what the hour covers, and that every slide is a page on the site."), 0)]
     slides += core
     slides.append(("title", "", f"<h1>Questions</h1><p class='sub'>{HOUR - total} minutes. "
                    "The slides after this one are spares, for a question that needs them.</p>",
@@ -259,22 +267,25 @@ def build() -> tuple[str, int, int, int]:
             f'<aside class="say">{html.escape(say)}</aside></section>')
     page = (ROOT / "scripts" / "slides_template.html").read_text(encoding="utf-8")
     page = page.replace("{{title}}", html.escape(deck["title"])).replace("{{slides}}", "\n".join(parts))
-    return page, len(core), len(extra), total
+    return deck["file"], page, len(core), len(extra), total
 
 
 def main() -> int:
-    try:
-        page, count, spare, total = build()
-    except DeckError as err:
-        print("Slides: the deck no longer matches the guide.\n")
-        for line in str(err).split("\n"):
-            print(f"  ✗ {line}")
-        print("\nUpdate docs/slides.yml to match the page, or restore the section.")
-        return 1
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(page, encoding="utf-8")
-    print(f"Wrote docs/slides/deck.html ({count} slides in {total} minutes, {spare} spare).")
-    return 0
+    OUT.mkdir(parents=True, exist_ok=True)
+    failed = False
+    for source in sorted(DOCS.glob("slides*.yml")):
+        try:
+            name, page, count, spare, total = build(source)
+        except DeckError as err:
+            failed = True
+            print(f"Slides: {source.name} no longer matches the guide.\n")
+            for line in str(err).split("\n"):
+                print(f"  ✗ {line}")
+            print(f"\nUpdate docs/{source.name} to match the page, or restore the section.")
+            continue
+        (OUT / f"{name}.html").write_text(page, encoding="utf-8")
+        print(f"Wrote docs/slides/{name}.html ({count} slides in {total} minutes, {spare} spare).")
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":
