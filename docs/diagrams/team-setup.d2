@@ -1,0 +1,46 @@
+# Setting a team up: what the command does, what is left by hand, and what keeps it that way.
+# Shown on the Set up a team page (see `task diagrams`).
+# Three columns, read left to right; each column reads top to bottom.
+...@shared/classes
+
+grid-columns: 3
+grid-gap: 50
+
+command: "One command does this" {
+  class: band
+  label.near: top-left
+  grid-columns: 1
+  grid-gap: 34
+  template: "Template team (TPL)\nholds the settings" {class: quiet}
+  new: "task team:new\ncopies it into your team" {class: key}
+  gets: "Triage, cycles, closing parents\nand a template for each kind of BAU" {class: planned}
+  template -> new: {class: to-quiet}
+  new -> gets: {class: to-planned}
+}
+
+hand: "You finish by hand" {
+  class: band
+  label.near: top-left
+  grid-columns: 1
+  grid-gap: 34
+  members: "Add the members" {class: gate}
+  asks: "Connect the asks channel" {class: gate}
+  sla: "Check an SLA rule covers\neach kind of BAU" {class: bau}
+  objectives: "One initiative per objective" {class: gate}
+  members -> asks: {class: to-gate}
+  asks -> sla: {class: to-gate}
+  sla -> objectives: {class: to-gate}
+}
+
+stays: "It stays set up" {
+  class: band
+  label.near: top-left
+  grid-columns: 1
+  grid-gap: 34
+  doctor: "task doctor\nchecks every team\nagainst the template" {class: done}
+  differ: "A team that chooses differently\nrecords why in model.yml" {class: plain}
+  doctor -> differ: {class: to-done}
+}
+
+command -> hand: {class: to-planned}
+hand -> stays: {class: to-done}

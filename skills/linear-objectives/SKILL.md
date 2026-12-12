@@ -4,7 +4,7 @@ description: Help a team choose its objectives for the quarter and draft them as
 linear_skill: true
 ---
 
-<!-- doc: team-setup.md -->
+<!-- doc: team-rhythm.md -->
 
 # linear-objectives
 

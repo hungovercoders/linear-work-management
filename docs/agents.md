@@ -99,6 +99,9 @@ Cost
 What's released, what's in beta and which plan it needs changes often, so that detail is kept
 on one dated page: [Linear, as of now](linear-now.md).
 
+The books and reports on working this way are still few.
+[Further reading](further-reading.md#agents) lists the ones worth your time.
+
 ## Where an agent finds the rules
 
 [The skills](skills/index.md)

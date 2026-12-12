@@ -39,7 +39,7 @@ Cycle length
 :   Weekly to begin with. Fortnightly if a week is too short to finish anything.
 
 Team size
-:   [Four to six people](team-setup.md#squads): few enough to follow each other's work, enough
+:   [Four to six people](team-rhythm.md#squads): few enough to follow each other's work, enough
     to cover for each other.
 
 Parent issues with sub-issues
@@ -51,7 +51,7 @@ SLA durations
     [each team's to set](team-setup.md#service-levels).
 
 The quarterly rhythm
-:   [Objectives each quarter](team-setup.md#the-rhythm). A team new to this can start monthly.
+:   [Objectives each quarter](team-rhythm.md#the-rhythm). A team new to this can start monthly.
 
 The doctor's thresholds
 :   How long is [too long in a state](flow.md), and how many issues to have out with agents.
@@ -68,7 +68,7 @@ Channel names
 :   `#project-updates` and the others. What matters is one channel for each audience.
 
 The eight things to look at
-:   A list to prompt you when [choosing objectives](team-setup.md). Use the ones that fit your
+:   A list to prompt you when [choosing objectives](team-rhythm.md#objectives-one-quarter-at-a-time). Use the ones that fit your
     products.
 
 ## Keeping the guide current

@@ -15,7 +15,7 @@ It arrives in Triage, and your job is to decide where it goes.
 Every team keeps a few promises for as long as it exists, and BAU is the work of keeping
 them. In Linear each promise is an [SLA](https://linear.app/docs/sla): one for incidents,
 another for vulnerabilities, another for support. Judge an item in Triage by asking
-which SLA applies to it. [Team setup](../team-setup.md#service-levels) shows the rules to
+which SLA applies to it. [Set up a team](../team-setup.md#service-levels) shows the rules to
 create.
 
 ## Your job on duty
@@ -121,7 +121,7 @@ Set a priority as you decide. It orders the work and can drive the deadline.
 ??? note "Setting the deadlines up in Linear"
     Linear's SLAs measure time to completion, so they cover the fix deadline. Add the rules
     under *Settings → Issues → SLAs*: one for each kind of BAU, filtered by its `bau/*` label
-    and, for vulnerabilities, by priority. [Team setup](../team-setup.md#service-levels) lists
+    and, for vulnerabilities, by priority. [Set up a team](../team-setup.md#service-levels) lists
     them. Use business days for the durations.
 
     A few things to know. Only the first matching rule applies. Rules apply to new or updated
