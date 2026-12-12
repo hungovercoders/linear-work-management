@@ -56,6 +56,14 @@ This is one-time setup. For keeping things in order afterwards, use the
 
 ## Per team (each team, on adoption)
 
+`task team:new` creates a team with most of this done, and `task team:align` brings an existing
+team into line. [Team setup](team-setup.md#set-it-up-in-linear) shows both. `task team:check`
+says what is still open.
+
+#### The template team: [what new teams copy](team-setup.md#the-template-team)
+
+- [ ] The template team exists (`task team:template -- --apply`)
+
 #### Issue states: [the shared set](teams.md#issue-states)
 
 - [ ] Triage · Backlog · Planning · Todo · In Progress · In Review · Done · Canceled · Duplicate
@@ -72,6 +80,10 @@ This is one-time setup. For keeping things in order afterwards, use the
 - [ ] The team's asks channel connected to its Triage, with those templates switched on
       ([how](integrations.md#linear-asks))
 
+#### Parent issues: [a sub-issue for each release](issues/index.md#parents-and-sub-issues)
+
+- [ ] Parent issues close when their last sub-issue is done (team setting)
+
 #### Cycles: [team-owned](teams.md#team-settings-recommended-not-required)
 
 - [ ] Cycles configured at the team's cadence (weekly recommended); Current and Upcoming views
@@ -87,7 +99,8 @@ This is one-time setup. For keeping things in order afterwards, use the
 
 ## Check it worked
 
-- Run `task doctor`, which checks the whole workspace. A clean run means the rules hold, and any
+- Run `task doctor`, which checks the whole workspace, including each team against the
+  template team. A clean run means the rules hold, and any
   findings point at the box above that still needs attention.
 - Look over the [drift views](dashboards.md). Each one should be empty.
 

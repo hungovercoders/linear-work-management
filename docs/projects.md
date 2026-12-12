@@ -41,6 +41,15 @@ Anyone can start a project in `Idea`. It's the easiest way to begin any piece of
 
 It needs nothing else: no Key Result, no dates and no initiative.
 
+## Who leads a project { #who-leads }
+
+Anyone on a team can lead a project, and we'd like everyone to lead one. The lead shapes it,
+builds it and manages it: they write the brief, break it into issues, keep its dates honest
+and post the update.
+
+That used to be too much for one person. With [agents doing much of the building](agents.md#leading-a-project-with-agents),
+it isn't. The lead's time goes on deciding what to build and checking what comes back.
+
 ## Becoming planned
 
 Here an idea becomes a commitment. First decide what it has become:

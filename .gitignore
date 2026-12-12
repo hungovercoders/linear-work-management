@@ -7,3 +7,4 @@ node_modules/
 .cache/
 docs/llms.txt
 docs/llms-full.txt
+docs/slides/

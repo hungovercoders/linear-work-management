@@ -48,7 +48,7 @@ If a rule and a shortcut disagree, the rule wins.
   <div class="lwm-rule"><div><b>Initiatives and projects have dates once they're planned.</b><span>Without dates, nothing can be put in order.</span></div></div>
 </div>
 
-[Why these five](hard-rules.md)
+[Why these five](hard-rules.md) · [What's fixed and what's yours](whats-fixed.md)
 
 ## Find your page
 
@@ -74,6 +74,9 @@ Work that moves one of its measures
 
 One task within that work
 :   An [issue](issues/project-work.md) in the project.
+
+A task with more than one release in it
+:   A parent issue, with [a sub-issue for each release](issues/index.md#parents-and-sub-issues).
 
 Something broke, or someone asked
 :   An issue through [Triage](issues/triage.md). Colleagues can raise one from Slack by posting

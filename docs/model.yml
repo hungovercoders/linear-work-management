@@ -60,6 +60,49 @@ bau:
 # Kinds of BAU that must carry an SLA. The doctor flags an open one that has none.
 sla_required: [incident, vulnerability, support]
 
+# How issues are shaped so work ships often. See docs/issues/index.md.
+issues:
+  shape: a parent issue, with a sub-issue for each task that can be released on its own
+  parent: carries the brief, the project and the type/* or bau/* label
+  sub_issue: one task, one branch, one release; classified by its parent
+  parent_closes: when its last sub-issue is done (the team setting autoCloseParentIssues)
+
+# The template team. `task team:new` creates a team like this, and the doctor checks every
+# team against it. See docs/team-setup.md.
+team:
+  template: {name: Template team, key: TPL}
+  # People in a squad; a default. Small enough to follow what everyone's agents are doing,
+  # with enough people to cover for each other.
+  size: {min: 4, max: 6}
+  # Checked on every team.
+  settings:
+    triageEnabled: true
+    requirePriorityToLeaveTriage: true
+    cyclesEnabled: true
+    autoCloseParentIssues: true   # a parent closes when its last sub-issue does
+  # Set on a new team and never checked. They are the team's to change.
+  defaults:
+    cycleDuration: 1      # weeks
+    cycleStartDay: 1      # Monday
+    cycleCooldownTime: 0
+  # Linear's type for each shared issue state, needed to create a missing one.
+  state_types:
+    Triage: triage
+    Backlog: backlog
+    Planning: backlog
+    Todo: unstarted
+    In Progress: started
+    In Review: started
+    Done: completed
+    Canceled: canceled
+    Duplicate: canceled
+  # A team that has chosen differently says so here, with its reason, and the doctor stops
+  # reporting it. Checks: triage, priority, cycles, parents, states, duty, members, templates, sla.
+  differences:
+    TPL:
+      duty: nobody works in the template team
+      members: nobody works in the template team
+
 updates:
   project: {every: week, while: [In Progress, Launching], channel: "#project-updates", by: project lead}
   initiative: {every: month, while: [Active], channel: "#initiative-updates", by: initiative owner}
@@ -71,6 +114,34 @@ doctor:
   languishing_days: {Planning: 10, Todo: 14, In Review: 5}
   # Days without an update before a project or initiative is flagged as stale.
   stale_update_days: {project: 10, initiative: 35}
+
+# Who looks after this guide, and when Linear's own features were last checked.
+guide:
+  owner: dataGriff
+  review: each quarter, in the retrospective that scores the objectives
+  linear_checked: 2026-12-12
+  recheck_after_days: 100     # the doctor says so once the check is older than this
+
+# What is fixed, what a team may change, and what is only an illustration.
+# See docs/whats-fixed.md.
+standing:
+  fixed:
+    - the five rules
+    - the shared states and labels
+    - one accountable person, never an agent
+    - the update schedule
+  default:
+    - the template team's settings
+    - cycle length
+    - team size
+    - parent issues with sub-issues
+    - SLA durations
+    - the quarterly rhythm
+    - the doctor's thresholds
+  example:
+    - the dogadopt chain
+    - channel names
+    - the eight things to look at
 
 # What an agent may do. A person is always accountable: issues are assigned to people and
 # delegated to agents. See docs/agents.md.
@@ -93,6 +164,8 @@ agents:
     - moving an issue from Backlog to Planning
     - posting an update and its health
     - creating a project or an initiative
+  # A default: the most issues one person has out with agents before reviewing what's back.
+  delegated_at_once: 3
   never:
     - own an initiative or a project
     - set or change Key Results, dates or SLA promises

@@ -1,7 +1,8 @@
 # The five rules
 
 <div class="lwm-lead" markdown>
-These five are the only things we insist on. Everything else in this guide is detail.
+These five are what we insist on. Most of the rest of this guide is a default you can change,
+and [What's fixed and what's yours](whats-fixed.md) says which is which.
 </div>
 
 ## 1. Every initiative says how it will be measured

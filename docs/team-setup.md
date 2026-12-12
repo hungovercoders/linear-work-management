@@ -26,20 +26,95 @@ doesn't work.
 
 ## Set it up in Linear
 
-1. Create the team with a named owner. Give each person one home team.
-2. Keep the [shared issue states](teams.md#issue-states). Add your own only if you need them.
-3. Turn Triage on, set Triage responsibility, and
-   [connect the team's asks channel](integrations.md#linear-asks).
-4. Add an [SLA rule](#service-levels) and an issue template for each kind of BAU the team
-   handles.
-5. Turn cycles on. Start weekly, or fortnightly if a week is too short to finish anything.
-6. Create one [initiative](initiatives.md) for each objective, with your team as its lead team.
-7. Add the team's initiatives and current cycle to everyone's sidebar favourites, and keep the
+One command creates a team to this standard. Run it without `--apply` first, and it tells
+you what it would do.
+
+```bash
+task team:new -- --name Payments --key PAY --duty sam@example.com --apply
+```
+
+The new team copies its settings from the [template team](#the-template-team), and then gets:
+
+<div class="lwm-need" markdown>
+
+- Triage on, with a priority required before an issue leaves it
+- The person you named on Triage duty
+- Cycles on, a week long to start with
+- Parent issues that close when their last sub-issue is done
+- The [shared issue states](teams.md#issue-states)
+- An issue template for each kind of BAU, setting its `bau/*` label and priority
+
+</div>
+
+Linear's API can't do the rest, so the command lists these for you to finish by hand:
+
+1. Add the members, and give each person one home team.
+2. [Connect the team's asks channel](integrations.md#linear-asks) and switch the templates on
+   in it.
+3. Check an [SLA rule](#service-levels) covers each kind of BAU the team handles.
+4. Create one [initiative](initiatives.md) for each objective, with your team as its lead team.
+5. Add the team's initiatives and current cycle to everyone's sidebar favourites, and keep the
    cycle views open to other teams.
 
-Three [skills](skills/index.md) help with this page. `linear-team-setup` checks a team against
-these steps, `linear-objectives` helps choose the quarter's objectives, and
+For a team that already exists, `task team:align -- PAY --apply` makes the same changes and
+leaves everything else alone.
+
+### The template team { #the-template-team }
+
+A team called Template team (`TPL`) holds the recommended settings, and nobody works in it. New
+teams copy it. If you create a team by hand, pick it under *Copy settings from* and you get
+most of the same result. Its settings are listed under `team` in [`model.yml`](model.yml), and
+`task team:template -- --apply` creates or repairs it.
+
+### Staying set up
+
+`task doctor` checks every team against the template each time it runs. `task team:check` runs
+that check alone.
+
+The settings are a default, so a team can choose differently. If yours runs without cycles,
+say so under `team.differences` in `model.yml`, with the reason. The doctor then stops
+reporting it, and the choice is on record.
+
+Three [skills](skills/index.md) help with this page. `linear-team-setup` talks an owner
+through what is still missing, `linear-objectives` helps choose the quarter's objectives, and
 `linear-service-level-check` runs the weekly check.
+
+## A small squad where everyone leads something { #squads }
+
+Four to six people is the size to aim for.
+
+Small, because each person is directing several agents, and each agent is working on
+something different. One person can only keep track of so much of that. A bigger team
+multiplies it past what anyone can follow, and people stop knowing what their teammates'
+agents are doing.
+
+Four at least, so there is cover. Someone can be on holiday or off sick, and there is still a
+person who knows the project, can take Triage duty and can review the work.
+
+Past six, split the team, and give each half its own Triage and cycles.
+
+Everyone leads a project
+:   Each member leads at least one [project](projects.md): they shape it, build it and post
+    its weekly update. Most of the building can be [delegated to agents](agents.md#leading-a-project-with-agents),
+    which is what lets one person carry a whole project.
+
+One name, and the team's work
+:   [Rule 4](hard-rules.md) puts one name on each project so there is someone to ask. The
+    objectives still belong to the team, and every member's job is to help the team reach
+    them.
+
+Duties move round
+:   Triage duty, the weekly service level check and running the retrospective change hands
+    each cycle. Nobody becomes the only person who knows how.
+
+Everyone reviews
+:   With agents doing more of the building, review is where the team's judgement goes. Review
+    each other's work, including work an agent did for someone else.
+
+Objectives are chosen together
+:   Use the same three steps for each decision in the quarterly sessions. Everyone writes
+    their answer alone or in twos, for five to fifteen minutes. Each group reads theirs out.
+    Then the team agrees one list. It stops the first voice in the room deciding.
 
 ## Objectives, one quarter at a time
 
@@ -139,6 +214,10 @@ Linear supports each of these. The cycle review feeds the weekly
 A second way of prioritising
 :   If objectives decide some things and a separate list decides others, the team is back to
     arguing in every planning session.
+
+One person leading everything
+:   If the team owner leads every project, the rest of the team is waiting to be told what to
+    do. Spread the projects out.
 
 Key Results tied to anyone's pay
 :   People start gaming the number and lose sight of the shared goal. Reward what someone did for

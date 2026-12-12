@@ -57,4 +57,5 @@ The type decides which [template](https://linear.app/docs/issue-templates) the d
        into the description.
 
 Then take it through [Backlog, Planning and
-Todo](index.md#backlog-planning-todo-commitment-then-readiness) before anyone starts.
+Todo](index.md#backlog-planning-todo-commitment-then-readiness) before anyone starts. While
+it's in Planning, break it into [a sub-issue for each release](index.md#parents-and-sub-issues).

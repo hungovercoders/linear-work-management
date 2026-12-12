@@ -20,6 +20,11 @@ In Progress
 In Review
 :   Not enough reviewing. *Make changes smaller, or review before starting something new.*
 
+When agents do the building, In Progress empties quickly and the waits move to either side of
+it. Watch Planning, where briefs are written, and In Review, where a person has to accept the
+work. [Limit how much you delegate at once](agents.md#leading-a-project-with-agents) so In
+Review doesn't fill up.
+
 Backlog is left out on purpose. An old item there is an idea someone parked, and that's allowed.
 
 Use the numbers to start a conversation with evidence behind it.

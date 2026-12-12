@@ -36,6 +36,9 @@ jobs:
       - name: Generate the plain-text guide for agents
         run: python scripts/gen_llms.py
 
+      - name: Build the slide deck from the guide
+        run: python scripts/gen_slides.py
+
       - name: Check diagrams (every D2 source has a committed SVG)
         run: python scripts/check_diagrams.py
 
@@ -44,6 +47,9 @@ jobs:
 
       - name: Test the doctor's checks
         run: python scripts/test_doctor.py
+
+      - name: Test the team script
+        run: python scripts/test_team.py
 
       - name: Lint prose (AI-tell gate)
         run: python scripts/prose_lint.py

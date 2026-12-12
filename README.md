@@ -38,6 +38,8 @@ Everything else here expands on those; see **[The five rules](docs/hard-rules.md
 | [`docs/hard-rules.md`](docs/hard-rules.md) | The hard rules, expanded. |
 | [`docs/model.yml`](docs/model.yml) | The model as data: states, labels, SLAs, cadences and thresholds. The guide, skills and doctor are checked against it. |
 | `llms.txt`, `llms-full.txt` | The guide as plain text for agents. Generated at build time by `task llms` and served from the site root; not committed. |
+| [`scripts/linear_team.py`](scripts/linear_team.py) | Creates a Linear team to the recommended setup and checks teams against the template team. Run it with `task team:new`, `task team:align` and `task team:check`. |
+| [`docs/slides.yml`](docs/slides.yml) | The running order of a one-hour talk. `task slides` builds the deck from the guide pages it names, served at `/slides/deck.html`. |
 | `skills/` | Claude Code skills — the source of the installable plugin. |
 | `scripts/` | Shared helpers used by skills, `Taskfile.yml` and CI (no duplication). |
 
@@ -52,7 +54,9 @@ task serve         # live-preview the docs at http://127.0.0.1:8000
 task build         # strict static build into ./site
 task skills:index  # regenerate docs/skills/index.md from skills/*/SKILL.md
 task diagrams      # re-render docs/diagrams/*.d2 to committed SVGs (needs the d2 CLI)
-task doctor        # audit the workspace against the hard rules
+task doctor        # audit the workspace against the hard rules and the template team
+task team:new -- --name Payments --key PAY   # say what creating a team would do; add --apply to do it
+task team:check    # report how each team differs from the template team
 ```
 
 Each page has one summary diagram. They are **D2** sources in `docs/diagrams/*.d2`, rendered to

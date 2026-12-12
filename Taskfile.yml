@@ -49,6 +49,11 @@ tasks:
     cmds:
       - "{{.PY}} scripts/gen_llms.py"
 
+  slides:
+    desc: Build the one-hour slide deck (docs/slides/) from the guide pages named in docs/slides.yml.
+    cmds:
+      - "{{.PY}} scripts/gen_slides.py"
+
   model:check:
     desc: Check the guide and skills agree with docs/model.yml, the one source of the model.
     cmds:
@@ -56,13 +61,13 @@ tasks:
 
   serve:
     desc: Live-preview the docs site locally.
-    deps: [setup, skills:index, diagrams:check, model:check, llms]
+    deps: [setup, skills:index, diagrams:check, model:check, llms, slides]
     cmds:
       - "{{.MKDOCS}} serve"
 
   build:
     desc: Build the static site into ./site (fails on warnings).
-    deps: [setup, skills:index, diagrams:check, model:check, llms]
+    deps: [setup, skills:index, diagrams:check, model:check, llms, slides]
     cmds:
       - "{{.MKDOCS}} build --strict"
 
@@ -75,6 +80,31 @@ tasks:
     desc: Exercise the doctor's per-issue checks without a Linear workspace.
     cmds:
       - "{{.PY}} scripts/test_doctor.py"
+
+  team:new:
+    desc: 'Create a Linear team to the recommended setup. Usage: task team:new -- --name Payments --key PAY [--duty EMAIL] [--apply]'
+    cmds:
+      - "{{.PY}} scripts/linear_team.py new {{.CLI_ARGS}}"
+
+  team:align:
+    desc: 'Bring an existing team into line with the template team. Usage: task team:align -- PAY [--apply]'
+    cmds:
+      - "{{.PY}} scripts/linear_team.py align {{.CLI_ARGS}}"
+
+  team:template:
+    desc: 'Create or repair the template team that new teams copy. Usage: task team:template -- [--apply]'
+    cmds:
+      - "{{.PY}} scripts/linear_team.py template {{.CLI_ARGS}}"
+
+  team:check:
+    desc: 'Report how each team differs from the template team. Usage: task team:check [-- PAY]'
+    cmds:
+      - "{{.PY}} scripts/linear_team.py check {{.CLI_ARGS}}"
+
+  team:test:
+    desc: Exercise the team script against an in-memory workspace.
+    cmds:
+      - "{{.PY}} scripts/test_team.py"
 
   lint:prose:
     desc: Flag AI-generated-text tells in the guide prose (see STYLE.md).

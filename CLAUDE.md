@@ -15,8 +15,12 @@ task skills:index  # regenerate docs/skills/index.md from skills/*/SKILL.md
 task lint:prose    # AI-tell gate on the guide + skill prose
 task model:check   # the guide and skills agree with docs/model.yml
 task llms          # generate llms.txt and llms-full.txt, the guide as plain text
+task slides        # build the one-hour slide deck from the guide
 task doctor        # audit the Linear workspace against the hard rules
 task doctor:test   # exercise the doctor's checks without a workspace
+task team:new      # create a Linear team to the recommended setup (-- --name N --key K [--apply])
+task team:check    # report how each team differs from the template team
+task team:test     # exercise the team script against an in-memory workspace
 ```
 
 ## The model file
@@ -25,6 +29,30 @@ task doctor:test   # exercise the doctor's checks without a workspace
 for each kind of BAU, update cadences and the doctor's thresholds. Change a value there first.
 `task model:check` (and CI) then names any page or skill that still states the old one. The
 doctor reads its labels and thresholds from the same file.
+
+The file also says who owns the guide and when Linear's own features were last checked
+(`guide`), and which statements are fixed, a default or an example (`standing`).
+`docs/linear-now.md` is the one page for detail that depends on Linear's plans and newest
+releases. Put that kind of detail there, and move `guide.linear_checked` when you recheck it.
+
+## The template team
+
+`team` in the model file describes the template team. `scripts/linear_team.py` creates a team
+to match and checks teams against it, and the doctor runs the same check. A new setting needs
+an entry in `SETTING_CHECK` in that script, which `task model:check` enforces. `task team:test`
+runs it against an in-memory workspace, so it needs no Linear account.
+
+## The slide deck
+
+`docs/slides.yml` lists the slides of a one-hour talk, and `task slides` renders them into
+`docs/slides/` (a build output, not committed). A slide takes its facts from a section of a
+guide page, a value in `docs/model.yml` or a diagram, so the deck needs no editing when
+wording or a number changes. It does need editing when something it names is renamed or
+removed: the build fails and says which slide. Titles, questions for the room and presenter's
+notes are written in `slides.yml`. Keep a slide to one point, and prefer a question, a diagram
+or a number to a paragraph lifted from the page. The talk has to fit `talk_minutes` (45, leaving 15
+of the hour for questions). A slide marked `optional` goes after the Questions slide as a spare
+and isn't counted.
 
 ## Diagrams
 
