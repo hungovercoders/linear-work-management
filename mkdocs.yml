@@ -82,8 +82,9 @@ nav:
           - issues/index.md
           - Project work: issues/project-work.md
           - Triage and BAU: issues/triage.md
-      - Teams: how-teams-work.md
-      - Team setup: team-setup.md
+      - How teams work: how-teams-work.md
+      - Set up a team: team-setup.md
+      - Run a team: team-rhythm.md
       - Working with agents: agents.md
   - Staying on track:
       - Updates: communications.md
@@ -93,7 +94,7 @@ nav:
       - States and labels: teams.md
       - Integrations: integrations.md
       - Linear, as of now: linear-now.md
-      - Setup checklist: setup.md
+      - Adoption checklist: setup.md
       - Skills: skills/index.md
       - Glossary: glossary.md
       - Further reading: further-reading.md

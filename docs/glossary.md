@@ -17,10 +17,10 @@ Team
 :   The group that owns a set of issues, with its own Triage, cycles and states. A team can lead projects and initiatives that other teams also work on. An issue belongs to one team only. [Teams](how-teams-work.md)
 
 Template team
-:   A team nobody works in, holding the recommended settings. New teams copy it, and the doctor checks every team against it. [Team setup](team-setup.md#the-template-team)
+:   A team nobody works in, holding the recommended settings. New teams copy it, and the doctor checks every team against it. [Set up a team](team-setup.md#the-template-team)
 
 Squad
-:   A team of four to six where every member leads a project. Small enough to follow what everyone's agents are doing, with enough people to cover for each other. [Team setup](team-setup.md#squads)
+:   A team of four to six where every member leads a project. Small enough to follow what everyone's agents are doing, with enough people to cover for each other. [Run a team](team-rhythm.md#squads)
 
 Parent issue
 :   An issue that holds the brief for a piece of work, with a sub-issue under it for each release. It closes when the last sub-issue does. [Issues](issues/index.md#parents-and-sub-issues)
@@ -32,13 +32,13 @@ Fixed, default, example
 :   The three kinds of statement in this guide: the same for everyone, where a team starts, and an illustration. [What's fixed and what's yours](whats-fixed.md)
 
 Workspace setup
-:   The shared labels, project statuses and views every team uses, created by `task workspace:setup`. [Setup checklist](setup.md)
+:   The shared labels, project statuses and views every team uses, created by `task workspace:setup`. [Adoption checklist](setup.md)
 
 Lead team
 :   The one team named as driving a project or an initiative. Other teams can still contribute
 
 Service level
-:   A standing promise a team keeps. In Linear it's an SLA rule on a kind of BAU work, such as incidents or vulnerabilities. It doesn't reset each quarter, and BAU work exists to keep it. [Team setup](team-setup.md#service-levels)
+:   A standing promise a team keeps. In Linear it's an SLA rule on a kind of BAU work, such as incidents or vulnerabilities. It doesn't reset each quarter, and BAU work exists to keep it. [Set up a team](team-setup.md#service-levels)
 
 Delegate
 :   The agent doing the work on an issue. The assignee is always a person, and stays accountable. [Working with agents](agents.md)

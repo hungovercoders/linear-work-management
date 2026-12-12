@@ -128,7 +128,7 @@ sections:
         minutes: 2
         say: This is where people get confused. A team can lead a project or an initiative, and others still contribute. Only an issue belongs to one team.
       - title: A small squad where everyone leads something
-        from: team-setup.md
+        from: team-rhythm.md
         section: A small squad where everyone leads something
         show: [dl]
         minutes: 3
@@ -141,7 +141,7 @@ sections:
       - title: The rhythm, with times
         optional: true
         build: false
-        from: team-setup.md
+        from: team-rhythm.md
         section: The rhythm
         show: [table]
         minutes: 3

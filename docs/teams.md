@@ -93,7 +93,7 @@ and a team that chooses differently [records why](team-setup.md#staying-set-up).
 
 ## Membership { #membership }
 
-Every team has a named owner and named members. [Teams](how-teams-work.md) explains what a team
+Every team has a named owner and named members. [How teams work](how-teams-work.md) explains what a team
 owns and what it doesn't. We suggest each person has one home team, even
 if they work across several projects. Manage teams in
 [Linear settings](https://linear.app/happydevs/settings/teams).

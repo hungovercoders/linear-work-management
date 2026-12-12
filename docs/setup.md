@@ -1,4 +1,4 @@
-# Setup checklist
+# Adoption checklist
 
 <div class="lwm-lead" markdown>
 Everything that needs switching on in Linear for this [way of working](index.md). Ticked items
@@ -71,7 +71,7 @@ the views you have. `task workspace:check` says what is still missing, and
 ## Per team (each team, on adoption)
 
 `task team:new` creates a team with most of this done, and `task team:align` brings an existing
-team into line. [Team setup](team-setup.md#set-it-up-in-linear) shows both. `task team:check`
+team into line. [Set up a team](team-setup.md#set-it-up-in-linear) shows both. `task team:check`
 says what is still open.
 
 #### The template team: [what new teams copy](team-setup.md#the-template-team)

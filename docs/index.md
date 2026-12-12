@@ -52,7 +52,7 @@ If a rule and a shortcut disagree, the rule wins.
 
 ## Find your page
 
-<div class="lwm-cards" markdown="block">
+<div class="lwm-cards is-three" markdown="block">
 
 [<span class="lwm-kicker">Leadership</span><b>Initiatives</b><span>You own an outcome and how it's measured.</span>](initiatives.md){ .lwm-card .is-slate }
 
@@ -62,7 +62,14 @@ If a rule and a shortcut disagree, the rule wins.
 
 [<span class="lwm-kicker">On triage duty</span><b>Triage and BAU</b><span>You decide what happens to whatever arrives.</span>](issues/triage.md){ .lwm-card .is-red }
 
+[<span class="lwm-kicker">Team owners</span><b>Set up a team</b><span>You're creating a team, or bringing one into line.</span>](team-setup.md){ .lwm-card .is-amber }
+
+[<span class="lwm-kicker">Anyone with agents</span><b>Working with agents</b><span>You hand work to agents and answer for the result.</span>](agents.md){ .lwm-card .is-green }
+
 </div>
+
+Once a team is going, [Run a team](team-rhythm.md) covers its week and its quarter, and
+[Flow](flow.md) shows where work is waiting.
 
 ## What to create
 
@@ -90,3 +97,6 @@ An idea you want to explore
 
 You don't have to remember the templates. Ask Claude to "draft an initiative", "write up this
 bug" or "work through Triage with me", and a [skill](skills/index.md) does it to this standard.
+
+[Further reading](further-reading.md) lists the books behind these choices, in the order to
+read them.

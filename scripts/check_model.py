@@ -83,7 +83,7 @@ def main() -> int:
     need("docs/team-setup.md", "task team:new", "the command that creates a team")
     size = m["team"]["size"]
     squad = f"{NUMBER[size['min']]} to {NUMBER[size['max']]}"
-    need("docs/team-setup.md", squad.capitalize() + " people", "the squad size")
+    need("docs/team-rhythm.md", squad.capitalize() + " people", "the squad size")
     need("docs/whats-fixed.md", squad.capitalize() + " people", "the squad size")
     need("docs/glossary.md", f"A team of {squad}", "the squad size")
     need("docs/issues/index.md", "closes by itself when its last sub-issue is done", "the parent-closes default")

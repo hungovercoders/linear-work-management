@@ -16,10 +16,10 @@ Each is short, and a chapter a week gets you through all three in a quarter.
 2. [*Succeeding with OKRs in Agile*](https://leanpub.com/agileokrs2), Allan Kelly (2021). It is the OKR book closest to how we work.
    It fits objectives to a team that ships every week, and keeps the work that holds up
    service levels apart from the objectives. Our
-   [quarterly rhythm](team-setup.md#objectives-one-quarter-at-a-time) comes from it.
+   [quarterly rhythm](team-rhythm.md#objectives-one-quarter-at-a-time) comes from it.
 3. [*Team Topologies*](https://teamtopologies.com/book), Matthew Skelton and Manuel Pais (2019, since revised). A team can only
    carry so much in its head, so keep it small and give it a clear boundary. Read the first
-   half. It is why we keep to [squads of four to six](team-setup.md#squads).
+   half. It is why we keep to [squads of four to six](team-rhythm.md#squads).
 
 ## Then, if you work with agents { #agents }
 
@@ -56,18 +56,31 @@ build, the queue moves to review, and a person does the review.
 
 ## Later, when you hit the problem { #later }
 
-Leave these on the shelf until the left-hand column describes your week.
+Leave these on the shelf until one of them describes your week.
 
-| When | Read | Why |
-| --- | --- | --- |
-| Your Key Results read like a task list | [*Radical Focus*](https://cwodtke.com/writing-2/), Christina Wodtke (2016) | OKRs told as a story, with one objective checked every week. It backs [writing Key Results](initiatives.md#writing-key-results). |
-| You want to see OKRs working at scale | [*Measure What Matters*](https://www.whatmatters.com/the-book), John Doerr (2018) | Where OKRs came from, told through the companies that used them. Read it for the examples and skip the rest. |
-| A project keeps growing | [*Shape Up*](https://basecamp.com/shapeup), Ryan Singer (2019, free) | Fix the time, vary the scope, and write the work up so a small team can run with it. |
-| Work stalls whenever it crosses teams | [*Wiring the Winning Organization*](https://itrevolution.com/product/wiring-the-winning-organization/), Gene Kim and Steven Spear (2023) | Three moves that make hard work easier: split it into small pieces, solve problems away from the pressure of delivery, and make trouble loud early. It backs small squads, [sub-issues](issues/index.md#parents-and-sub-issues) and [Triage](issues/triage.md). |
-| You can't show how time splits between new work and upkeep | [*Project to Product*](https://itrevolution.com/product/project-to-product/), Mik Kersten (2018) | Sorts all work into features, defects, risk and debt, then measures how each flows to the customer. It is why we keep [BAU apart from project work](issues/index.md) and read the [Flow](flow.md) views by kind. |
-| Releases are big and frightening | [*Accelerate*](https://itrevolution.com/product/accelerate/), Nicole Forsgren, Jez Humble and Gene Kim (2018) | The research showing that small, frequent changes are faster and safer. It is why we ask for [a sub-issue for each release](issues/index.md#parents-and-sub-issues). |
-| Nobody can say when anything will be done | [*Actionable Agile Metrics for Predictability*](https://leanpub.com/aamfp-10th), Daniel Vacanti (2015) | How to read cycle time and the age of unfinished work, and stop estimating. |
-| You need to persuade someone who won't read a manual | [*The Phoenix Project*](https://itrevolution.com/articles/10-minute-summary-of-the-phoenix-project/), Gene Kim, Kevin Behr and George Spafford (2013) | A novel about a failing IT department that learns to find its bottleneck. The link is the publisher's ten-minute summary. |
+[*Radical Focus*](https://cwodtke.com/writing-2/), Christina Wodtke (2016)
+:   For when your Key Results read like a task list. OKRs told as a story, with one objective checked every week. It backs [writing Key Results](initiatives.md#writing-key-results).
+
+[*Measure What Matters*](https://www.whatmatters.com/the-book), John Doerr (2018)
+:   For when you want to see OKRs working at scale. Where OKRs came from, told through the companies that used them. Read it for the examples and skip the rest.
+
+[*Shape Up*](https://basecamp.com/shapeup), Ryan Singer (2019, free)
+:   For when a project keeps growing. Fix the time, vary the scope, and write the work up so a small team can run with it.
+
+[*Wiring the Winning Organization*](https://itrevolution.com/product/wiring-the-winning-organization/), Gene Kim and Steven Spear (2023)
+:   For when work stalls whenever it crosses teams. Three moves that make hard work easier: split it into small pieces, solve problems away from the pressure of delivery, and make trouble loud early. It backs small squads, [sub-issues](issues/index.md#parents-and-sub-issues) and [Triage](issues/triage.md).
+
+[*Project to Product*](https://itrevolution.com/product/project-to-product/), Mik Kersten (2018)
+:   For when you can't show how time splits between new work and upkeep. Sorts all work into features, defects, risk and debt, then measures how each flows to the customer. It is why we keep [BAU apart from project work](issues/index.md) and read the [Flow](flow.md) views by kind.
+
+[*Accelerate*](https://itrevolution.com/product/accelerate/), Nicole Forsgren, Jez Humble and Gene Kim (2018)
+:   For when releases are big and frightening. The research showing that small, frequent changes are faster and safer. It is why we ask for [a sub-issue for each release](issues/index.md#parents-and-sub-issues).
+
+[*Actionable Agile Metrics for Predictability*](https://leanpub.com/aamfp-10th), Daniel Vacanti (2015)
+:   For when nobody can say when anything will be done. How to read cycle time and the age of unfinished work, and stop estimating.
+
+[*The Phoenix Project*](https://itrevolution.com/articles/10-minute-summary-of-the-phoenix-project/), Gene Kim, Kevin Behr and George Spafford (2013)
+:   For when you need to persuade someone who won't read a manual. A novel about a failing IT department that learns to find its bottleneck. The link is the publisher's ten-minute summary.
 
 ## Only if you want the theory { #theory }
 

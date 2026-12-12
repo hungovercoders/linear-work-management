@@ -208,6 +208,7 @@
 .md-typeset .lwm-node.is-red { border-left-color: var(--lwm-red); }
 .md-typeset .lwm-node.is-amber { border-left-color: var(--lwm-amber); }
 .md-typeset .lwm-cards { max-width: 62rem; }
+.lwm-cards.is-three { grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); max-width: 56rem; }
 .md-typeset .lwm-card.is-amber { border-top: .25rem solid var(--lwm-amber); }
 .md-typeset .lwm-card.is-green { border-top: .25rem solid var(--lwm-green); }
 .md-typeset .lwm-card.is-quiet { border-top: .25rem solid var(--lwm-line); }

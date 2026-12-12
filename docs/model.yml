@@ -68,7 +68,7 @@ issues:
   parent_closes: when its last sub-issue is done (the team setting autoCloseParentIssues)
 
 # The template team. `task team:new` creates a team like this, and the doctor checks every
-# team against it. See docs/team-setup.md.
+# team against it. See docs/team-setup.md and docs/team-rhythm.md.
 team:
   template: {name: Template team, key: TPL}
   # People in a squad; a default. Small enough to follow what everyone's agents are doing,

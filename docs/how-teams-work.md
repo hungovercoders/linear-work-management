@@ -1,4 +1,4 @@
-# Teams
+# How teams work
 
 <div class="lwm-lead" markdown>
 <span class="lwm-for">For everyone</span>
@@ -86,8 +86,8 @@ An issue is in the wrong team
 You're not sure whose cycle it's in
 :   The issue's team. Projects don't live in cycles. Their issues do, each in its own team's.
 
-Setting a team up for the first time? [Recommended team setup](team-setup.md) has a starting
-point.
+To create a team, start with [Set up a team](team-setup.md). To bring a whole workspace over,
+use the [adoption checklist](setup.md).
 
 ??? note "Sub-teams and private teams"
     Linear lets you nest teams. A [sub-team](https://linear.app/docs/sub-teams) can inherit its
