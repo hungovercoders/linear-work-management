@@ -92,6 +92,12 @@ def main() -> int:
         for item in items:
             need("docs/whats-fixed.md", item[0].upper() + item[1:], f"{kind} item")
 
+    # 6b. Every shared view is named on the page that explains it.
+    for view in m["workspace"]["views"]:
+        page = "docs/flow.md" if view["name"].startswith("Waiting in") else "docs/dashboards.md"
+        need(page, view["name"], "shared view")
+    need("docs/setup.md", "task workspace:setup", "the command that sets the workspace up")
+
     # 7. The dated Linear page carries the date and the owner's recheck period.
     checked, recheck = m["guide"]["linear_checked"], m["guide"]["recheck_after_days"]
     need("docs/linear-now.md", f"{checked.day} {checked:%B %Y}", "the date Linear was last checked")

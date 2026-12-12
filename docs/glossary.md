@@ -31,6 +31,9 @@ Sub-issue
 Fixed, default, example
 :   The three kinds of statement in this guide: the same for everyone, where a team starts, and an illustration. [What's fixed and what's yours](whats-fixed.md)
 
+Workspace setup
+:   The shared labels, project statuses and views every team uses, created by `task workspace:setup`. [Setup checklist](setup.md)
+
 Lead team
 :   The one team named as driving a project or an initiative. Other teams can still contribute
 

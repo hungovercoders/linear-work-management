@@ -12,11 +12,23 @@ This is one-time setup. For keeping things in order afterwards, use the
 
 ## Workspace level (once, for everyone)
 
+One command creates the shared labels, project statuses and views that are missing. Run it
+without `--apply` first, and it lists what it would create.
+
+```bash
+task workspace:setup -- --apply
+```
+
+It matches a view by its name and leaves an existing one alone, so check the names it reports
+against the views you already have. `task workspace:check` says what is still missing, and
+[`model.yml`](model.yml) lists each view with its filter under `workspace`.
+
 #### Workflow states: [States and labels](teams.md#the-shared-state-sets)
 
 - [x] Project statuses: Idea → Scoping → Planned → In Progress → Launching →
       Completed / Canceled ([settings](https://linear.app/happydevs/settings/projects))
-- [ ] **Paused** project status added (the API can't create a `paused`-type; one click in settings)
+- [ ] **Paused** project status added. The command tries, and says so if Linear refuses. It is
+      one click in settings
 - [x] Initiative statuses: Proposed / Planned / Active / Completed / Canceled, Linear-native
       with nothing to configure
 
@@ -31,7 +43,9 @@ This is one-time setup. For keeping things in order afterwards, use the
 
 #### Views: [Dashboards](dashboards.md)
 
-- [x] The six drift views plus SLA health plus portfolio ranking exist and are shared
+- [x] The six drift views plus SLA health plus delivery ranking exist and are shared
+- [ ] The three [Flow](flow.md#set-up-the-views) views exist, sorted oldest first with time in
+      status showing
 
 #### Integrations: [Integrations](integrations.md) ([settings](https://linear.app/happydevs/settings/integrations))
 

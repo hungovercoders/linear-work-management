@@ -81,6 +81,21 @@ tasks:
     cmds:
       - "{{.PY}} scripts/test_doctor.py"
 
+  workspace:setup:
+    desc: 'Create the shared labels, project statuses and views the workspace is missing. Usage: task workspace:setup [-- --apply]'
+    cmds:
+      - "{{.PY}} scripts/linear_workspace.py setup {{.CLI_ARGS}}"
+
+  workspace:check:
+    desc: Report which shared labels, project statuses and views the workspace is missing.
+    cmds:
+      - "{{.PY}} scripts/linear_workspace.py check"
+
+  workspace:test:
+    desc: Exercise the workspace script against an in-memory workspace.
+    cmds:
+      - "{{.PY}} scripts/test_workspace.py"
+
   team:new:
     desc: 'Create a Linear team to the recommended setup. Usage: task team:new -- --name Payments --key PAY [--duty EMAIL] [--apply]'
     cmds:

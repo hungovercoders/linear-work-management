@@ -103,6 +103,87 @@ team:
       duty: nobody works in the template team
       members: nobody works in the template team
 
+# What the whole workspace shares. `task workspace:setup` creates what is missing, and the
+# doctor reports it. The label groups above are part of it. See docs/setup.md.
+workspace:
+  # Label groups that also exist as project labels, so they can go on a project.
+  project_labels: [spend, product]
+  # Linear's type for each project status.
+  project_status_types:
+    Idea: backlog
+    Scoping: backlog
+    Planned: planned
+    In Progress: started
+    Launching: started
+    Paused: paused
+    Completed: completed
+    Canceled: canceled
+  # Shared views. `lists` is what the view lists, and `filter` is Linear's own filter for it.
+  # A view that already exists under the same name is left as it is.
+  views:
+    - name: Unclassified issues
+      lists: issues
+      about: Open issues with no project and no bau/* label. Should be empty.
+      filter:
+        project: {"null": true}
+        labels: {every: {parent: {name: {neq: bau}}}}
+        state: {type: {nin: [triage, completed, canceled]}}
+    - name: Project and BAU at once
+      lists: issues
+      about: Issues in a project that also carry a bau/* label. Should be empty.
+      filter:
+        project: {"null": false}
+        labels: {some: {parent: {name: {eq: bau}}}}
+        state: {type: {nin: [completed, canceled]}}
+    - name: Ownerless projects
+      lists: projects
+      about: Open projects with no named lead. Should be empty.
+      filter:
+        lead: {"null": true}
+        status: {type: {nin: [completed, canceled]}}
+    - name: Ownerless initiatives
+      lists: initiatives
+      about: Initiatives with no named owner. Should be empty.
+      filter:
+        owner: {"null": true}
+    - name: Undated delivery projects
+      lists: projects
+      about: Planned or later, with a start or end date missing. Should be empty.
+      filter:
+        status: {type: {in: [planned, started]}}
+        or: [{startDate: {"null": true}}, {targetDate: {"null": true}}]
+    - name: Violated dependencies
+      lists: projects
+      about: Projects whose dependency dates no longer work. Should be empty.
+      filter:
+        hasViolatedRelations: {eq: true}
+    - name: SLA health
+      lists: issues
+      about: Open issues with an SLA deadline.
+      filter:
+        slaBreachesAt: {"null": false}
+        state: {type: {nin: [completed, canceled]}}
+    - name: Delivery ranking
+      lists: projects
+      about: Delivery projects, to put in order of priority.
+      filter:
+        status: {type: {in: [planned, started]}}
+    - name: Waiting in Planning
+      lists: issues
+      about: Sort oldest first and show time in status. The top issue has waited longest.
+      filter:
+        state: {name: {eq: Planning}}
+    - name: Waiting in Todo
+      lists: issues
+      about: Sort oldest first and show time in status. The top issue has waited longest.
+      filter:
+        state: {name: {eq: Todo}}
+    - name: Waiting in Review
+      lists: issues
+      about: Sort oldest first and show time in status. The top issue has waited longest.
+      filter:
+        state: {name: {eq: In Review}}
+
 updates:
   project: {every: week, while: [In Progress, Launching], channel: "#project-updates", by: project lead}
   initiative: {every: month, while: [Active], channel: "#initiative-updates", by: initiative owner}

@@ -21,6 +21,9 @@ task doctor:test   # exercise the doctor's checks without a workspace
 task team:new      # create a Linear team to the recommended setup (-- --name N --key K [--apply])
 task team:check    # report how each team differs from the template team
 task team:test     # exercise the team script against an in-memory workspace
+task workspace:setup  # create the shared labels, project statuses and views (-- --apply to write)
+task workspace:check  # report which of those the workspace is missing
+task workspace:test   # exercise the workspace script against an in-memory workspace
 ```
 
 ## The model file
@@ -41,6 +44,13 @@ releases. Put that kind of detail there, and move `guide.linear_checked` when yo
 to match and checks teams against it, and the doctor runs the same check. A new setting needs
 an entry in `SETTING_CHECK` in that script, which `task model:check` enforces. `task team:test`
 runs it against an in-memory workspace, so it needs no Linear account.
+
+## The workspace
+
+`workspace` in the model file lists what every team shares beyond the label groups: project
+statuses and the shared views, each with Linear's own filter. `scripts/linear_workspace.py`
+creates what is missing and the doctor reports it. A view added there must be named on the
+Dashboards or Flow page, which `task model:check` enforces.
 
 ## The slide deck
 

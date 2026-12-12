@@ -17,6 +17,7 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 
 import linear_team
+import linear_workspace
 import model
 
 API = "https://api.linear.app/graphql"
@@ -247,6 +248,15 @@ def main() -> int:
                 flag("team setup — differs from the template team", f"{key}: {gap.message}")
     except linear_team.LinearError as err:
         flag("team setup — differs from the template team", f"not checkable: {err}")
+
+    # ---- What the whole workspace shares (docs/model.yml, `workspace`) ----------------
+    # Missing issue labels are already under `taxonomy`, so they aren't repeated here.
+    try:
+        for gap in linear_workspace.current(linear_workspace.Api(), MODEL):
+            if not gap.message.startswith("the label "):
+                flag("workspace setup — a shared label, status or view is missing", gap.message)
+    except linear_team.LinearError as err:
+        flag("workspace setup — a shared label, status or view is missing", f"not checkable: {err}")
 
     # ---- The guide itself: is its account of Linear's features still fresh? -----------
     guide = MODEL["guide"]
