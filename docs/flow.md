@@ -15,7 +15,7 @@ Todo
 :   Ready work nobody is starting. *Start what's refined before refining more.*
 
 In Progress
-:   Issues are too big, or quietly blocked. *Split them, and record blockers as relations.*
+:   Issues are too big, or quietly blocked. *Split them, and record blockers as [relations](https://linear.app/docs/issue-relations).*
 
 In Review
 :   Not enough reviewing. *Make changes smaller, or review before starting something new.*

@@ -7,7 +7,7 @@ A [project](https://linear.app/docs/projects) is a piece of work with a start, a
 leading it. Its job is to move a Key Result on an [initiative](initiatives.md).
 </div>
 
-[Open the projects list in Linear](https://linear.app/happydevs/projects/all){ .md-button }
+[Open the projects list in Linear]({{ linear }}/projects/all){ .md-button }
 
 ??? abstract "See it as a diagram"
     ![Project lifecycle: Idea and Scoping, the decision at Planned, then In Progress, Launching and Completed.](diagrams/project-lifecycle.svg)
@@ -97,9 +97,9 @@ moved, say that.
 
 === "By hand"
 
-    1. Create a project in [Linear](https://linear.app/happydevs/projects/all).
+    1. Create a project in [Linear]({{ linear }}/projects/all).
     2. Set the lead and status, plus everything in the list above if it's planned.
-    3. Paste [`template.md`](https://github.com/hungovercoders/linear-work-management/blob/main/skills/linear-project/template.md)
+    3. Paste [`template.md`]({{ repo }}/blob/main/skills/linear-project/template.md)
        into the description and fill it in.
     4. Connect the `#project-updates` Slack channel.
 
@@ -110,7 +110,7 @@ If your project can't start until another finishes, record it with Linear's **Bl
 moves.
 
 On the project, press `⌘K` and choose *Dependencies*. Or on the
-[timeline](https://linear.app/happydevs/projects/all) ([how it
+[timeline]({{ linear }}/projects/all) ([how it
 works](https://linear.app/docs/timeline)), drag from the end of one project's bar to another. The
 line between them is blue while the dates work and red when they don't. Red means the two leads need
 to talk.

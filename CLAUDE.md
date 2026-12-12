@@ -24,6 +24,8 @@ task team:test     # exercise the team script against an in-memory workspace
 task workspace:setup  # create the shared labels, project statuses and views (-- --apply to write)
 task workspace:check  # report which of those the workspace is missing
 task workspace:test   # exercise the workspace script against an in-memory workspace
+task adopt            # point the guide at another organisation and workspace (-- --org O --workspace W --team K)
+task adopt:check      # the files that can't read the model still agree with it
 ```
 
 ## The model file
@@ -32,6 +34,17 @@ task workspace:test   # exercise the workspace script against an in-memory works
 for each kind of BAU, update cadences and the doctor's thresholds. Change a value there first.
 `task model:check` (and CI) then names any page or skill that still states the old one. The
 doctor reads its labels and thresholds from the same file.
+
+`linear` in the same file holds the workspace's address, its name, an example team key and
+the ids of the shared views. A guide page never writes the workspace address. It writes
+`{{ linear }}/inbox`, `{{ team }}`, `{{ workspace }}` or `{{ view: SLA health }}`, and the
+site build, the slides and `llms.txt` fill those in. `task model:check` fails on a page that
+names the workspace outright.
+
+`guide.site` and `guide.repo` say where the guide is published and kept, and pages write
+`{{ site }}`, `{{ repo }}`, `{{ org }}`, `{{ plugin }}` or `{{ marketplace }}`. A few files can't
+read the model: `mkdocs.yml`, the plugin files, the skills, the READMEs and the issue forms.
+`task adopt` rewrites those, and `task model:check` fails when one disagrees.
 
 The file also says who owns the guide and when Linear's own features were last checked
 (`guide`), and which statements are fixed, a default or an example (`standing`).
@@ -44,6 +57,10 @@ releases. Put that kind of detail there, and move `guide.linear_checked` when yo
 to match and checks teams against it, and the doctor runs the same check. A new setting needs
 an entry in `SETTING_CHECK` in that script, which `task model:check` enforces. `task team:test`
 runs it against an in-memory workspace, so it needs no Linear account.
+
+The template team is a working team: it owns this guide, and what people raise about the guide
+arrives in its Triage (`docs/raise.md`). It uses only the standard labels and templates,
+because new teams copy its settings.
 
 ## The workspace
 
@@ -88,6 +105,13 @@ Repo content and skill prose follow [`STYLE.md`](STYLE.md) — plain, varied, hu
 doesn't read as machine-drafted. The countable tells are enforced by `task lint:prose`, which
 also runs in CI (`.github/workflows/deploy.yml`) and blocks the build on failure. `STYLE.md` is
 an authoring instruction for this repo, not part of the Ways of Working the guide teaches.
+
+## Versions
+
+`.claude-plugin/plugin.json` carries the version. Move it when a rule, a default or what a skill
+does changes, and add an entry to `docs/changelog.md`. `task model:check` fails if the current
+version has no entry. Move `guide.practices_reviewed` in the model file after each quarterly
+review of the practices.
 
 ## Conventions
 

@@ -17,7 +17,7 @@ Team
 :   The group that owns a set of issues, with its own Triage, cycles and states. A team can lead projects and initiatives that other teams also work on. An issue belongs to one team only. [Teams](how-teams-work.md)
 
 Template team
-:   A team nobody works in, holding the recommended settings. New teams copy it, and the doctor checks every team against it. [Set up a team](team-setup.md#the-template-team)
+:   The team that owns the ways of working and works to them. It holds the recommended settings, new teams copy it, and the doctor checks every team against it. [Raise something](raise.md) [Set up a team](team-setup.md#the-template-team)
 
 Squad
 :   A team of four to six where every member leads a project. Small enough to follow what everyone's agents are doing, with enough people to cover for each other. [Run a team](team-rhythm.md#squads)
@@ -38,7 +38,7 @@ Lead team
 :   The one team named as driving a project or an initiative. Other teams can still contribute
 
 Service level
-:   A standing promise a team keeps. In Linear it's an SLA rule on a kind of BAU work, such as incidents or vulnerabilities. It doesn't reset each quarter, and BAU work exists to keep it. [Set up a team](team-setup.md#service-levels)
+:   A standing promise a team keeps. In Linear it's an [SLA]({{ view: SLA health }}) rule on a kind of BAU work, such as incidents or vulnerabilities. It doesn't reset each quarter, and BAU work exists to keep it. [Set up a team](team-setup.md#service-levels)
 
 Delegate
 :   The agent doing the work on an issue. The assignee is always a person, and stays accountable. [Working with agents](agents.md)
@@ -87,7 +87,7 @@ Linear Asks
 :   Linear's way of turning a Slack message into an issue. Each team has an asks channel that feeds its Triage. [Integrations](integrations.md#linear-asks)
 
 Triage responsibility
-:   Linear's duty rota. The named person who decides what happens to each item in Triage
+:   Linear's duty rota for a team's [Triage]({{ linear }}/team/{{ team }}/triage). The named person who decides what happens to each item in Triage
 
 The five outcomes
 :   What a triage decision can be: accept into a project, accept as BAU, redirect, merge or decline
@@ -136,5 +136,5 @@ Drift
 :   Anything that has slipped out of line with the rules. [Dashboards](dashboards.md)
 
 Pulse
-:   Linear's feed of project and initiative updates. [Updates](communications.md)
+:   Linear's [feed]({{ linear }}/pulse) of project and initiative updates. [Updates](communications.md)
 

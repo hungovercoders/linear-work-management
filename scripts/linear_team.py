@@ -419,7 +419,7 @@ def main(argv: list[str] | None = None, api: Api | None = None) -> int:
     template = sub.add_parser("template", help="create or repair the template team")
     for p in (new, line, template):
         p.add_argument("--apply", action="store_true", help="write to Linear; without it, only report")
-    for p in (new, line):
+    for p in (new, line, template):
         p.add_argument("--duty", metavar="EMAIL", help="the person to put on Triage duty")
     args = parser.parse_args(argv)
     api, m = api or Api(), model.load()
@@ -432,12 +432,12 @@ def main(argv: list[str] | None = None, api: Api | None = None) -> int:
             return 1 if any(results.values()) else 0
 
         if args.command == "template":
-            name, key, duty = m["team"]["template"]["name"], m["team"]["template"]["key"], None
+            name, key = m["team"]["template"]["name"], m["team"]["template"]["key"]
         else:
             name, key = getattr(args, "name", None), args.key.upper()
-            duty = api.user_id(args.duty) if args.duty else None
-            if args.duty and not duty:
-                raise LinearError(f"nobody in the workspace has the email {args.duty}")
+        duty = api.user_id(args.duty) if args.duty else None
+        if args.duty and not duty:
+            raise LinearError(f"nobody in the workspace has the email {args.duty}")
         if args.command != "align" and not create(api, name, key, m, args.apply):
             print("It would then get the shared states, an issue template for each kind of BAU, "
                   "and the settings in docs/model.yml.\nNothing was changed. Add --apply to do it.")

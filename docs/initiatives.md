@@ -8,7 +8,7 @@ tell us whether we got it. You say why it matters. The [projects](projects.md) u
 how.
 </div>
 
-[Open the initiatives list in Linear](https://linear.app/happydevs/initiatives){ .md-button }
+[Open the initiatives list in Linear]({{ linear }}/initiatives){ .md-button }
 
 ??? abstract "See it as a diagram"
     ![Where an initiative comes from: one project graduating, several aggregating, or leadership naming an outcome.](diagrams/initiative-origin.svg)
@@ -76,9 +76,9 @@ say so in yours.
 
 === "By hand"
 
-    1. Create an initiative in [Linear](https://linear.app/happydevs/initiatives).
+    1. Create an initiative in [Linear]({{ linear }}/initiatives).
     2. Set the owner, status (`Proposed`) and target date in Linear's own fields.
-    3. Paste [`template.md`](https://github.com/hungovercoders/linear-work-management/blob/main/skills/linear-initiative/template.md)
+    3. Paste [`template.md`]({{ repo }}/blob/main/skills/linear-initiative/template.md)
        into the description and fill it in.
     4. Connect the `#initiative-updates` Slack channel.
 

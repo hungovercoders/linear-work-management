@@ -94,6 +94,9 @@ An idea you want to explore
 :   A project in `Idea`. It needs a lead and a line on what you're exploring. This is the easiest
     way to start anything.
 
+In Linear: [your inbox]({{ linear }}/inbox) · [My Issues]({{ linear }}/my-issues/assigned) ·
+[initiatives]({{ linear }}/initiatives) · [projects]({{ linear }}/projects/all)
+
 ## Let the skills do the routine parts
 
 You don't have to remember the templates. Ask Claude to "draft an initiative", "write up this

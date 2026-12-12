@@ -14,45 +14,47 @@ arranged the way it is.
 
 ## What you'll see { #what-youll-see }
 
-Eight words cover most of Linear. The [glossary](glossary.md) has the rest.
+Eight words cover most of Linear. The [glossary](glossary.md) has the rest. Each link on this
+page opens that place in our Linear workspace. Where a link names the `{{ team }}` team,
+swap in your team's key.
 
 Workspace
 :   Everything we keep in Linear. There is one, and every team shares it.
 
-Team
+[Team]({{ linear }}/team/{{ team }}/all)
 :   The group you belong to. It has its own issues, its own Triage and its own cycles, and it
     sits in your sidebar.
 
-Issue
-:   One task. It has an ID such as `GRI-123`, an assignee, a status, a priority and labels.
+[Issue]({{ linear }}/team/{{ team }}/active)
+:   One task. It has an ID such as `{{ team }}-123`, an assignee, a status, a priority and labels.
 
-Project
+[Project]({{ linear }}/projects/all)
 :   A piece of work made of issues, with one lead and a target date.
 
-Initiative
+[Initiative]({{ linear }}/initiatives)
 :   An outcome we want, which projects serve.
 
-Cycle
+[Cycle]({{ linear }}/team/{{ team }}/cycles)
 :   The issues your team has agreed to do in a set period, a week by default.
 
-Triage
+[Triage]({{ linear }}/team/{{ team }}/triage)
 :   Your team's inbox for work nobody planned. Whoever is on duty decides what happens to it.
 
-View
+[View]({{ linear }}/views/issues)
 :   A saved filter, such as every open bug or everything due this month.
 
 ## Where to look each morning { #each-morning }
 
-Inbox
+[Inbox]({{ linear }}/inbox)
 :   Your notifications: an issue assigned to you, a mention, a reply. Clear it first.
 
-My Issues
+[My Issues]({{ linear }}/my-issues/assigned)
 :   Everything assigned to you, across every team.
 
-Your team's current cycle
+[Your team's current cycle]({{ linear }}/team/{{ team }}/cycle/active)
 :   What the team agreed to do this week, by status. This is the board to stand in front of.
 
-Favourites
+[Favourites](https://linear.app/docs/favorites)
 :   Star a project, a view or a cycle and it stays at the top of your sidebar.
 
 ## Take an issue from Todo to Done { #todo-to-done }
@@ -72,14 +74,15 @@ Favourites
 ## Raise something { #raise }
 
 Work you plan to do for a project
-:   Create an [issue in the project](issues/project-work.md), with a type and a priority.
+:   Open the [project]({{ linear }}/projects/all) and create an [issue in it](issues/project-work.md), with a
+    type and a priority.
 
 Something broke, or someone asked for help
 :   Post it in your team's asks channel in Slack. It lands in [Triage](issues/triage.md), and
     whoever is on duty picks it up.
 
 An idea nobody has agreed to yet
-:   An issue in Backlog. Nobody has promised it, and nobody is counting how long it waits.
+:   An issue in your team's [Backlog]({{ linear }}/team/{{ team }}/backlog). Nobody has promised it, and nobody is counting how long it waits.
 
 ## Keys worth learning { #keys }
 
@@ -98,7 +101,7 @@ An idea nobody has agreed to yet
 
 - Ask your team owner to add you to your home team
 - Star your team's current cycle and its initiatives
-- Connect Slack and GitHub under your own account settings in Linear
+- Connect Slack and GitHub under your own [account settings]({{ linear }}/settings/account/connections) in Linear
 - Install [the skills](skills/index.md), so Claude can do the routine parts
 - Take one issue from Todo to Done
 - Raise one issue yourself

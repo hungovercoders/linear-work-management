@@ -7,7 +7,7 @@ An issue is one task: small enough for one person to finish, and clear enough th
 agrees when it's done.
 </div>
 
-[Open the issues list in Linear](https://linear.app/happydevs/team/GRI/all){ .md-button }
+[Open the issues list in Linear]({{ linear }}/team/{{ team }}/all){ .md-button }
 
 ??? abstract "See it as a diagram"
     ![Issue lifecycle: Triage and project work both lead to Backlog, then Planning, Todo, In Progress, In Review and Done.](../diagrams/issue-lifecycle.svg)

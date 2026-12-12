@@ -8,6 +8,7 @@ states a label the model doesn't have, or when a page that should carry a model 
     task model:check      # or: python scripts/check_model.py
 """
 import datetime
+import json
 import re
 import sys
 
@@ -22,12 +23,36 @@ def text(rel: str) -> str:
     return (ROOT / rel).read_text(encoding="utf-8")
 
 
+def workspace_links(m: dict) -> list[str]:
+    """Pages that name the workspace outright, or use a placeholder the build can't fill."""
+    out, address = [], m["linear"]["url"].split("://", 1)[-1]
+    for path in sorted((ROOT / "docs").rglob("*.md")):
+        rel = path.relative_to(ROOT)
+        if rel.parts[1] == "slides" or path.name.startswith("llms"):
+            continue
+        page = path.read_text(encoding="utf-8")
+        if address in page:
+            out.append(f"{rel}: writes {address} outright; use {{{{ linear }}}} so it follows docs/model.yml")
+        try:
+            model.expand(page, m)
+        except ValueError as err:
+            out.append(f"{rel}: {err}")
+    names = {v["name"] for v in m["workspace"]["views"]}
+    for name in m["linear"].get("views") or {}:
+        if name not in names:
+            out.append(f"docs/model.yml: linear.views names {name!r}, which is not one of workspace.views")
+    return out
+
+
 def main() -> int:
     m = model.load()
     problems: list[str] = []
 
+    problems += workspace_links(m)
+    problems += __import__("adopt").stale(m)                # mkdocs.yml, the plugin files and the skills
+
     def need(rel: str, needle: str, what: str) -> None:
-        if needle not in text(rel).replace("`", ""):
+        if needle not in model.expand(text(rel), m).replace("`", "") if rel.startswith("docs/") and rel.endswith(".md") else needle not in text(rel).replace("`", ""):
             problems.append(f"{rel}: missing {what} ({needle!r})")
 
     # 1. No prose names a label the model doesn't have.
@@ -112,6 +137,15 @@ def main() -> int:
     if age > recheck:
         print(f"Warning: Linear's features were last checked {age} days ago "
               f"(docs/linear-now.md). Recheck, then move guide.linear_checked.\n")
+    need("docs/raise.md", f"more than {m['guide']['review_after_days']} days old", "the review period")
+    need("docs/raise.md", f"({key})", "the template team's key")
+    need("skills/linear-guide-feedback/SKILL.md", f"({key})", "the template team's key")
+    version = json.loads(text(".claude-plugin/plugin.json"))["version"]
+    need("docs/changelog.md", f"## {version},", "an entry for the current version")
+    age = (datetime.date.today() - m["guide"]["practices_reviewed"]).days
+    if age > m["guide"]["review_after_days"]:
+        print(f"Warning: the practices were last reviewed {age} days ago. "
+              f"Review them, then move guide.practices_reviewed.\n")
 
     if problems:
         print("Model check: the guide or skills disagree with docs/model.yml.\n")

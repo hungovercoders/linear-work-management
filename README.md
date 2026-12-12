@@ -85,9 +85,18 @@ once with **GitHub Actions** as the source (repo Settings → Pages → Build an
 
 ---
 
-## Build roadmap
+## Change it
 
-Tracked under **[GRI-68](https://linear.app/happydevs/issue/GRI-68)** — Foundation first
-(this), then one sub-issue at a time, each on its own branch: initiatives, projects,
-issues, BAU & triage, teams/states/labels, SLAs, communication, dashboards, integrations,
-and the full skills (author, triage, weekly-update, doctor).
+The ways of working are never finished. To say a rule is wrong, a practice has moved on or a
+skill misbehaved, use the link at the foot of any page of the guide, or raise an
+[issue](https://github.com/hungovercoders/linear-work-management/issues/new/choose).
+[`CONTRIBUTING.md`](CONTRIBUTING.md) covers making the change, and
+[`docs/changelog.md`](docs/changelog.md) lists what each version altered.
+
+## Make it yours
+
+The repository is a template. Copy it, run `task adopt` with your organisation, Linear
+workspace and a team key, and you have your own guide and skills marketplace.
+[`docs/adopt.md`](docs/adopt.md) walks through it, including how to take later improvements.
+
+Licensed under the [MIT licence](LICENSE).

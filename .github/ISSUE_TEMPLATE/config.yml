@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Ask a question, or talk something over first
+    url: https://github.com/hungovercoders/linear-work-management/discussions
+    about: Not sure it's a problem yet? Start a discussion.
+  - name: How changes to the guide are made
+    url: https://hungovercoders.github.io/linear-work-management/raise/
+    about: Where a report goes, who decides and how fast.

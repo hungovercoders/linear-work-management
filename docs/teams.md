@@ -14,12 +14,12 @@ How your team runs day to day is up to you. You can add your own states and labe
 remove or rename a shared one.
 
 !!! example "For example"
-    The `happydevs` team has a Review Requested state next to the shared ones, and that's fine.
+    The `{{ workspace }}` team has a Review Requested state next to the shared ones, and that's fine.
     Renaming `Done` would not be.
 
 ## Labels { #the-label-taxonomy }
 
-Browse them in [Linear settings](https://linear.app/happydevs/settings/labels). Linear's docs explain
+Browse them in [Linear settings]({{ linear }}/settings/labels). Linear's docs explain
 [label groups](https://linear.app/docs/labels).
 
 | Group | Values | Goes on |
@@ -96,4 +96,4 @@ and a team that chooses differently [records why](team-setup.md#staying-set-up).
 Every team has a named owner and named members. [How teams work](how-teams-work.md) explains what a team
 owns and what it doesn't. We suggest each person has one home team, even
 if they work across several projects. Manage teams in
-[Linear settings](https://linear.app/happydevs/settings/teams).
+[Linear settings]({{ linear }}/settings/teams).

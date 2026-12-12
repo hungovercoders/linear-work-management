@@ -36,7 +36,7 @@ The template team's settings
 :   Triage, cycles and the rest of [what a new team starts with](team-setup.md#the-template-team).
 
 Cycle length
-:   Weekly to begin with. Fortnightly if a week is too short to finish anything.
+:   [Cycles]({{ linear }}/team/{{ team }}/cycles) run weekly to begin with. Fortnightly if a week is too short to finish anything.
 
 Team size
 :   [Four to six people](team-rhythm.md#squads): few enough to follow each other's work, enough
@@ -74,8 +74,8 @@ The eight things to look at
 ## Keeping the guide current
 
 The guide has an owner, named under `guide` in [`model.yml`](model.yml). They review it each
-quarter, in the same retrospective that scores the objectives, and anyone can propose a change
-with a pull request. [Further reading](further-reading.md) lists the books behind its choices.
+quarter, in the same retrospective that scores the objectives, and anyone can [raise a change](raise.md)
+or open a pull request. [What changed](changelog.md) lists each version. [Further reading](further-reading.md) lists the books behind its choices.
 
 Linear changes faster than that. So one page, [Linear, as of now](linear-now.md), holds
 everything that depends on Linear's plans and newest features, with the date it was last

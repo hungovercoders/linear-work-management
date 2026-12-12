@@ -61,8 +61,9 @@ leaves everything else alone.
 
 ### The template team { #the-template-team }
 
-A team called Template team (`TPL`) holds the recommended settings, and nobody works in it. New
-teams copy it. If you create a team by hand, pick it under *Copy settings from* and you get
+A team called Template team (`TPL`) holds the recommended settings, and new teams copy it. It
+is a working team too: it [owns this guide](raise.md#who-owns-it) and works to it, so the
+settings are in use every week. Add nothing to it that other teams shouldn't get. If you create a team by hand, pick it under *Copy settings from* and you get
 most of the same result. Its settings are listed under `team` in [`model.yml`](model.yml), and
 `task team:template -- --apply` creates or repairs it.
 
@@ -114,7 +115,7 @@ arrives already labelled, with its SLA running.
 | Support | `bau/support` | `template-action` |
 
 The description templates are in the
-[`linear-issue` folder](https://github.com/hungovercoders/linear-work-management/tree/main/skills/linear-issue).
+[`linear-issue` folder]({{ repo }}/tree/main/skills/linear-issue).
 
 From then on Linear does the measuring:
 

@@ -2,8 +2,11 @@
 
 <div class="lwm-lead" markdown>
 Everything that needs switching on in Linear for this [way of working](index.md). Ticked items
-are already done in `happydevs`, and each heading links to the page that explains it.
+are already done in `{{ workspace }}`, and each heading links to the page that explains it.
 </div>
+
+Adopting this in another workspace? Set its address and a team key under `linear` in
+[`model.yml`](model.yml), and every link in the guide follows.
 
 This is one-time setup. For keeping things in order afterwards, use the
 [dashboards and the doctor](dashboards.md).
@@ -26,13 +29,13 @@ the views you have. `task workspace:check` says what is still missing, and
 #### Workflow states: [States and labels](teams.md#the-shared-state-sets)
 
 - [x] Project statuses: Idea → Scoping → Planned → In Progress → Launching →
-      Completed / Canceled ([settings](https://linear.app/happydevs/settings/projects))
+      Completed / Canceled ([settings]({{ linear }}/settings/projects))
 - [ ] **Paused** project status added. The command tries to add it, and tells you if Linear
       refuses. Adding it in settings takes one click
 - [x] Initiative statuses: Proposed / Planned / Active / Completed / Canceled, Linear-native
       with nothing to configure
 
-#### Labels: [the label groups](teams.md#the-label-taxonomy) ([settings](https://linear.app/happydevs/settings/labels))
+#### Labels: [the label groups](teams.md#the-label-taxonomy) ([settings]({{ linear }}/settings/labels))
 
 - [x] `type/` group: `action` (default) · `feature` · `bug` · `analysis` · `spike`
 - [x] `bau/` group: `incident` · `vulnerability` · `defect` · `query` · `compliance` · `support` · `toil`
@@ -47,7 +50,7 @@ the views you have. `task workspace:check` says what is still missing, and
 - [ ] The three [Flow](flow.md#set-up-the-views) views exist, sorted oldest first with time in
       status showing
 
-#### Integrations: [Integrations](integrations.md) ([settings](https://linear.app/happydevs/settings/integrations))
+#### Integrations: [Integrations](integrations.md) ([settings]({{ linear }}/settings/integrations))
 
 - [x] GitHub connected; PR → issue state automation per team
 - [x] Slack connected
@@ -76,7 +79,8 @@ says what is still open.
 
 #### The template team: [what new teams copy](team-setup.md#the-template-team)
 
-- [ ] The template team exists (`task team:template -- --apply`)
+- [ ] The template team exists, with someone on Triage duty (`task team:template -- --duty you@example.com --apply`)
+- [ ] This repository is linked to the template team in Linear's GitHub settings, so [what people raise](raise.md) arrives in its Triage
 
 #### Issue states: [the shared set](teams.md#issue-states)
 

@@ -42,7 +42,7 @@ initiative's evidence is the updates from its projects.
 
 ## Catching up with Pulse
 
-[Pulse](https://linear.app/happydevs/pulse) is Linear's feed of every update
+[Pulse]({{ linear }}/pulse) is Linear's feed of every update
 ([how it works](https://linear.app/docs/pulse)). Its *For me* tab
 shows the work you're involved in, and it can send you a daily or weekly digest.
 

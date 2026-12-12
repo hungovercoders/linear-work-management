@@ -16,9 +16,11 @@ import posixpath
 import re
 import sys
 
+import model
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
-SITE = "https://hungovercoders.github.io/linear-work-management/"
+SITE = model.load()["guide"]["site"].rstrip("/") + "/"
 
 
 def nav_pages() -> list[str]:
@@ -110,7 +112,7 @@ def main() -> int:
              "## Pages", ""]
     full = []
     for page in pages:
-        flat = flatten((DOCS / page).read_text(encoding="utf-8"), page)
+        flat = flatten(model.expand((DOCS / page).read_text(encoding="utf-8")), page)
         title, lead = title_and_lead(flat)
         index.append(f"- [{title}]({url_for(page)})" + (f": {lead}" if lead else ""))
         full.append(f"<!-- {url_for(page)} -->\n\n{flat}")

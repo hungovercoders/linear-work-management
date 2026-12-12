@@ -2,7 +2,7 @@
 
 <div class="lwm-lead" markdown>
 GitHub moves issues along as code ships. Slack carries updates out and brings requests in. Both are
-set up once in [Linear settings](https://linear.app/happydevs/settings/integrations).
+set up once in [Linear settings]({{ linear }}/settings/integrations).
 </div>
 
 ??? abstract "See it as a diagram"
@@ -11,7 +11,7 @@ set up once in [Linear settings](https://linear.app/happydevs/settings/integrati
 ## GitHub
 
 The [GitHub integration](https://linear.app/docs/github-integration) is connected to the
-[hungovercoders](https://github.com/hungovercoders) organisation. For code
+[{{ org }}](https://github.com/{{ org }}) organisation. For code
 work, you never need to move an issue by hand.
 
 1. Copy the branch name from the issue (`Cmd/Ctrl` `Shift` `.`) and create your branch with it.
@@ -23,7 +23,7 @@ work, you never need to move an issue by hand.
   <li class="is-done"><b>Merge</b>Issue moves to Done</li>
 </ol>
 
-If you didn't start from the issue's branch name, write *Fixes GRI-123* in the pull request
+If you didn't start from the issue's branch name, write *Fixes {{ team }}-123* in the pull request
 description. That links the issue and closes it on merge.
 
 ## Slack
