@@ -56,7 +56,7 @@ Each sub-issue
   <li class="is-done"><b>Parent closes</b>When the last one is done</li>
 </ol>
 
-Small releases are what keep work moving. Each sub-issue is reviewed and shipped in hours, so
+Small releases keep work moving. Each sub-issue is reviewed and shipped in hours, so
 nothing waits on one large pull request, and a parent that's half done has still delivered
 something.
 
@@ -65,8 +65,7 @@ and the [template team](../team-setup.md#the-template-team) has it switched on. 
 one closes, check the parent's "done" has been met. If it hasn't, add the sub-issue that's
 missing.
 
-A task that really is one release needs no sub-issues. Skip them, and treat the issue as its
-own parent.
+A task that is a single release needs no sub-issues.
 
 ## Use Linear's fields { #native-fields-not-prose }
 

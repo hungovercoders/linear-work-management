@@ -1,9 +1,8 @@
 # Linear, as of now
 
 <div class="lwm-lead" markdown>
-What in this guide depends on Linear's plans and newest features. Last checked on
-12 December 2026. The rest of the guide is written to outlast a Linear release, and this page
-is the part that won't.
+Everything in this guide that depends on Linear's plans and newest features, last checked on
+12 December 2026. When Linear ships something, this is the page to correct.
 </div>
 
 !!! warning "How this was checked"
@@ -23,7 +22,7 @@ is the part that won't.
 | Autopilot | Announced, with no date | Nothing yet |
 
 Cloud agents and automations moved to charging by use on 10 December 2026. Before a team
-turns one on, its owner should know who sees the bill.
+turns one on, its owner should know who pays for it.
 
 ## What depends on your plan
 
@@ -31,14 +30,14 @@ turns one on, its owner should know who sees the bill.
 |---|---|---|
 | [SLAs](https://linear.app/docs/sla) | Business or Enterprise | The `linear-triage` skill sets the deadline on each issue |
 | [Linear Asks](https://linear.app/docs/linear-asks-slack) | Business or Enterprise | Raise requests in the team's Triage directly |
-| Settings for each asks channel | Enterprise | A channel for each team as a habit |
+| Settings for each asks channel | Enterprise | Keep a channel for each team by habit |
 | A team leading an initiative | Business or Enterprise | Name the team in the initiative's description |
 | [Insights](https://linear.app/docs/insights) | Business or Enterprise | Use the views on the [Flow](flow.md) page |
 
 ## What the API can't do
 
-`task team:new` sets up most of a team. Three things it leaves to a person, because Linear's
-API has no way to do them:
+`task team:new` sets up most of a team. It leaves three things to a person, because
+Linear's API can't do them:
 
 - Creating an SLA rule. The API can read the rules, so the doctor still checks they exist.
 - Connecting a Slack asks channel.

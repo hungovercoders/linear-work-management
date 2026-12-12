@@ -83,20 +83,19 @@ through what is still missing, `linear-objectives` helps choose the quarter's ob
 
 Four to six people is the size to aim for.
 
-Small, because each person is directing several agents, and each agent is working on
-something different. One person can only keep track of so much of that. A bigger team
-multiplies it past what anyone can follow, and people stop knowing what their teammates'
-agents are doing.
+Keep it small because each person is directing several agents, each working on something
+different, and one person can only keep track of so much. A bigger team multiplies that past
+what anyone can follow, and people stop knowing what their teammates' agents are doing.
 
-Four at least, so there is cover. Someone can be on holiday or off sick, and there is still a
-person who knows the project, can take Triage duty and can review the work.
+Have at least four so that there is cover. When someone is on holiday or off sick, there is
+still a person who knows the project, can take Triage duty and can review the work.
 
 Past six, split the team, and give each half its own Triage and cycles.
 
 Everyone leads a project
 :   Each member leads at least one [project](projects.md): they shape it, build it and post
     its weekly update. Most of the building can be [delegated to agents](agents.md#leading-a-project-with-agents),
-    which is what lets one person carry a whole project.
+    so one person can run a whole project.
 
 One name, and the team's work
 :   [Rule 4](hard-rules.md) puts one name on each project so there is someone to ask. The
@@ -108,13 +107,13 @@ Duties move round
     each cycle. Nobody becomes the only person who knows how.
 
 Everyone reviews
-:   With agents doing more of the building, review is where the team's judgement goes. Review
+:   With agents doing more of the building, review is where the team's judgement is needed. Review
     each other's work, including work an agent did for someone else.
 
 Objectives are chosen together
 :   Use the same three steps for each decision in the quarterly sessions. Everyone writes
     their answer alone or in twos, for five to fifteen minutes. Each group reads theirs out.
-    Then the team agrees one list. It stops the first voice in the room deciding.
+    Then the team agrees one list. That way the first person to speak doesn't decide.
 
 ## Objectives, one quarter at a time
 
