@@ -23,11 +23,11 @@ and post updates.
 - Rule 2: names the Key Result(s) it moves and the delta (say, "activation 22% → 30%"). No KR
   named, no project (once it's past discovery).
 - Rule 4: one named lead, the deliverer, never a team or a pair. Anyone on the team can lead,
-  and the aim is that everyone leads one. The lead shapes the project, builds it and manages
+  and we'd like everyone to lead one. The lead shapes the project, builds it and manages
   it, with agents doing much of the building. If the same person leads most of the team's
   projects, say so and suggest another lead.
-- Its work is shaped as parent issues, each with a sub-issue for every task that can be
-  released by itself. Offer to draft them with `linear-issue` once the project is `Planned`.
+- Shape its work as parent issues, each with a sub-issue for every task that can be released
+  by itself. Offer to draft them with `linear-issue` once the project is `Planned`.
 - Rule 5: start + target-end dates from `Planned` onward, so it can be sequenced.
 - It serves one or more initiatives (many-to-many), and names the KR + delta on each.
   Standalone is allowed but questioned.

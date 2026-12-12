@@ -56,7 +56,7 @@ reviewed.
 Stuck work has its own views on the [Flow](flow.md) page.
 
 ??? note "Creating these views"
-    `task workspace:setup -- --apply` creates any of them that are missing, shared with
-    everyone and with the right filter. It matches by name and leaves a view that already
-    exists alone. Set the grouping and ordering by hand afterwards. Each filter is listed under
+    `task workspace:setup -- --apply` creates whichever of these views are missing, with their
+    filters, and shares them with everyone. It leaves alone any view that already has the same
+    name. Set the grouping and ordering by hand afterwards. Each filter is listed under
     `workspace` in [`model.yml`](model.yml).
