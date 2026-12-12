@@ -16,6 +16,21 @@ Issue
 Team
 :   The group that owns a set of issues, with its own Triage, cycles and states. A team can lead projects and initiatives that other teams also work on. An issue belongs to one team only. [Teams](how-teams-work.md)
 
+Template team
+:   A team nobody works in, holding the recommended settings. New teams copy it, and the doctor checks every team against it. [Team setup](team-setup.md#the-template-team)
+
+Squad
+:   A team of four to eight where every member leads a project. [Team setup](team-setup.md#squads)
+
+Parent issue
+:   An issue that holds the brief for a piece of work, with a sub-issue under it for each release. It closes when the last sub-issue does. [Issues](issues/index.md#parents-and-sub-issues)
+
+Sub-issue
+:   One task under a parent issue that can be committed and released by itself
+
+Fixed, default, example
+:   The three kinds of statement in this guide: the same for everyone, where a team starts, and an illustration. [What's fixed and what's yours](whats-fixed.md)
+
 Lead team
 :   The one team named as driving a project or an initiative. Other teams can still contribute
 

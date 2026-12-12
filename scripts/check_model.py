@@ -7,12 +7,14 @@ states a label the model doesn't have, or when a page that should carry a model 
 
     task model:check      # or: python scripts/check_model.py
 """
+import datetime
 import re
 import sys
 
 import model
 
 ROOT = model.ROOT
+NUMBER = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five"}
 LABEL_TOKEN = re.compile(r"\b(type|bau|spend)/([a-z][a-z-]*)")
 
 
@@ -66,6 +68,29 @@ def main() -> int:
         need("docs/team-setup.md", f"{priority} | {days} days", f"vulnerability SLA rule ({priority})")
     for kind in m["sla_required"]:
         need("docs/team-setup.md", f"bau/{kind}", f"SLA rule for {kind}")
+
+    # 6. The template team, the shape of issues, and what's fixed.
+    for field in m["team"]["settings"]:
+        if field not in __import__("linear_team").SETTING_CHECK:
+            problems.append(f"docs/model.yml: team.settings.{field} has no check in scripts/linear_team.py")
+    key = m["team"]["template"]["key"]
+    need("docs/team-setup.md", f"({key})", "the template team's key")
+    need("docs/team-setup.md", "task team:new", "the command that creates a team")
+    need("docs/issues/index.md", "closes by itself when its last sub-issue is done", "the parent-closes default")
+    need("docs/agents.md", f"no more than {NUMBER[m['agents']['delegated_at_once']]} sub-issues out", "the delegation limit")
+    for kind, items in m["standing"].items():
+        for item in items:
+            need("docs/whats-fixed.md", item[0].upper() + item[1:], f"{kind} item")
+
+    # 7. The dated Linear page carries the date and the owner's recheck period.
+    checked, recheck = m["guide"]["linear_checked"], m["guide"]["recheck_after_days"]
+    need("docs/linear-now.md", f"{checked.day} {checked:%B %Y}", "the date Linear was last checked")
+    for rel in ("docs/linear-now.md", "docs/whats-fixed.md"):
+        need(rel, f"more than {recheck} days old", "the recheck period")
+    age = (datetime.date.today() - checked).days
+    if age > recheck:
+        print(f"Warning: Linear's features were last checked {age} days ago "
+              f"(docs/linear-now.md). Recheck, then move guide.linear_checked.\n")
 
     if problems:
         print("Model check: the guide or skills disagree with docs/model.yml.\n")

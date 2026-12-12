@@ -36,6 +36,38 @@ isn't finished.
 Leave the `## Plan` section empty. Whoever picks the issue up works out how to do it and writes
 the plan there, so the approach can be reviewed before any code is.
 
+## One parent, and a sub-issue for each release { #parents-and-sub-issues }
+
+Shape a piece of work as a parent issue with [sub-issues](https://linear.app/docs/parent-and-sub-issues)
+under it. This is our default.
+
+The parent
+:   Says what's wanted and what done looks like. It holds the project and the `type/*` or
+    `bau/*` label.
+
+Each sub-issue
+:   One task that can be committed and released by itself, on its own branch. It takes its
+    project and cycle from the parent when you create it there.
+
+<ol class="lwm-flow">
+  <li class="is-gate"><b>Parent</b>The brief, in Todo</li>
+  <li><b>Sub-issue</b>Branch, pull request, release</li>
+  <li><b>Sub-issue</b>And again</li>
+  <li class="is-done"><b>Parent closes</b>When the last one is done</li>
+</ol>
+
+Small releases are what keep work moving. Each sub-issue is reviewed and shipped in hours, so
+nothing waits on one large pull request, and a parent that's half done has still delivered
+something.
+
+The parent closes by itself when its last sub-issue is done. That is a team setting in Linear,
+and the [template team](../team-setup.md#the-template-team) has it switched on. Before the last
+one closes, check the parent's "done" has been met. If it hasn't, add the sub-issue that's
+missing.
+
+A task that really is one release needs no sub-issues. Skip them, and treat the issue as its
+own parent.
+
 ## Use Linear's fields { #native-fields-not-prose }
 
 Assignee, priority, status, labels and links all have their own

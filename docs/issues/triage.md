@@ -45,7 +45,9 @@ and comments stay in step on both sides, so you can ask a question from Linear a
 in Slack.
 
 Integrations, [customer requests](https://linear.app/docs/customer-requests) and the API also feed
-Triage, and anyone can move a stray issue there by hand.
+Triage, and anyone can move a stray issue there by hand. Linear is adding a way to pull customer
+feedback in beside the work ([Linear, as of now](../linear-now.md)). Treat what it finds like any
+other arrival: it goes through Triage, and someone decides.
 
 ## Five things you can do with an item
 

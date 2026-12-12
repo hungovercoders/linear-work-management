@@ -72,6 +72,7 @@ nav:
   - Start here:
       - index.md
       - The five rules: hard-rules.md
+      - What's fixed and what's yours: whats-fixed.md
       - Worked example: examples.md
       - Slides: slides.md
   - Guides:
@@ -91,6 +92,7 @@ nav:
   - Reference:
       - States and labels: teams.md
       - Integrations: integrations.md
+      - Linear, as of now: linear-now.md
       - Setup checklist: setup.md
       - Skills: skills/index.md
       - Glossary: glossary.md

@@ -78,13 +78,17 @@ There are also `Canceled` and `Duplicate`. Each team sets its own. [More on issu
 
 ## Suggestions for teams { #team-settings-recommended-not-required }
 
-None of these are required. [Recommended team setup](team-setup.md) has the fuller version.
+These are defaults. The [template team](team-setup.md#the-template-team) has them switched on,
+and a team that chooses differently [records why](team-setup.md#staying-set-up).
+[What's fixed and what's yours](whats-fixed.md) has the whole list.
 
 - Turn [Triage](issues/triage.md) on, keep a named person on duty, and connect an asks channel
   in Slack.
 - Run weekly [cycles](https://linear.app/docs/use-cycles). Anything bigger belongs in project
   milestones.
 - Keep your Current and Upcoming cycle views visible to other teams.
+- Shape work as [a parent issue with sub-issues](issues/index.md#parents-and-sub-issues), and
+  let the parent close with the last one.
 - If you estimate, use the numbers for your own planning and don't compare them across teams.
 
 ## Membership { #membership }

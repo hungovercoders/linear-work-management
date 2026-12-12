@@ -1,6 +1,6 @@
 ---
 name: linear-team-setup
-description: Check a Linear team against the recommended team setup and report what is still missing: a named owner, the shared issue states, Triage with someone on duty, an asks channel, an SLA rule and an issue template for each kind of BAU, steady cycles, and initiatives for this quarter's objectives. Reads what Linear exposes and asks the team owner about the rest. Use when setting up a new team, adopting the Ways of Working, or checking an existing team's setup.
+description: Check a Linear team against the recommended team setup and report what is still missing: a named owner, the shared issue states, Triage with someone on duty, an asks channel, an SLA rule and an issue template for each kind of BAU, steady cycles, parent issues that close with their last sub-issue, and initiatives for this quarter's objectives. Reads what Linear exposes and asks the team owner about the rest. Use when setting up a new team, adopting the Ways of Working, or checking an existing team's setup.
 linear_skill: true
 ---
 
@@ -10,6 +10,15 @@ linear_skill: true
 
 Walk a team owner through the recommended team setup and tell them what is still to do. This
 skill reports and explains. It changes nothing in Linear.
+
+If the owner can run commands in the guide's repository, point them at the script first. It
+does most of the setup and reads settings this skill can't:
+
+```bash
+task team:check -- PAY                               # what differs from the template team
+task team:new -- --name Payments --key PAY --apply   # create a team to the standard
+task team:align -- PAY --apply                       # bring an existing team into line
+```
 
 **Requires:** the **Linear MCP server** connected, to read the team, its states, labels and
 cycles.
@@ -38,11 +47,12 @@ cycles.
      Results and a target date.
 3. Ask the owner about what Linear doesn't expose:
    - Is Triage on, with Triage responsibility assigned to a named person?
+   - Do parent issues close when their last sub-issue is done (a team setting)?
    - Is the team's asks channel connected in Slack, with templates switched on?
    - Is there an SLA rule for each kind of BAU the team handles? At least `bau/incident`,
      `bau/support`, and `bau/vulnerability` by priority (Urgent 7 days, High 30, Medium 90).
    - Is there an issue template for each kind, setting its `bau/*` label and a priority?
-   - Does each person have one home team?
+   - Does each person have one home team, and does each lead a project?
    - Where does the team see its objectives every day?
 4. Report using the headings below. Put what to do next first.
 

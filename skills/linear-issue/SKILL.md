@@ -32,6 +32,18 @@ and create the issue.
 - A body that reads as a prompt: the problem and what "done" means, enough to act on. The plan
   for *how* is added at pickup, not now.
 
+## Parent and sub-issues
+
+The default shape is a parent issue with a sub-issue for each task that can be committed and
+released by itself. The parent holds the brief, the project and the `type/*` or `bau/*` label.
+Each sub-issue is one branch and one release, and takes its project from the parent.
+
+- Capture the parent first. Offer to split it once the problem and "done" are clear, and
+  propose the sub-issues for the person to confirm.
+- Give each sub-issue a title that names what ships, and a line on how to tell it worked.
+- A task that is one release needs no sub-issues.
+- The parent closes when its last sub-issue is done, so its "done" must be met by then.
+
 ## The kind decides the shape
 
 The skill's first job is to classify, and that fork decides everything after it:

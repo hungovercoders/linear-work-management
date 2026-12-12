@@ -248,6 +248,14 @@ def main() -> int:
     except linear_team.LinearError as err:
         flag("team setup — differs from the template team", f"not checkable: {err}")
 
+    # ---- The guide itself: is its account of Linear's features still fresh? -----------
+    guide = MODEL["guide"]
+    age = (datetime.now(timezone.utc).date() - guide["linear_checked"]).days
+    if age > guide["recheck_after_days"]:
+        flag("the guide is due a check",
+             f"Linear's features were last checked {age} days ago; {guide['owner']} should read "
+             "Linear's changelog, correct docs/linear-now.md and move guide.linear_checked")
+
     # ---- Report -----------------------------------------------------------------------
     print("linear-doctor — reports drift; does not fix.\n")
     if not findings:

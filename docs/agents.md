@@ -49,13 +49,55 @@ Never
 
 When an agent isn't sure which of these applies, it asks.
 
+## Leading a project with agents { #leading-a-project-with-agents }
+
+We'd like everyone to [lead a project](projects.md#who-leads), with agents doing much of the
+building. The lead does four things.
+
+1. Writes the parent issue as a brief: the problem, what done looks like, and what's out of
+   scope.
+2. Breaks it into [a sub-issue for each release](issues/index.md#parents-and-sub-issues). An
+   agent can propose the split.
+3. Delegates the sub-issues, a few at a time.
+4. Reviews each one as it comes back, and accepts it or sends it back.
+
+Keep no more than three sub-issues out with agents before you review what has come back. An
+agent can produce work faster than you can check it, and unreviewed work is the queue that
+grows. Three is a default, so change it if your reviews are quick.
+
 ## How an agent does an issue
 
-1. Read the description. It is the brief, and it says what done looks like.
+1. Read the description, and the parent's if there is one. Together they are the brief.
 2. Write the approach in the `## Plan` section before starting.
-3. Do the work, and move the issue to In Review.
-4. Leave a comment saying what was done and what wasn't. A person reviews it and moves it to
-   Done.
+3. Do the work on the issue's own branch, and open a pull request. The issue moves to In
+   Review.
+4. Leave a comment saying what was done and what wasn't. A person reviews it. Merging moves
+   it to Done, and the parent closes with its last sub-issue.
+
+## Linear's own agents { #linears-own-agents }
+
+Linear now ships agents of its own. They fit the limits above without any change to them.
+
+Coding agents
+:   A delegated issue can be built in Linear's cloud workspace, by Linear's coding agent or
+    another one you've connected. It starts from the issue and its project, so the brief
+    matters more than before.
+
+Review agent
+:   Checks a pull request against what the issue and project asked for. Treat it as a first
+    pass. A person still accepts the work.
+
+Automations
+:   Run a prompt on a schedule. They suit the checks an agent may already run alone: the
+    doctor, the service level check and the team digest. Our [skills](skills/index.md) are
+    their instructions.
+
+Cost
+:   Cloud agents and automations are charged by use. The team owner watches the spend, the
+    same way they watch cloud costs.
+
+What's released, what's in beta and which plan it needs changes often, so that detail is kept
+on one dated page: [Linear, as of now](linear-now.md).
 
 ## Where an agent finds the rules
 
