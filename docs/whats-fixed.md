@@ -75,7 +75,7 @@ The eight things to look at
 
 The guide has an owner, named under `guide` in [`model.yml`](model.yml). They review it each
 quarter, in the same retrospective that scores the objectives, and anyone can propose a change
-with a pull request.
+with a pull request. [Further reading](further-reading.md) lists the books behind its choices.
 
 Linear changes faster than that. So one page, [Linear, as of now](linear-now.md), holds
 everything that depends on Linear's plans and newest features, with the date it was last
