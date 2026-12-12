@@ -24,7 +24,7 @@ Each is short, and a chapter a week gets you through all three in a quarter.
 ## Then, if you work with agents { #agents }
 
 That is everyone here, so treat this as the fourth read. Nothing on this shelf is settled yet.
-Pick one, and check its date.
+Pick one or two, and check the dates.
 
 The DORA report, *State of AI-assisted Software Development* (2025, free)
 :   The summary takes twenty minutes. A yearly survey of how teams deliver software, and its
@@ -40,6 +40,12 @@ The DORA report, *State of AI-assisted Software Development* (2025, free)
 *Beyond Vibe Coding*, Addy Osmani (2025)
 :   Where prompting stops and engineering starts: writing a brief an agent can build from,
     and reviewing what comes back.
+
+*Output to Outcome*, Mik Kersten (2026)
+:   The follow-up to *Project to Product*, written for the age of AI. Its argument is that
+    companies pour money into AI and still count what gets produced, when they should count
+    what changes for the customer. It backs measuring a project by its
+    [Key Results](initiatives.md#writing-key-results) however fast agents close issues.
 
 *Co-Intelligence*, Ethan Mollick (2024)
 :   A short book on working beside an AI, with nothing about software in it. Use it for
