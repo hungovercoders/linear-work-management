@@ -97,11 +97,13 @@ Dev Interrupted
 
 Mik + One, Mik Kersten
 :   The author of *Project to Product* talks to one guest about flow and measuring by outcome.
-    Use the back catalogue.
+    New episodes are rare, and the latest we found is from July 2025: Gene Kim on *Vibe
+    Coding*, which is a good one to start with.
 
 The Idealcast, Gene Kim
 :   Long conversations with the authors on this page, Steven Spear and Nicole Forsgren among
-    them. Use the back catalogue here too, and pick the guest whose book you liked.
+    them. The series stopped in 2022 at about 25 episodes, so treat it as a finished set and
+    pick the guest whose book you liked.
 
 ??? note "How this list was chosen"
     A book is here if it explains a choice this guide makes. The dates are first editions.
