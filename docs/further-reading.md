@@ -1,8 +1,9 @@
 # Further reading
 
 <div class="lwm-lead" markdown>
-Nobody needs to read all of this. Three books cover most of the guide, and the rest are here
-for the day you hit the problem they solve.
+These are the books, reports and podcasts behind the guide, in the order to read them. Nobody
+needs to read them all. Three books cover most of the guide, and the rest are here for the day
+you hit the problem they solve.
 </div>
 
 ## Read these three, in this order { #start }
