@@ -1,14 +1,21 @@
-# The one-hour deck. Each slide takes its content from a section of a guide page, so the
-# deck changes when the guide does. `task slides` builds docs/slides/deck.html and fails
-# if a page, section or block named here no longer exists.
+# The one-hour talk. `task slides` builds docs/slides/deck.html from this file, and fails
+# if anything a slide names no longer exists in the guide or the model file.
 #
-#   from     the guide page
-#   section  the heading to take from ("intro" is everything above the first heading)
-#   show     which blocks to take, in page order: p, list, dl, table, note, levels, rules,
-#            cards, flow, need, node. Add :N for the first N (p:1, dl:3).
-#   say      the presenter's note for the slide
-#   minutes  how long to spend. The slides without `optional` must fit in `talk_minutes`.
-#   optional true puts the slide after the end, under "If there's time". It isn't counted.
+# A slide has a title, which should make a point, and any of these parts:
+#
+#   ask       a line under the title of a slide that puts a question to the room
+#   stats     big numbers read from docs/model.yml: value (a dotted path), unit, label
+#   diagram   a file in docs/diagrams, without its extension
+#   sort      an exercise: requests to sort, each with its answer (project, or a kind of BAU)
+#   from      a guide page, with `section` (a heading, or "intro") and `show`, the blocks to
+#             take in page order: p, list, dl, table, code, note, levels, rules, cards, flow,
+#             need, node. Add :N for the first N (p:1, dl:3).
+#   takeaway  one line under everything else
+#
+#   say       the presenter's note
+#   minutes   how long to spend. The slides without `optional` must fit in `talk_minutes`.
+#   optional  true puts the slide after the end, under "If there's time". It isn't counted.
+#   build     false shows the slide whole. Otherwise its pieces appear one press at a time.
 
 title: How we use Linear
 subtitle: Linear Ways of Working, in an hour
@@ -17,18 +24,16 @@ talk_minutes: 45      # the rest of the hour is for questions
 sections:
   - name: The idea
     slides:
-      - title: Why we work this way
-        from: index.md
-        section: intro
-        show: [p:1]
+      - title: Think of a task you did yesterday. Which goal did it serve?
+        ask: Take ten seconds. Then hands up if you could name the goal.
         minutes: 2
-        say: Open with the problem. Nobody could trace a task back to a reason. Everything in the next hour serves that one line.
-      - title: Three levels of planned work, plus BAU
+        say: Wait for the hands. Few go up, and that is the problem this hour fixes. Don't explain anything yet.
+      - title: Every task traces up to a reason
         from: index.md
         section: Three levels of planned work, plus BAU
-        show: [p:1, levels]
-        minutes: 3
-        say: Walk down the levels using the dogadopt example on each card. Stress that BAU is not second-class work.
+        show: [levels]
+        minutes: 4
+        say: Build it one level at a time, bottom up if the room is engineers. Use the dog rescue example on each card. BAU is not second-class work.
       - title: One real chain
         optional: true
         from: examples.md
@@ -36,46 +41,38 @@ sections:
         show: [levels]
         minutes: 2
         say: The same picture with real content. Point people at the worked example page for the full descriptions.
-      - title: The five rules
+      - title: Five rules are fixed. The rest is yours to change
         from: index.md
         section: The five rules
-        show: [p:1, rules]
-        minutes: 4
-        say: These are the only fixed things. Spend most of the time on rules 2 and 3, which are the ones people get wrong.
+        show: [rules]
+        minutes: 3
+        say: Reveal one at a time and ask which one the room breaks most. It is usually rule 3. Everything after this slide is a default.
 
   - name: Planned work
     slides:
-      - title: Initiatives
-        optional: true
-        from: initiatives.md
-        section: What every initiative needs
-        show: [need]
-        minutes: 3
-        say: An initiative is an outcome and how we measure it. Four things, and no project goes underneath until the Key Results are written.
-      - title: Writing Key Results
+      - title: A Key Result is a number, or a promise
         from: initiatives.md
         section: Writing Key Results
-        show: [p:1, dl]
+        show: [dl]
         minutes: 3
-        say: Two kinds. Don't force a number where one doesn't belong. Ask the room for one of each from their own work.
-      - title: "Projects: from idea to done"
+        say: Ask for one of each from the room's own work. If someone offers a task, ask what would be true if it worked.
+      - title: "A project: from idea to done"
+        optional: true
         from: projects.md
         section: From idea to done
-        show: [p:1, flow]
-        minutes: 3
-        say: Anyone can start a project in Idea. It needs a lead and a line on what it explores, and nothing else.
-      - title: Becoming planned
-        from: projects.md
-        section: Becoming planned
-        show: [p:1, cards, need]
-        minutes: 3
-        say: This is the moment an idea becomes a commitment. Completed means the Key Result moved, however much shipped.
-      - title: Issues
-        from: issues/index.md
-        section: Write it so someone can start
-        show: [p]
+        show: [flow]
         minutes: 2
-        say: The description is the brief, for a colleague or an agent. If they would have to come and ask, it isn't finished.
+        say: Anyone can start a project in Idea. It needs a lead and a line on what it explores, and nothing else.
+      - title: Who here leads a project? We'd like it to be everyone
+        ask: Hands up if you lead one today. Keep it up if agents do most of the building.
+        minutes: 2
+        say: This is the change of habit. The lead shapes the project, builds it and manages it. With agents building, one person can carry one. Ask who could lead one by next quarter.
+      - title: One brief, and a sub-issue for every release
+        from: issues/index.md
+        section: One parent, and a sub-issue for each release
+        show: [flow, dl]
+        minutes: 3
+        say: Small releases keep work moving. Each sub-issue is its own branch and pull request. The parent closes by itself when the last one is done.
       - title: The states an issue moves through
         optional: true
         from: issues/index.md
@@ -86,57 +83,126 @@ sections:
 
   - name: BAU
     slides:
-      - title: Why BAU exists
+      - title: What has your team promised that never expires?
+        ask: Shout them out. Uptime, a support reply, a security fix.
+        minutes: 1
+        say: Write the answers up if you can. Each one is a service level, and BAU is the work of keeping them.
+      - title: Sort these. A project, or which kind of BAU?
+        sort:
+          - {text: "You're still showing a dog we rehomed last week.", answer: defect}
+          - {text: "The search page is down.", answer: incident}
+          - {text: "How many collies are listed in Powys?", answer: query}
+          - {text: "Let adopters filter the search by size of dog.", answer: project}
+          - {text: "The image library we use has a critical security flaw.", answer: vulnerability}
+          - {text: "Can you reset the login for our rescue?", answer: support}
+        minutes: 5
+        say: Take a show of hands for each before you reveal it. The dog filter is the trap. It is new work, so it belongs in a project.
+      - title: Whoever is on duty decides
         from: issues/triage.md
-        section: Why BAU exists
-        show: [p:1]
+        section: Five things you can do with an item
+        show: [node, cards]
         minutes: 2
-        say: BAU is the work of keeping promises that never expire. That is how to judge anything that arrives.
+        say: One person is on duty and decides. They don't have to do the work. The small label on each card is the button in Linear.
+      - title: A vulnerability has a deadline, and Linear counts it
+        stats:
+          - {value: bau.vulnerability.sla_days_by_priority.Urgent, unit: days, label: A critical vulnerability}
+          - {value: bau.vulnerability.sla_days_by_priority.High, unit: days, label: A high one}
+          - {value: bau.vulnerability.sla_days_by_priority.Medium, unit: days, label: A medium one}
+        takeaway: The share of SLAs achieved is how a team measures its BAU, every quarter.
+        minutes: 2
+        say: These three are ours. Incident and support promises are each team's to set. Ask one team what theirs is.
       - title: How work arrives
         optional: true
         from: issues/triage.md
         section: How work arrives
-        show: [p:1, list, p:2]
+        show: [p:1, list]
         minutes: 2
         say: Each team has an asks channel in Slack. Show the ticket emoji if you can do it live.
-      - title: Five things you can do with an item
-        from: issues/triage.md
-        section: Five things you can do with an item
-        show: [node, cards]
-        minutes: 3
-        say: One person is on duty and decides. Leaving it there is not an option. The small label is the button in Linear.
-      - title: BAU, measured with Linear's SLAs
-        from: team-setup.md
-        section: BAU, measured with Linear's SLAs
-        show: [p:1, table:1]
-        minutes: 3
-        say: One SLA rule for each kind of BAU. The share achieved is the team's standing measure. Ask what the room's incident promise is.
 
   - name: Teams
     slides:
-      - title: Where teams fit
+      - title: A project can span teams. An issue can't
         from: how-teams-work.md
         section: From initiative down to issue
-        show: [p:1, levels]
-        minutes: 3
-        say: This is where people get confused. A team can lead a project or an initiative, and others still contribute. Only an issue belongs to one team.
-      - title: What every team should have
-        optional: true
-        from: team-setup.md
-        section: What every team should have
-        show: [need]
+        show: [levels]
         minutes: 2
-        say: A starting point, to be changed in the team's own retrospectives.
-      - title: The rhythm
+        say: This is where people get confused. A team can lead a project or an initiative, and others still contribute. Only an issue belongs to one team.
+      - title: A small squad where everyone leads something
+        from: team-setup.md
+        section: A small squad where everyone leads something
+        show: [dl]
+        minutes: 3
+        say: Four to eight people. One name on each project, and the objectives still belong to the team. Duties move round each cycle.
+      - title: One quarter, drawn
+        diagram: team-rhythm
+        alt: A team's rhythm. Set objectives at the start of the quarter, run repeated cycles, then score and reflect at the end.
+        minutes: 2
+        say: Trace it left to right. Objectives at the start, cycles in the middle, scoring at the end. The weekly service level check runs throughout.
+      - title: The rhythm, with times
+        optional: true
+        build: false
         from: team-setup.md
         section: The rhythm
         show: [table]
         minutes: 3
-        say: Read across the left-hand column only. The time limits are maximums. Finish sooner if you can.
+        say: Read down the left-hand column only. The time limits are maximums.
 
-  - name: Staying on track
+  - name: Working with agents
     slides:
+      - title: An agent builds. A person answers for it
+        diagram: agents
+        alt: What an agent does unasked, what it proposes for a person to confirm, and what stays with a person.
+        minutes: 2
+        say: Read the three columns left to right. Issues are assigned to people and delegated to agents. An agent never owns a project or accepts its own work.
+      - title: Leading a project with agents
+        from: agents.md
+        section: Leading a project with agents
+        show: [list]
+        minutes: 2
+        say: Brief, split, delegate, review. The lead's time goes on the first and the last.
+      - title: Work now waits on briefs and reviews
+        stats:
+          - {value: agents.delegated_at_once, unit: at most, label: Sub-issues out with agents before you review what's back}
+          - {value: doctor.languishing_days.In Review, unit: days, label: In Review before the doctor flags it}
+          - {value: doctor.languishing_days.Planning, unit: days, label: In Planning before the doctor flags it}
+        minutes: 2
+        say: Agents empty In Progress quickly. The queues move to Planning and In Review, so that is where to look. All three numbers are defaults.
+      - title: What Linear released in December 2026
+        optional: true
+        build: false
+        from: linear-now.md
+        section: Released in December 2026
+        show: [table]
+        minutes: 3
+        say: Most of it is in beta. None of it changes who is accountable.
+      - title: Where work gets stuck
+        optional: true
+        from: flow.md
+        section: What a long wait means
+        show: [dl]
+        minutes: 3
+        say: A long wait in a state names the bottleneck. The numbers are there to start a conversation with evidence.
+
+  - name: Getting going
+    slides:
+      - title: One command sets a team up
+        from: team-setup.md
+        section: Set it up in Linear
+        show: [code, need]
+        minutes: 2
+        say: Run it without apply first if you can show it live. It copies the template team, and lists what is left to do by hand.
+      - title: Fixed, a default, or an example
+        from: whats-fixed.md
+        section: Three kinds of statement
+        show: [cards]
+        minutes: 2
+        say: If your team wants to work differently, change the default and write down why. The doctor then stops reporting it.
+      - title: Which team goes first, and who leads what?
+        ask: Before you leave, name the team, and the project each person will lead.
+        minutes: 1
+        say: Don't close until one team has said yes. Offer to sit with them for the setup.
       - title: Who posts what
+        optional: true
         from: communications.md
         section: Who posts what
         show: [cards, p:1]
@@ -149,31 +215,3 @@ sections:
         show: [p:1, dl]
         minutes: 2
         say: Open one of these live. Anything in it is a conversation to have this week.
-      - title: Where work gets stuck
-        from: flow.md
-        section: What a long wait means
-        show: [dl]
-        minutes: 3
-        say: A long wait in a state names the bottleneck. The numbers are there to start a conversation with evidence.
-
-  - name: Getting going
-    slides:
-      - title: Working with agents
-        from: agents.md
-        section: What an agent may do
-        show: [dl]
-        minutes: 3
-        say: An agent can do much of the work. A person stays accountable. Issues are assigned to people and delegated to agents.
-      - title: Let the skills do the routine parts
-        optional: true
-        from: index.md
-        section: Let the skills do the routine parts
-        show: [p]
-        minutes: 2
-        say: Show the skills page. Run linear-team-setup on a real team if there is time.
-      - title: Set a team up this week
-        from: team-setup.md
-        section: Set it up in Linear
-        show: [list]
-        minutes: 3
-        say: This is the ask. Each team owner leaves with these steps. Offer to sit with the first team.

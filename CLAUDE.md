@@ -44,11 +44,13 @@ runs it against an in-memory workspace, so it needs no Linear account.
 
 ## The slide deck
 
-`docs/slides.yml` lists the slides of a one-hour talk. Each names a guide page, a section
-heading and the blocks to show, and `task slides` renders them into `docs/slides/` (a build
-output, not committed). Because the content is read from the pages, the deck needs no editing
-when wording changes. It does need editing when a section it names is renamed or removed: the
-build fails and says which slide. The talk has to fit `talk_minutes` (45, leaving 15
+`docs/slides.yml` lists the slides of a one-hour talk, and `task slides` renders them into
+`docs/slides/` (a build output, not committed). A slide takes its facts from a section of a
+guide page, a value in `docs/model.yml` or a diagram, so the deck needs no editing when
+wording or a number changes. It does need editing when something it names is renamed or
+removed: the build fails and says which slide. Titles, questions for the room and presenter's
+notes are written in `slides.yml`. Keep a slide to one point, and prefer a question, a diagram
+or a number to a paragraph lifted from the page. The talk has to fit `talk_minutes` (45, leaving 15
 of the hour for questions). A slide marked `optional` goes after the Questions slide as a spare
 and isn't counted.
 

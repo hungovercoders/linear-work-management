@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{title}} · slides</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;700&family=Fraunces:opsz,wght@9..144,600&display=swap">
 <link rel="stylesheet" href="../stylesheets/extra.css">
 <style>
   :root {
@@ -42,6 +42,34 @@
   .md-typeset .lwm-need ul { padding: 0; }
   .md-typeset .lwm-need ul li { margin-bottom: .5em; }
   .md-typeset .lwm-need ul li::before { top: .25em; }
+  /* slides that aren't lifted from a page */
+  .slide.ask { background: var(--lwm-soft); }
+  .slide.ask .md-typeset h2 { font-size: clamp(2.2rem, 4.6vw, 4.4rem); line-height: 1.15; max-width: 20em; }
+  .slide.ask .md-typeset h2::before { content: "Ask the room"; display: block; font: 700 .8rem/1 "IBM Plex Sans", sans-serif;
+    letter-spacing: .1em; text-transform: uppercase; color: var(--lwm-amber); margin-bottom: 1.2rem; }
+  .md-typeset p.ask-then { font-size: 1.15em; color: var(--lwm-muted); max-width: 40rem; }
+  .md-typeset p.takeaway { margin-top: 1.6rem; padding-left: 1rem; border-left: .25rem solid var(--lwm-red); font-size: 1.1em; }
+  .md-typeset img.diagram { display: block; max-width: 100%; max-height: 62vh; margin: 0; background: var(--lwm-card);
+    border: 1px solid var(--lwm-line); border-radius: .6rem; padding: .8rem; box-sizing: border-box; }
+  .stats { display: flex; flex-wrap: wrap; gap: 1.2rem; margin: .4rem 0 0; }
+  .stat { flex: 1 1 9em; max-width: 16em; background: var(--lwm-card); border: 1px solid var(--lwm-line);
+    border-top: .3rem solid var(--lwm-slate); border-radius: .6rem; padding: 1rem 1.2rem; }
+  .stat b { display: block; font-family: "Fraunces", Georgia, serif; font-size: 3.4em; line-height: 1; }
+  .stat b i { font: 400 .28em "IBM Plex Sans", sans-serif; color: var(--lwm-muted); margin-left: .35em; }
+  .stat span { display: block; margin-top: .5rem; font-size: .85em; color: var(--lwm-muted); }
+  .sort { display: grid; grid-template-columns: repeat(auto-fit, minmax(18em, 1fr)); gap: .9rem; max-width: 72rem; }
+  .sort-item { background: var(--lwm-card); border: 1px solid var(--lwm-line); border-radius: .6rem; padding: .8rem 1rem;
+    display: flex; flex-direction: column; gap: .6rem; justify-content: space-between; }
+  .sort-item q { font-size: .95em; }
+  .answer { align-self: flex-start; font: 700 .75em "IBM Plex Mono", monospace; padding: .25em .7em; border-radius: 1em; color: #fff; }
+  .answer.is-bau { background: var(--lwm-red); } .answer.is-planned { background: var(--lwm-slate); }
+  .md-typeset pre { background: #1b2030; color: #f4f1ea; padding: 1rem 1.3rem; border-radius: .6rem; font-size: .9em;
+    max-width: 62rem; overflow-x: auto; margin: 0 0 1.2rem; }
+  .md-typeset pre code { background: none; color: inherit; padding: 0; border: 0; font-size: 1em; }
+  /* a slide builds one piece at a time, so the room listens instead of reading ahead */
+  .slide.build .step { transition: opacity .25s; }
+  .slide.build .step:not(.shown) { opacity: .1; }
+  .slide.build .answer.step:not(.shown) { opacity: 0; }
   /* chrome */
   .say { display: none; position: fixed; left: 0; right: 0; bottom: 2.6rem; margin: 0 7vw; padding: .8rem 1.1rem;
     background: var(--lwm-card); border: 1px solid var(--lwm-line); border-left: .3rem solid var(--lwm-amber);
@@ -56,6 +84,7 @@
   @media print {
     .slide { display: flex !important; page-break-after: always; min-height: 0; height: 100vh; }
     footer { display: none; } .say { display: block; position: static; margin: 1.5rem 0 0; box-shadow: none; }
+    .slide.build .step:not(.shown), .slide.build .answer.step:not(.shown) { opacity: 1; }
   }
 </style>
 </head>
@@ -65,15 +94,28 @@
   <span id="pos"></span>
   <span class="bar"><i id="bar"></i></span>
   <span id="clock" title="Press T to start or reset the timer"></span>
-  <span>← → to move · N notes · T timer · <a href="./">back to the guide</a></span>
+  <span>← → to move · A show all · N notes · T timer · <a href="./">back to the guide</a></span>
 </footer>
 <script>
   const slides = [...document.querySelectorAll('.slide')];
   let at = 0, started = null;
   const pos = document.getElementById('pos'), bar = document.getElementById('bar'), clock = document.getElementById('clock');
-  function show(n) {
+  const STEPS = '.step, .lwm-level, .lwm-rule, .lwm-card, ol.lwm-flow > li, .lwm-need li, dl > dt, .md-typeset > ol > li';
+  slides.forEach(s => {
+    s.steps = s.classList.contains('build') ? [...s.querySelectorAll(STEPS)].map(el => {
+      const group = [el];
+      if (el.tagName === 'DT') for (let d = el.nextElementSibling; d && d.tagName === 'DD'; d = d.nextElementSibling) group.push(d);
+      group.forEach(g => g.classList.add('step'));
+      return group;
+    }) : [];
+    if (s.steps.length < 2) { s.steps.flat().forEach(g => g.classList.add('shown')); s.steps = []; }
+  });
+  function reveal(s, n) { s.done = n; s.steps.forEach((g, i) => g.forEach(el => el.classList.toggle('shown', i < n))); }
+  function next() { const s = slides[at]; if (s.done < s.steps.length) reveal(s, s.done + 1); else show(at + 1); }
+  function show(n, whole) {
     at = Math.max(0, Math.min(slides.length - 1, n));
     slides.forEach((s, i) => s.classList.toggle('on', i === at));
+    reveal(slides[at], whole ? slides[at].steps.length : 0);
     pos.textContent = (at + 1) + ' / ' + slides.length;
     bar.style.width = (100 * (at + 1) / slides.length) + '%';
     history.replaceState(null, '', '#' + (at + 1));
@@ -87,8 +129,9 @@
     clock.className = mins > by ? 'late' : '';
   }
   addEventListener('keydown', e => {
-    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); show(at + 1); }
-    else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); show(at - 1); }
+    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); next(); }
+    else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); show(at - 1, true); }
+    else if (e.key.toLowerCase() === 'a') reveal(slides[at], slides[at].steps.length);
     else if (e.key === 'Home') show(0);
     else if (e.key === 'End') show(slides.length - 1);
     else if (e.key.toLowerCase() === 'n') document.body.classList.toggle('notes');
@@ -96,10 +139,10 @@
   });
   addEventListener('click', e => {
     if (e.target.closest('a, footer')) return;
-    show(at + (e.clientX > innerWidth / 3 ? 1 : -1));
+    if (e.clientX > innerWidth / 3) next(); else show(at - 1, true);
   });
   setInterval(tick, 5000);
-  show((parseInt(location.hash.slice(1)) || 1) - 1);
+  show((parseInt(location.hash.slice(1)) || 1) - 1, location.search === '?all');
 </script>
 </body>
 </html>
