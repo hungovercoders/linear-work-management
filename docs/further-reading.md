@@ -80,6 +80,29 @@ The Linear Method (free)
 :   Linear's own short guide to how they think work should run. It explains why the tool is
     shaped the way it is. [linear.app/method](https://linear.app/method)
 
+## If you'd rather listen { #podcasts }
+
+Pick an episode by its guest or topic. None of these needs following every week.
+
+The Pragmatic Engineer, Gergely Orosz
+:   Long interviews with people who run engineering at scale, and lately with the people
+    building coding agents. Start with the 2026 episode with Steve Yegge, "From IDEs to AI
+    Agents". It is the best place to hear how [leading a project with agents](agents.md#leading-a-project-with-agents)
+    works elsewhere.
+
+Dev Interrupted
+:   Weekly, for engineering leaders, on delivery measures and what AI does to them. It is made
+    by a company that sells delivery metrics, so listen with that in mind. It goes with the
+    [Flow](flow.md) page.
+
+Mik + One, Mik Kersten
+:   The author of *Project to Product* talks to one guest about flow and measuring by outcome.
+    Use the back catalogue.
+
+The Idealcast, Gene Kim
+:   Long conversations with the authors on this page, Steven Spear and Nicole Forsgren among
+    them. Use the back catalogue here too, and pick the guest whose book you liked.
+
 ??? note "How this list was chosen"
     A book is here if it explains a choice this guide makes. The dates are first editions.
     The shelf on agents was checked in December 2026 and will date fastest, so the guide's
