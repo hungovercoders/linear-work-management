@@ -4,8 +4,8 @@
 docs/slides.yml names each slide and the section of a guide page it takes its content
 from. The content is read from the page at build time and rendered with the same
 components the site uses, so the deck changes when the guide does. The build fails if a
-page, section or block named in slides.yml no longer exists, or if the timings pass an
-hour: that failure is what keeps the deck in step.
+page, section or block named in slides.yml no longer exists, or if the talk runs past its
+talk_minutes: that failure is what keeps the deck in step.
 
 The deck is a build output (git-ignored), published at /slides/deck.html, beside the
 Slides page that introduces it.
@@ -25,7 +25,7 @@ from gen_llms import absolute_links
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 OUT = DOCS / "slides" / "deck.html"
-MAX_MINUTES = 60
+HOUR = 60
 COMPONENTS = ("levels", "rules", "cards", "flow", "need", "node")
 EXTENSIONS = ["admonition", "attr_list", "def_list", "md_in_html", "tables"]
 
@@ -158,14 +158,10 @@ def render(page: str, heading: str, show: list[str]) -> str:
     return markdown.markdown(source, extensions=EXTENSIONS)
 
 
-def build() -> tuple[str, int, int]:
+def build() -> tuple[str, int, int, int]:
     deck = yaml.safe_load((DOCS / "slides.yml").read_text(encoding="utf-8"))
-    slides, total, problems = [], 0, []
-    agenda = "".join(
-        f"<li><b>{html.escape(s['name'])}</b>{sum(x['minutes'] for x in s['slides'])} minutes</li>"
-        for s in deck["sections"])
-    slides.append(("title", "", f"<h1>{html.escape(deck['title'])}</h1><p class='sub'>{html.escape(deck['subtitle'])}</p>"
-                   f"<ol class='lwm-flow agenda'>{agenda}</ol>", "Say what the hour covers and that every slide is a page on the site.", 0))
+    budget = int(deck.get("talk_minutes", HOUR))
+    core, extra, total, problems = [], [], 0, []
     for section in deck["sections"]:
         for s in section["slides"]:
             try:
@@ -173,14 +169,34 @@ def build() -> tuple[str, int, int]:
             except DeckError as err:
                 problems.append(str(err))
                 continue
-            total += s["minutes"]
-            slides.append(("", section["name"], f"<h2>{html.escape(s['title'])}</h2>{body}", s.get("say", ""), s["minutes"]))
-    if total > MAX_MINUTES:
-        problems.append(f"the slides add up to {total} minutes; the limit is {MAX_MINUTES}")
+            slide = (section["name"], f"<h2>{html.escape(s['title'])}</h2>{body}", s.get("say", ""))
+            if s.get("optional"):
+                extra.append(slide + (0,))
+            else:
+                total += s["minutes"]
+                core.append(slide + (s["minutes"],))
+    if total > budget:
+        problems.append(f"the talk adds up to {total} minutes; talk_minutes is {budget}")
+    if budget > HOUR:
+        problems.append(f"talk_minutes is {budget}; the slot is {HOUR}")
     if problems:
         raise DeckError("\n".join(problems))
-    parts = []
-    elapsed = 0
+
+    parts_of = {}
+    for name, _, _, minutes in core:
+        parts_of[name] = parts_of.get(name, 0) + minutes
+    agenda = "".join(f"<li><b>{html.escape(n)}</b>{m} minutes</li>" for n, m in parts_of.items())
+    agenda += f"<li class='is-gate'><b>Questions</b>{HOUR - total} minutes</li>"
+    title = (f"<h1>{html.escape(deck['title'])}</h1><p class='sub'>{html.escape(deck['subtitle'])}</p>"
+             f"<ol class='lwm-flow agenda'>{agenda}</ol>")
+    slides = [("title", "", title, "Say what the hour covers, and that every slide is a page on the site.", 0)]
+    slides += [("", *s) for s in core]
+    slides.append(("title", "", f"<h1>Questions</h1><p class='sub'>{HOUR - total} minutes. "
+                   "The slides after this one are spares, for a question that needs them.</p>",
+                   "Stop here. Take questions, and use a spare slide only if a question calls for it.", 0))
+    slides += [("", "If there's time · " + s[0], *s[1:]) for s in extra]
+
+    parts, elapsed = [], 0
     for cls, section, body, say, minutes in slides:
         elapsed += minutes
         parts.append(
@@ -189,12 +205,12 @@ def build() -> tuple[str, int, int]:
             f'<aside class="say">{html.escape(say)}</aside></section>')
     page = (ROOT / "scripts" / "slides_template.html").read_text(encoding="utf-8")
     page = page.replace("{{title}}", html.escape(deck["title"])).replace("{{slides}}", "\n".join(parts))
-    return page, len(slides), total
+    return page, len(core), len(extra), total
 
 
 def main() -> int:
     try:
-        page, count, total = build()
+        page, count, spare, total = build()
     except DeckError as err:
         print("Slides: the deck no longer matches the guide.\n")
         for line in str(err).split("\n"):
@@ -203,7 +219,7 @@ def main() -> int:
         return 1
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(page, encoding="utf-8")
-    print(f"Wrote docs/slides/deck.html ({count} slides, {total} minutes).")
+    print(f"Wrote docs/slides/deck.html ({count} slides in {total} minutes, {spare} spare).")
     return 0
 
 

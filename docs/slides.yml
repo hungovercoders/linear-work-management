@@ -7,10 +7,12 @@
 #   show     which blocks to take, in page order: p, list, dl, table, note, levels, rules,
 #            cards, flow, need, node. Add :N for the first N (p:1, dl:3).
 #   say      the presenter's note for the slide
-#   minutes  how long to spend. The total must not pass 60.
+#   minutes  how long to spend. The slides without `optional` must fit in `talk_minutes`.
+#   optional true puts the slide after the end, under "If there's time". It isn't counted.
 
 title: How we use Linear
 subtitle: Linear Ways of Working, in an hour
+talk_minutes: 45      # the rest of the hour is for questions
 
 sections:
   - name: The idea
@@ -28,6 +30,7 @@ sections:
         minutes: 3
         say: Walk down the levels using the dogadopt example on each card. Stress that BAU is not second-class work.
       - title: One real chain
+        optional: true
         from: examples.md
         section: intro
         show: [levels]
@@ -43,6 +46,7 @@ sections:
   - name: Planned work
     slides:
       - title: Initiatives
+        optional: true
         from: initiatives.md
         section: What every initiative needs
         show: [need]
@@ -73,6 +77,7 @@ sections:
         minutes: 2
         say: The description is the brief, for a colleague or an agent. If they would have to come and ask, it isn't finished.
       - title: The states an issue moves through
+        optional: true
         from: issues/index.md
         section: The states
         show: [flow, p:1]
@@ -88,6 +93,7 @@ sections:
         minutes: 2
         say: BAU is the work of keeping promises that never expire. That is how to judge anything that arrives.
       - title: How work arrives
+        optional: true
         from: issues/triage.md
         section: How work arrives
         show: [p:1, list, p:2]
@@ -115,6 +121,7 @@ sections:
         minutes: 3
         say: This is where people get confused. A team can lead a project or an initiative, and others still contribute. Only an issue belongs to one team.
       - title: What every team should have
+        optional: true
         from: team-setup.md
         section: What every team should have
         show: [need]
@@ -136,6 +143,7 @@ sections:
         minutes: 2
         say: A skill can draft it. A named person is still responsible for it going out, and for the health it claims.
       - title: Views that should be empty
+        optional: true
         from: dashboards.md
         section: Views that should be empty
         show: [p:1, dl]
@@ -157,6 +165,7 @@ sections:
         minutes: 3
         say: An agent can do much of the work. A person stays accountable. Issues are assigned to people and delegated to agents.
       - title: Let the skills do the routine parts
+        optional: true
         from: index.md
         section: Let the skills do the routine parts
         show: [p]

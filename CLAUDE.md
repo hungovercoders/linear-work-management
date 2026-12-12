@@ -33,7 +33,9 @@ doctor reads its labels and thresholds from the same file.
 heading and the blocks to show, and `task slides` renders them into `docs/slides/` (a build
 output, not committed). Because the content is read from the pages, the deck needs no editing
 when wording changes. It does need editing when a section it names is renamed or removed: the
-build fails and says which slide. Keep the total at 60 minutes or under.
+build fails and says which slide. The talk has to fit `talk_minutes` (45, leaving 15
+of the hour for questions). A slide marked `optional` goes after the Questions slide as a spare
+and isn't counted.
 
 ## Diagrams
 

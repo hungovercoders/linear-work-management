@@ -9,7 +9,9 @@ and it is built from these pages, so it says what they say.
 
 ## Giving the talk
 
-The first slide shows the six parts and how long each takes. They add up to 60 minutes.
+The talk is 16 slides in 45 minutes, which leaves 15 for questions. The first slide shows the
+six parts and how long each takes. After the Questions slide there are seven spare slides,
+for a question that needs one.
 
 Move
 :   Right and left arrows, or click. The address changes with each slide, so you can link to one.
@@ -31,5 +33,5 @@ the page and the slide changes with it.
 
 The running order, the timings and the presenter's notes are in
 [`slides.yml`](https://github.com/hungovercoders/linear-work-management/blob/main/docs/slides.yml).
-If a section it names is renamed or removed, or the timings pass an hour, the build fails and
-says which slide to fix.
+If a section it names is renamed or removed, or the talk runs past 45 minutes, the build fails
+and says which slide to fix.
