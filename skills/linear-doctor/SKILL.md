@@ -57,9 +57,9 @@ Plus the operational layer:
 - Pre-model workspaces: if the taxonomy groups don't exist yet, report *that* (rule 3 is
   unsatisfiable until they do) instead of listing every issue.
 - Slack connections aren't API-visible, so note them as unverified.
-- Team setup: whether each team matches the template team (Triage, cycles, parents closing
-  with their last sub-issue, the BAU templates, SLA rules) is checked by the headless script
-  and by `task team:check`. This skill can't read those settings, so say so.
+- Team setup: the headless script and `task team:check` check each team against the template
+  team (Triage, cycles, parents closing with their last sub-issue, the BAU templates, SLA
+  rules). This skill can't read those settings, so say so.
 - Languishing is a proxy: Linear stores no entered-state timestamp outside per-issue history,
   so the check reads last activity instead. Any touch resets it, meaning it understates the
   true wait and every finding is real. It also matches the shared state *names*, which is safe

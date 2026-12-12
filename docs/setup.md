@@ -19,16 +19,16 @@ without `--apply` first, and it lists what it would create.
 task workspace:setup -- --apply
 ```
 
-It matches a view by its name and leaves an existing one alone, so check the names it reports
-against the views you already have. `task workspace:check` says what is still missing, and
+It leaves alone any view that already has the same name, so compare the names it reports with
+the views you have. `task workspace:check` says what is still missing, and
 [`model.yml`](model.yml) lists each view with its filter under `workspace`.
 
 #### Workflow states: [States and labels](teams.md#the-shared-state-sets)
 
 - [x] Project statuses: Idea → Scoping → Planned → In Progress → Launching →
       Completed / Canceled ([settings](https://linear.app/happydevs/settings/projects))
-- [ ] **Paused** project status added. The command tries, and says so if Linear refuses. It is
-      one click in settings
+- [ ] **Paused** project status added. The command tries to add it, and tells you if Linear
+      refuses. Adding it in settings takes one click
 - [x] Initiative statuses: Proposed / Planned / Active / Completed / Canceled, Linear-native
       with nothing to configure
 
@@ -43,7 +43,7 @@ against the views you already have. `task workspace:check` says what is still mi
 
 #### Views: [Dashboards](dashboards.md)
 
-- [x] The six drift views plus SLA health plus delivery ranking exist and are shared
+- [x] The six drift views, SLA health and delivery ranking exist and are shared
 - [ ] The three [Flow](flow.md#set-up-the-views) views exist, sorted oldest first with time in
       status showing
 
