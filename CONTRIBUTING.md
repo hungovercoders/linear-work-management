@@ -15,8 +15,8 @@ Each page of the guide also ends with a link that raises an issue about that pag
 
 ## Make the change
 
-1. Change the fact in `docs/model.yml` first, if it is one. `task model:check` then names every
-   page and skill that still states the old value.
+1. If the change is to a fact, change it in `docs/model.yml` first. `task model:check` then
+   names every page and skill that still states the old value.
 2. Change the pages and skills. Follow [`STYLE.md`](STYLE.md).
 3. Run `task build`. It runs every check CI runs.
 4. Add a line to `docs/changelog.md`, and move the version in `.claude-plugin/plugin.json` if

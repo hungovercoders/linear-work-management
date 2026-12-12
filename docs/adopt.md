@@ -4,8 +4,8 @@
 <span class="lwm-for">For another organisation, or another part of this one</span>
 
 This guide is made to be copied. Take the repository, point it at your own Linear workspace
-with one command, and you have your own published guide, your own skills marketplace and your
-own place to raise changes.
+with one command, and you have your own published guide, skills marketplace and place to raise
+changes.
 </div>
 
 ## What you get { #what-you-get }
@@ -75,7 +75,7 @@ task build
 
 The merge brings in files that name our organisation and workspace again. The `--was` values
 tell `task adopt` to turn those back into yours. Where the merge conflicts in `model.yml`,
-keep your values. [What changed](changelog.md) lists what each version altered, so you can
+keep your values. [What changed](changelog.md) lists what each version changed, so you can
 decide what to take.
 
 ## Send improvements back { #send-back }
