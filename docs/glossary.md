@@ -20,7 +20,7 @@ Template team
 :   A team nobody works in, holding the recommended settings. New teams copy it, and the doctor checks every team against it. [Team setup](team-setup.md#the-template-team)
 
 Squad
-:   A team of four to six where every member leads a project. [Team setup](team-setup.md#squads)
+:   A team of four to six where every member leads a project. Small enough to follow what everyone's agents are doing, with enough people to cover for each other. [Team setup](team-setup.md#squads)
 
 Parent issue
 :   An issue that holds the brief for a piece of work, with a sub-issue under it for each release. It closes when the last sub-issue does. [Issues](issues/index.md#parents-and-sub-issues)

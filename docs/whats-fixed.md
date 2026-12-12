@@ -39,7 +39,8 @@ Cycle length
 :   Weekly to begin with. Fortnightly if a week is too short to finish anything.
 
 Team size
-:   [Four to six people](team-setup.md#squads).
+:   [Four to six people](team-setup.md#squads): few enough to follow each other's work, enough
+    to cover for each other.
 
 Parent issues with sub-issues
 :   [A sub-issue for each release](issues/index.md#parents-and-sub-issues). A one-release task

@@ -81,8 +81,17 @@ through what is still missing, `linear-objectives` helps choose the quarter's ob
 
 ## A small squad where everyone leads something { #squads }
 
-This setup suits a team small enough to plan in one conversation. Four to six people is a
-good range. Past that, split the team, and give each half its own Triage and cycles.
+Four to six people is the size to aim for.
+
+Small, because each person is directing several agents, and each agent is working on
+something different. One person can only keep track of so much of that. A bigger team
+multiplies it past what anyone can follow, and people stop knowing what their teammates'
+agents are doing.
+
+Four at least, so there is cover. Someone can be on holiday or off sick, and there is still a
+person who knows the project, can take Triage duty and can review the work.
+
+Past six, split the team, and give each half its own Triage and cycles.
 
 Everyone leads a project
 :   Each member leads at least one [project](projects.md): they shape it, build it and post

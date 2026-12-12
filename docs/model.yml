@@ -71,7 +71,9 @@ issues:
 # team against it. See docs/team-setup.md.
 team:
   template: {name: Template team, key: TPL}
-  size: {min: 4, max: 6}   # people in a squad; a default
+  # People in a squad; a default. Small enough to follow what everyone's agents are doing,
+  # with enough people to cover for each other.
+  size: {min: 4, max: 6}
   # Checked on every team.
   settings:
     triageEnabled: true

@@ -132,7 +132,7 @@ sections:
         section: A small squad where everyone leads something
         show: [dl]
         minutes: 3
-        say: Four to six people. One name on each project, and the objectives still belong to the team. Duties move round each cycle.
+        say: Four to six people. Small, because everyone is directing several agents and nobody can follow more than that. Four at least, so there is cover when someone is away. One name on each project, and the objectives still belong to the team. Duties move round each cycle.
       - title: One quarter, drawn
         diagram: team-rhythm
         alt: A team's rhythm. Set objectives at the start of the quarter, run repeated cycles, then score and reflect at the end.
