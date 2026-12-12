@@ -31,7 +31,7 @@ Handout
 
 ## How it stays in step
 
-Nothing on a slide is a second copy of a fact. When the site is built, each slide takes what
+No fact is typed into a slide. When the site is built, each slide takes what
 it shows from one of three places:
 
 A section of a guide page

@@ -3,8 +3,8 @@
 <div class="lwm-lead" markdown>
 <span class="lwm-for">For everyone</span>
 
-A few things in this guide have to be the same for every team. Most of it is a starting point,
-and some of it is only there to illustrate. This page says which is which.
+A few things in this guide have to be the same for every team. Most of the rest is a starting
+point, and some is only an illustration. This page says which is which.
 </div>
 
 ## Three kinds of statement
@@ -27,8 +27,8 @@ One accountable person, never an agent
 :   Every initiative, project and issue answers to [a named person](agents.md).
 
 The update schedule
-:   [Weekly for projects, monthly for initiatives](communications.md), so everyone reads the
-    same rhythm.
+:   [Weekly for projects, monthly for initiatives](communications.md), so everyone knows
+    when to expect one.
 
 ## Default
 
@@ -56,7 +56,7 @@ The quarterly rhythm
 The doctor's thresholds
 :   How long is [too long in a state](flow.md), and how many issues to have out with agents.
 
-To change a default for your team, do it, and record it. Settings the doctor checks go under
+To change a default for your team, change it and write down why. Settings the doctor checks go under
 `team.differences` in [`model.yml`](model.yml). Anything else goes in your team's own notes.
 
 ## Example
@@ -65,10 +65,11 @@ The dogadopt chain
 :   The [worked example](examples.md) and the names on the cards.
 
 Channel names
-:   `#project-updates` and the others. One channel for each audience is the point.
+:   `#project-updates` and the others. What matters is one channel for each audience.
 
 The eight things to look at
-:   A prompt for [choosing objectives](team-setup.md). Use the ones that fit your products.
+:   A list to prompt you when [choosing objectives](team-setup.md). Use the ones that fit your
+    products.
 
 ## Keeping the guide current
 
@@ -76,9 +77,9 @@ The guide has an owner, named under `guide` in [`model.yml`](model.yml). They re
 quarter, in the same retrospective that scores the objectives, and anyone can propose a change
 with a pull request.
 
-Linear changes faster than that. So what depends on Linear's plans and newest features is kept
-on one page, [Linear, as of now](linear-now.md), with the date it was last checked. The doctor
-says so when that date is more than 100 days old.
+Linear changes faster than that. So one page, [Linear, as of now](linear-now.md), holds
+everything that depends on Linear's plans and newest features, with the date it was last
+checked. The doctor reports it when that date is more than 100 days old.
 
-The rest of the guide describes how we work, and should survive a Linear release. If a release
-makes one of our defaults pointless, change the default.
+The rest of the guide describes how we work, so a Linear release shouldn't change it. If one
+makes a default pointless, change the default.

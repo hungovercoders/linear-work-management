@@ -62,8 +62,8 @@ building. The lead does four things.
 4. Reviews each one as it comes back, and accepts it or sends it back.
 
 Keep no more than three sub-issues out with agents before you review what has come back. An
-agent can produce work faster than you can check it, and unreviewed work is the queue that
-grows. Three is a default, so change it if your reviews are quick.
+agent can produce work faster than you can check it, and unreviewed work piles up. Three is
+a default, so change it if your reviews are quick.
 
 ## How an agent does an issue
 
@@ -76,7 +76,7 @@ grows. Three is a default, so change it if your reviews are quick.
 
 ## Linear's own agents { #linears-own-agents }
 
-Linear now ships agents of its own. They fit the limits above without any change to them.
+Linear now ships agents of its own. The limits above apply to them unchanged.
 
 Coding agents
 :   A delegated issue can be built in Linear's cloud workspace, by Linear's coding agent or
@@ -89,7 +89,7 @@ Review agent
 
 Automations
 :   Run a prompt on a schedule. They suit the checks an agent may already run alone: the
-    doctor, the service level check and the team digest. Our [skills](skills/index.md) are
+    doctor, the service level check and the team digest. Use our [skills](skills/index.md) as
     their instructions.
 
 Cost
