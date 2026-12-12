@@ -86,6 +86,7 @@ def main() -> int:
     need("docs/team-rhythm.md", squad.capitalize() + " people", "the squad size")
     need("docs/whats-fixed.md", squad.capitalize() + " people", "the squad size")
     need("docs/glossary.md", f"A team of {squad}", "the squad size")
+    need("skills/linear-team-setup/SKILL.md", f"A team of {squad}", "the squad size")
     need("docs/issues/index.md", "closes by itself when its last sub-issue is done", "the parent-closes default")
     need("docs/agents.md", f"no more than {NUMBER[m['agents']['delegated_at_once']]} sub-issues out", "the delegation limit")
     for kind, items in m["standing"].items():
