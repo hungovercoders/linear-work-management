@@ -35,7 +35,9 @@ cycles.
 
 ## Flow
 
-1. Ask which team, and read it (`list_teams`). Note its owner and members.
+1. Ask which team, and read it (`list_teams`). Note its owner and members. A team of four to six
+   is the size to aim for. Report a smaller or larger one as something to consider, since size
+   is a default and the team may have a reason.
 2. Check what Linear exposes:
    - The shared issue states exist: Triage, Backlog, Planning, Todo, In Progress, In Review,
      Done, Canceled, Duplicate (`list_issue_statuses`). Extra states are fine. A missing or
