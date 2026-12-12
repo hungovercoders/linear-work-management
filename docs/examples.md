@@ -59,7 +59,7 @@ it became `Planned`. It names the Key Result it moves and by how much, which is 
 
 It runs 11 Aug to 12 Sep 2026 at High priority, labelled `spend/capex` and `product/dogadopt`.
 It's blocked by the Consent process project, recorded as a
-[dependency](projects.md#dependencies-native-never-prose) so it shows on the timeline.
+[dependency](projects.md#dependencies-native-never-prose) so it shows on the [timeline](https://linear.app/docs/timeline).
 
 ??? note "The description in Linear"
     > ## What we're doing and how

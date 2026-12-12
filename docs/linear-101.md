@@ -14,45 +14,47 @@ arranged the way it is.
 
 ## What you'll see { #what-youll-see }
 
-Eight words cover most of Linear. The [glossary](glossary.md) has the rest.
+Eight words cover most of Linear. The [glossary](glossary.md) has the rest. Each link on this
+page opens that place in our workspace or Linear's own help. Where a link names the `GRI` team,
+swap in your team's key.
 
 Workspace
 :   Everything we keep in Linear. There is one, and every team shares it.
 
-Team
+[Team](https://linear.app/happydevs/team/GRI/all)
 :   The group you belong to. It has its own issues, its own Triage and its own cycles, and it
     sits in your sidebar.
 
-Issue
+[Issue](https://linear.app/docs/issue-properties)
 :   One task. It has an ID such as `GRI-123`, an assignee, a status, a priority and labels.
 
-Project
+[Project](https://linear.app/happydevs/projects/all)
 :   A piece of work made of issues, with one lead and a target date.
 
-Initiative
+[Initiative](https://linear.app/happydevs/initiatives)
 :   An outcome we want, which projects serve.
 
-Cycle
+[Cycle](https://linear.app/docs/use-cycles)
 :   The issues your team has agreed to do in a set period, a week by default.
 
-Triage
+[Triage](https://linear.app/happydevs/team/GRI/triage)
 :   Your team's inbox for work nobody planned. Whoever is on duty decides what happens to it.
 
-View
+[View](https://linear.app/docs/custom-views)
 :   A saved filter, such as every open bug or everything due this month.
 
 ## Where to look each morning { #each-morning }
 
-Inbox
+[Inbox](https://linear.app/happydevs/inbox)
 :   Your notifications: an issue assigned to you, a mention, a reply. Clear it first.
 
-My Issues
+[My Issues](https://linear.app/happydevs/my-issues/assigned)
 :   Everything assigned to you, across every team.
 
-Your team's current cycle
+[Your team's current cycle](https://linear.app/happydevs/team/GRI/cycle/active)
 :   What the team agreed to do this week, by status. This is the board to stand in front of.
 
-Favourites
+[Favourites](https://linear.app/docs/favorites)
 :   Star a project, a view or a cycle and it stays at the top of your sidebar.
 
 ## Take an issue from Todo to Done { #todo-to-done }
@@ -72,14 +74,15 @@ Favourites
 ## Raise something { #raise }
 
 Work you plan to do for a project
-:   Create an [issue in the project](issues/project-work.md), with a type and a priority.
+:   Open the [project](https://linear.app/happydevs/projects/all) and create an [issue in it](issues/project-work.md), with a
+    type and a priority.
 
 Something broke, or someone asked for help
 :   Post it in your team's asks channel in Slack. It lands in [Triage](issues/triage.md), and
     whoever is on duty picks it up.
 
 An idea nobody has agreed to yet
-:   An issue in Backlog. Nobody has promised it, and nobody is counting how long it waits.
+:   An issue in your team's [Backlog](https://linear.app/happydevs/team/GRI/backlog). Nobody has promised it, and nobody is counting how long it waits.
 
 ## Keys worth learning { #keys }
 
@@ -98,7 +101,7 @@ An idea nobody has agreed to yet
 
 - Ask your team owner to add you to your home team
 - Star your team's current cycle and its initiatives
-- Connect Slack and GitHub under your own account settings in Linear
+- Connect Slack and GitHub under your own [account settings](https://linear.app/happydevs/settings/account/connections) in Linear
 - Install [the skills](skills/index.md), so Claude can do the routine parts
 - Take one issue from Todo to Done
 - Raise one issue yourself

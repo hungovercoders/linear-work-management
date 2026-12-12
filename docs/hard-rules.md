@@ -60,5 +60,5 @@ can't be the owner ([working with agents](agents.md)).
 Work with no date can't be put in order, and nobody waiting on it can tell whether it will
 arrive in time.
 
-Initiatives get a target date when they're agreed. Projects get a start and an end when they
+[Initiatives](https://linear.app/happydevs/initiatives) get a target date when they're agreed. Projects get a start and an end when they
 become `Planned`. Ideas are exempt until then.
