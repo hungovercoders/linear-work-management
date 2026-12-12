@@ -78,6 +78,8 @@ class LinearError(Exception):
         self.kind = kind.lower()
 
 
+# Kinds of failure that a second try could fix. Nothing was refused, so nothing is "by hand".
+TRY_AGAIN = ("ratelimited", "unreachable")
 # Linear's error types that mean "you may not read this", as opposed to "try again".
 NOT_ALLOWED = ("forbidden", "feature not accessible", "feature_not_accessible", "authorization")
 NEGATION = re.compile(r"^(nin|neq|not|notin|notcontains|none|exclude[a-z]*|except)$", re.IGNORECASE)
@@ -108,9 +110,10 @@ class Api:
             try:
                 payload = json.load(err)
             except ValueError:
-                raise LinearError(f"Linear answered {err.code}", "ratelimited" if err.code == 429 else "") from err
+                kind = "ratelimited" if err.code == 429 else "unreachable" if err.code >= 500 else ""
+                raise LinearError(f"Linear answered {err.code}", kind) from err
         except (urllib.error.URLError, OSError) as err:
-            raise LinearError(f"couldn't reach Linear ({getattr(err, 'reason', err)})") from err
+            raise LinearError(f"couldn't reach Linear ({getattr(err, 'reason', err)})", "unreachable") from err
         except ValueError as err:
             raise LinearError("Linear's answer wasn't JSON") from err
         if not isinstance(payload, dict):
@@ -191,7 +194,7 @@ def label_in_the_way(labels: list[dict], name: str, group: str | None) -> str | 
             return f"a label called {lb['name']} belongs to one team; make it a workspace label"
         if group is None and not lb["isGroup"]:
             return f"a label called {lb['name']} exists but isn't a group; make it a label group"
-        if group is not None and (lb["parent"] or {}).get("name", "").lower() != group:
+        if group is not None and (lb["parent"] or {}).get("name", "").lower() != group.lower():
             return f"a label called {lb['name']} exists outside the {group}/ group; move it into the group"
     return None
 

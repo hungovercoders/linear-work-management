@@ -21,6 +21,7 @@ class FakeLinear(lw.Api):
         self.ids = itertools.count(1)
         self.issue, self.project, self.statuses, self.view_list, self.calls = [], [], [], [], []
         self.refuse = {}                    # mutation -> the names Linear won't create
+        self.fail = None                    # (mutation, name, kind): an error that isn't a refusal
 
     def labels(self):
         return self.issue
@@ -37,6 +38,8 @@ class FakeLinear(lw.Api):
     def mutate(self, name, v):
         i = v["input"]
         self.calls.append((name, i["name"]))
+        if self.fail and self.fail[:2] == (name, i["name"]):
+            raise lt.LinearError("slow down", self.fail[2])
         if i["name"] in self.refuse.get(name, ()):
             raise lt.LinearError(f"{i['name']} isn't allowed")
         new_id = f"id-{next(self.ids)}"
@@ -132,6 +135,90 @@ def t_a_label_in_the_way_is_by_hand():
     api.project.append({"id": "x", "name": "Spend", "isGroup": False, "parent": None})
     code, out = run(api, "setup", "--apply")
     assert code == 1 and "isn't a group" in out and ("projectLabelCreate", "spend") not in api.calls, out
+
+
+def t_a_rate_limit_stops_the_run_and_a_rerun_finishes():
+    for kind in ("ratelimited", "unreachable"):
+        api = FakeLinear()
+        api.fail = ("projectLabelCreate", "spend", kind)
+        code, out = run(api, "setup", "--apply")
+        assert code == 2 and "run it again" in out and "refused" not in out and "by hand" not in out, out
+        assert not api.view_list                       # it stopped; it didn't plough on
+        api.fail = None
+        assert run(api, "setup", "--apply")[0] == 0
+        assert {"spend/capex", "spend/opex"} <= set(lt.label_ids(api.project))
+
+
+def positions(api):
+    return [s["name"] for s in sorted(api.statuses, key=lambda s: s["position"])]
+
+
+def t_missing_statuses_go_where_the_model_has_them():
+    api = FakeLinear()                                  # Linear's defaults, more or less
+    for n, (name, kind) in enumerate([("Planned", "planned"), ("In Progress", "started"),
+                                      ("Completed", "completed"), ("Canceled", "canceled")]):
+        api.statuses.append({"id": name, "name": name, "type": kind, "position": float(n)})
+    run(api, "setup", "--apply")
+    assert positions(api) == M["states"]["project"], positions(api)
+    api = FakeLinear()                                  # Launching added by hand, In Progress missing
+    for name, kind, pos in [("Planned", "planned", 1.0), ("Launching", "started", 2.0), ("Completed", "completed", 3.0)]:
+        api.statuses.append({"id": name, "name": name, "type": kind, "position": pos})
+    run(api, "setup", "--apply")
+    assert positions(api) == M["states"]["project"], positions(api)
+    api = FakeLinear()                                  # a status of the team's own stays put
+    api.statuses.append({"id": "x", "name": "On ice", "type": "paused", "position": 5.0})
+    run(api, "setup", "--apply")
+    assert [n for n in positions(api) if n != "On ice"] == M["states"]["project"]
+
+
+def t_a_status_of_the_wrong_type_is_by_hand():
+    api = FakeLinear()
+    run(api, "setup", "--apply")
+    next(s for s in api.statuses if s["name"] == "Paused")["type"] = "started"
+    before = len(api.calls)
+    code, out = run(api, "setup", "--apply")
+    assert code == 1 and "Paused has Linear's type started and should be paused" in out, out
+    assert len(api.calls) == before
+
+
+def t_a_model_out_of_step_is_a_plain_message():
+    for change, expect in [
+        (lambda m: m["states"].__setitem__("project", M["states"]["project"] + ["On Hold"]), "a Linear type for On Hold"),
+        (lambda m: m["workspace"].__setitem__("project_labels", ["spend", "colour"]), "names colour"),
+        (lambda m: m["workspace"]["views"][0].__setitem__("lists", "cycles"), "lists 'cycles'"),
+        (lambda m: m["workspace"]["views"][0].pop("filter"), "has no filter"),
+    ]:
+        m = model.load()
+        change(m)
+        try:
+            lw.workspace_gaps([], [], [], [], m)
+            raise AssertionError(f"no error for {expect}")
+        except lt.LinearError as err:
+            assert expect in str(err), err
+    lw.check_spec(M)
+
+
+def t_label_names_match_whatever_their_case():
+    m = model.load()
+    m["labels"]["product"]["values"] = ["Payments", "Lending"]
+    api = FakeLinear()
+    with contextlib.redirect_stdout(io.StringIO()):
+        left, refused = lw.setup(api, m)
+    assert not left and not refused, [g.message for g in left]
+    assert [c for c in api.calls if c[1] == "Payments"] == [("issueLabelCreate", "Payments"), ("projectLabelCreate", "Payments")]
+
+
+def t_a_refusal_with_brackets_in_its_name_is_listed_once():
+    m = model.load()
+    m["workspace"]["views"][0]["name"] = "Unclassified (open) issues"
+    api = FakeLinear()
+    api.refuse = {"customViewCreate": {"Unclassified (open) issues"}}
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        left, refused = lw.setup(api, m)
+        lw.report(left, refused, note=False)
+    listed = [line for line in out.getvalue().split("\n") if line.startswith("  - ") and "Unclassified (open)" in line]
+    assert len(listed) == 1 and "Linear refused" in listed[0], out.getvalue()
 
 
 def t_every_view_names_a_known_kind():
