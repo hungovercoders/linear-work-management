@@ -4,7 +4,7 @@
 The headless, whole-workspace sweep: paginates the Linear GraphQL API directly, so it
 covers what the interactive `linear-doctor` skill can't (initiatives; full-workspace scale)
 and runs the same five hard rules + taxonomy/staleness/languishing/SLA checks in CI or from
-`task doctor`.
+`task doctor`. It also checks every team against the template team (scripts/linear_team.py).
 
 Requires LINEAR_API_KEY in the environment. Exits 1 if violations are found, 0 if clean —
 reports drift; does not fix.
@@ -16,6 +16,7 @@ import sys
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
+import linear_team
 import model
 
 API = "https://api.linear.app/graphql"
@@ -104,6 +105,13 @@ def issue_findings(issue: dict) -> list[tuple[str, str]]:
     bau = [lb["name"] for lb in issue["labels"]["nodes"]
            if lb["parent"] and lb["parent"]["name"] == "bau"]
     rule3 = "rule 3 — every issue is classified"
+    parent = issue.get("parent")
+    if parent and not issue["project"] and not bau:
+        # A sub-issue is one task inside its parent, so the parent classifies it.
+        inherited = [lb["name"] for lb in parent["labels"]["nodes"]
+                     if lb["parent"] and lb["parent"]["name"] == "bau"]
+        if parent["project"] or inherited:
+            return []
     if issue["project"] and bau:
         return [(rule3, f"BOTH project and bau/*: {label}")]
     if not issue["project"] and not bau:
@@ -206,7 +214,8 @@ def main() -> int:
                nodes { identifier title url updatedAt slaBreachesAt
                        state { name type }
                        project { id }
-                       labels { nodes { name parent { name } } } }
+                       labels { nodes { name parent { name } } }
+                       parent { project { id } labels { nodes { name parent { name } } } } }
                pageInfo { hasNextPage endCursor } } }""",
         "issues",
     )
@@ -230,6 +239,14 @@ def main() -> int:
             continue
         for rule, message in issue_findings(issue):
             flag(rule, message)
+
+    # ---- Teams against the template team (docs/model.yml, `team`) ---------------------
+    try:
+        for key, gaps in linear_team.check_all(linear_team.Api(), MODEL).items():
+            for gap in gaps:
+                flag("team setup — differs from the template team", f"{key}: {gap.message}")
+    except linear_team.LinearError as err:
+        flag("team setup — differs from the template team", f"not checkable: {err}")
 
     # ---- Report -----------------------------------------------------------------------
     print("linear-doctor — reports drift; does not fix.\n")

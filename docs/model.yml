@@ -60,6 +60,39 @@ bau:
 # Kinds of BAU that must carry an SLA. The doctor flags an open one that has none.
 sla_required: [incident, vulnerability, support]
 
+# The template team. `task team:new` creates a team like this, and the doctor checks every
+# team against it. See docs/team-setup.md.
+team:
+  template: {name: Template team, key: TPL}
+  # Checked on every team.
+  settings:
+    triageEnabled: true
+    requirePriorityToLeaveTriage: true
+    cyclesEnabled: true
+    autoCloseParentIssues: true   # a parent closes when its last sub-issue does
+  # Set on a new team and never checked. They are the team's to change.
+  defaults:
+    cycleDuration: 1      # weeks
+    cycleStartDay: 1      # Monday
+    cycleCooldownTime: 0
+  # Linear's type for each shared issue state, needed to create a missing one.
+  state_types:
+    Triage: triage
+    Backlog: backlog
+    Planning: backlog
+    Todo: unstarted
+    In Progress: started
+    In Review: started
+    Done: completed
+    Canceled: canceled
+    Duplicate: canceled
+  # A team that has chosen differently says so here, with its reason, and the doctor stops
+  # reporting it. Checks: triage, priority, cycles, parents, states, duty, members, templates, sla.
+  differences:
+    TPL:
+      duty: nobody works in the template team
+      members: nobody works in the template team
+
 updates:
   project: {every: week, while: [In Progress, Launching], channel: "#project-updates", by: project lead}
   initiative: {every: month, while: [Active], channel: "#initiative-updates", by: initiative owner}

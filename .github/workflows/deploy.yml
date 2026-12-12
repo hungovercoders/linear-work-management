@@ -48,6 +48,9 @@ jobs:
       - name: Test the doctor's checks
         run: python scripts/test_doctor.py
 
+      - name: Test the team script
+        run: python scripts/test_team.py
+
       - name: Lint prose (AI-tell gate)
         run: python scripts/prose_lint.py
 

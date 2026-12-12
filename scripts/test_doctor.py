@@ -8,8 +8,9 @@ import sys
 import linear_doctor as doctor
 
 
-def issue(*, labels=(), project=False, state="started", sla=None):
+def issue(*, labels=(), project=False, state="started", sla=None, parent=None):
     return {
+        "parent": parent,
         "identifier": "GRI-1", "title": "t", "url": "u",
         "state": {"name": "x", "type": state},
         "project": {"id": "p"} if project else None,
@@ -28,6 +29,9 @@ CASES = [
     ("vulnerability with no SLA", issue(labels=[("bau", "vulnerability")]), ["BAU with no SLA"]),
     ("support with an SLA is fine", issue(labels=[("bau", "support")], sla="2026-01-01T00:00:00Z"), []),
     ("query needs no SLA", issue(labels=[("bau", "query")]), []),
+    ("sub-issue of a project issue", issue(parent=issue(project=True)), []),
+    ("sub-issue of a BAU issue", issue(parent=issue(labels=[("bau", "defect")])), []),
+    ("sub-issue of an unclassified parent", issue(parent=issue()), ["rule 3"]),
 ]
 
 
