@@ -1,4 +1,4 @@
-# The one-hour talk. `task slides` builds docs/slides/deck.html from this file, and fails
+# The one-hour talk on how we work. `task slides` builds docs/slides/deck.html from this file, and fails
 # if anything a slide names no longer exists in the guide or the model file.
 #
 # A slide has a title, which should make a point, and any of these parts:
@@ -6,7 +6,8 @@
 #   ask       a line under the title of a slide that puts a question to the room
 #   stats     big numbers read from docs/model.yml: value (a dotted path), unit, label
 #   diagram   a file in docs/diagrams, without its extension
-#   sort      an exercise: requests to sort, each with its answer (project, or a kind of BAU)
+#   sort      an exercise: requests to sort, each with its answer (project, a kind of BAU,
+#             or type/<a type of project issue>)
 #   from      a guide page, with `section` (a heading, or "intro") and `show`, the blocks to
 #             take in page order: p, list, dl, table, code, note, levels, rules, cards, flow,
 #             need, node. Add :N for the first N (p:1, dl:3).
@@ -17,6 +18,7 @@
 #   optional  true puts the slide after the end, under "If there's time". It isn't counted.
 #   build     false shows the slide whole. Otherwise its pieces appear one press at a time.
 
+file: deck            # builds docs/slides/deck.html
 title: How we use Linear
 subtitle: Linear Ways of Working, in an hour
 talk_minutes: 45      # the rest of the hour is for questions

@@ -1,0 +1,169 @@
+# Linear 101: the one-hour talk for people new to Linear, given before "How we use Linear".
+# `task slides` builds docs/slides/linear-101.html from this file, and fails if anything a
+# slide names no longer exists in the guide or the model file. docs/slides.yml lists the
+# parts a slide can have.
+
+file: linear-101      # builds docs/slides/linear-101.html
+title: Linear 101
+subtitle: What you'll see, and what to do in your first week
+talk_minutes: 45      # the rest of the hour is for questions
+say: Say this hour is the practical one. How we use Linear, the second talk, covers why the work is arranged this way.
+
+sections:
+  - name: What Linear is
+    slides:
+      - title: Where is your to-do list right now?
+        ask: Shout them out. A notebook, a Slack thread, your head.
+        minutes: 2
+        say: Collect four or five answers. The point is that nobody else can see any of them. Linear is the one place everyone can.
+      - title: Eight words cover most of Linear
+        from: linear-101.md
+        section: What you'll see
+        show: [dl]
+        minutes: 4
+        say: Have Linear open beside the slides and point at each one as it appears. Don't define them further. People learn these by seeing them.
+      - title: Issues sit in projects, and projects serve an outcome
+        from: index.md
+        section: Three levels of planned work, plus BAU
+        show: [levels]
+        minutes: 2
+        say: Keep this short. It is the second talk's subject. All they need today is that an issue belongs somewhere.
+
+  - name: Your day
+    slides:
+      - title: One day in Linear
+        diagram: linear-day
+        alt: A day in Linear. Check your inbox, your issues and the cycle each morning, take an issue from Todo to Done, and raise new work in a project or through Triage.
+        minutes: 2
+        say: Left to right. Look, do, raise. The next slides take each column in turn.
+      - title: Four places to look each morning
+        from: linear-101.md
+        section: Where to look each morning
+        show: [dl]
+        minutes: 3
+        say: Open each one live. Star something so they see it land in the sidebar.
+      - title: Seven states. You'll move an issue through four
+        from: issues/index.md
+        section: The states
+        show: [flow, p:1]
+        minutes: 3
+        say: Todo, In Progress, In Review, Done are theirs. The first three belong to planning and Triage. Nothing starts before Todo.
+      - title: From Todo to Done
+        from: linear-101.md
+        section: Take an issue from Todo to Done
+        show: [list]
+        minutes: 3
+        say: Do this live with a real issue if you can. Stop on step two. Asking before starting is the habit to build.
+      - title: Your branch moves the issue for you
+        from: integrations.md
+        section: GitHub
+        show: [flow]
+        minutes: 2
+        say: If you start from the issue's branch name you never touch the status. Show where the branch name is copied from.
+
+  - name: Raising work
+    slides:
+      - title: Three ways to raise something
+        from: linear-101.md
+        section: Raise something
+        show: [dl]
+        minutes: 3
+        say: The test is whether anyone planned it. Planned work goes in a project. Everything else goes through Slack to Triage.
+      - title: What an issue needs
+        from: issues/project-work.md
+        section: What a project issue needs
+        show: [need]
+        minutes: 2
+        say: Four things. The skill sets all four if you ask Claude to write the issue up.
+      - title: Which type is it?
+        sort:
+          - {text: "Let adopters filter the search by size of dog.", answer: type/feature}
+          - {text: "The search page shows a dog we rehomed last week.", answer: type/bug}
+          - {text: "How many collies were adopted in Powys last year?", answer: type/analysis}
+          - {text: "Renew the certificate before it runs out in March.", answer: type/action}
+          - {text: "Could we use the charity register's API? Take two days to find out.", answer: type/spike}
+        minutes: 4
+        say: Take a show of hands for each before you reveal it. If they're unsure, action is the default, and a wrong label is easy to change.
+      - title: Write it so someone can start
+        from: issues/index.md
+        section: Write it so someone can start
+        show: [p:1]
+        minutes: 2
+        say: Ask who has picked up an issue and had to go and find its author. That is what this prevents. The reader may be an agent.
+      - title: Something broke? Say so in Slack
+        from: issues/triage.md
+        section: How work arrives
+        show: [p:1, list]
+        minutes: 2
+        say: Do the ticket emoji live. Show the issue appear in Triage, and the reply in the Slack thread.
+
+  - name: Getting faster
+    slides:
+      - title: Six keys worth learning
+        build: false
+        from: linear-101.md
+        section: Keys worth learning
+        show: [table]
+        minutes: 2
+        say: Get everyone to press C, then Cmd or Ctrl K, right now. Those two cover most of it. The question mark lists the rest.
+      - title: Ask Claude for the routine parts
+        from: index.md
+        section: Let the skills do the routine parts
+        show: [p]
+        minutes: 2
+        say: Show one. Ask Claude to write up a bug from two lines of description, and let them see the fields get set.
+
+  - name: Getting going
+    slides:
+      - title: Your first week
+        from: linear-101.md
+        section: Your first week
+        show: [need]
+        minutes: 3
+        say: Six things. The last two are the ones that make it stick. Ask team owners to add people today.
+      - title: Five habits that keep it working
+        from: linear-101.md
+        section: Habits that keep it working
+        show: [dl]
+        minutes: 2
+        say: If they keep one, make it keeping the status true. A board nobody trusts is worse than no board.
+      - title: Open Linear. Press C. Raise one real issue
+        ask: Something you'll do this week. Give it a type, a priority and a description someone could start from.
+        minutes: 2
+        say: Wait until everyone has done it. Walk round. Then tell them the next hour, How we use Linear, explains why the work is arranged this way.
+
+      - title: Backlog, Planning and Todo
+        optional: true
+        from: issues/index.md
+        section: Backlog, Planning and Todo
+        show: [dl]
+        minutes: 2
+        say: Use this if someone asks why their issue isn't being picked up. Backlog promises nothing.
+      - title: Put it in a field
+        optional: true
+        from: issues/index.md
+        section: Use Linear's fields
+        show: [p]
+        minutes: 1
+        say: Linear can filter and report on a field. It can't on a sentence.
+      - title: Pick a type
+        optional: true
+        from: issues/project-work.md
+        section: Pick a type
+        show: [dl]
+        minutes: 2
+        say: The definitions behind the exercise.
+      - title: What happens to a request in Triage
+        optional: true
+        from: issues/triage.md
+        section: Five things you can do with an item
+        show: [node, cards]
+        minutes: 2
+        say: For anyone who asks what happens after they post in Slack.
+      - title: "Next hour: five rules"
+        optional: true
+        from: index.md
+        section: The five rules
+        show: [rules]
+        minutes: 2
+        say: A taste of the second talk. Don't teach it here.

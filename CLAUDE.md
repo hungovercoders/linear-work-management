@@ -15,7 +15,7 @@ task skills:index  # regenerate docs/skills/index.md from skills/*/SKILL.md
 task lint:prose    # AI-tell gate on the guide + skill prose
 task model:check   # the guide and skills agree with docs/model.yml
 task llms          # generate llms.txt and llms-full.txt, the guide as plain text
-task slides        # build the one-hour slide deck from the guide
+task slides        # build the two one-hour slide decks from the guide
 task doctor        # audit the Linear workspace against the hard rules
 task doctor:test   # exercise the doctor's checks without a workspace
 task team:new      # create a Linear team to the recommended setup (-- --name N --key K [--apply])
@@ -52,10 +52,12 @@ statuses and the shared views, each with Linear's own filter. `scripts/linear_wo
 creates what is missing and the doctor reports it. A view added there must be named on the
 Dashboards or Flow page, which `task model:check` enforces.
 
-## The slide deck
+## The slide decks
 
-`docs/slides.yml` lists the slides of a one-hour talk, and `task slides` renders them into
-`docs/slides/` (a build output, not committed). A slide takes its facts from a section of a
+There are two one-hour talks. `docs/slides-101.yml` is Linear 101, for people new to Linear,
+and `docs/slides.yml` is How we use Linear, which assumes the first. `task slides` renders each
+into `docs/slides/` (a build output, not committed), under the name its `file` key gives. Linear
+101 takes most of its facts from `docs/linear-101.md`. A slide takes its facts from a section of a
 guide page, a value in `docs/model.yml` or a diagram, so the deck needs no editing when
 wording or a number changes. It does need editing when something it names is renamed or
 removed: the build fails and says which slide. Titles, questions for the room and presenter's
