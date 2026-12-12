@@ -43,6 +43,9 @@ Linear's API can't do them:
 - Connecting a Slack asks channel.
 - Making anyone but the API key's own user a team owner.
 
+`task workspace:setup` creates the shared labels, project statuses and views. It can't set how
+a view is grouped or ordered, and a view it creates belongs to the API key's user.
+
 ## When this page is out of date
 
 The date at the top is `guide.linear_checked` in [`model.yml`](model.yml). When it is

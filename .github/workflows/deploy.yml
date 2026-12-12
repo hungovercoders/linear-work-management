@@ -51,6 +51,9 @@ jobs:
       - name: Test the team script
         run: python scripts/test_team.py
 
+      - name: Test the workspace script
+        run: python scripts/test_workspace.py
+
       - name: Lint prose (AI-tell gate)
         run: python scripts/prose_lint.py
 
