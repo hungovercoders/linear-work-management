@@ -81,7 +81,7 @@ through what is still missing, `linear-objectives` helps choose the quarter's ob
 
 ## A small squad where everyone leads something { #squads }
 
-This setup suits a team small enough to plan in one conversation. Four to eight people is a
+This setup suits a team small enough to plan in one conversation. Four to six people is a
 good range. Past that, split the team, and give each half its own Triage and cycles.
 
 Everyone leads a project

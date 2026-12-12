@@ -14,7 +14,7 @@ import sys
 import model
 
 ROOT = model.ROOT
-NUMBER = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five"}
+NUMBER = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight"}
 LABEL_TOKEN = re.compile(r"\b(type|bau|spend)/([a-z][a-z-]*)")
 
 
@@ -76,6 +76,11 @@ def main() -> int:
     key = m["team"]["template"]["key"]
     need("docs/team-setup.md", f"({key})", "the template team's key")
     need("docs/team-setup.md", "task team:new", "the command that creates a team")
+    size = m["team"]["size"]
+    squad = f"{NUMBER[size['min']]} to {NUMBER[size['max']]}"
+    need("docs/team-setup.md", squad.capitalize() + " people", "the squad size")
+    need("docs/whats-fixed.md", squad.capitalize() + " people", "the squad size")
+    need("docs/glossary.md", f"A team of {squad}", "the squad size")
     need("docs/issues/index.md", "closes by itself when its last sub-issue is done", "the parent-closes default")
     need("docs/agents.md", f"no more than {NUMBER[m['agents']['delegated_at_once']]} sub-issues out", "the delegation limit")
     for kind, items in m["standing"].items():
