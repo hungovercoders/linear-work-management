@@ -38,7 +38,7 @@ Lead team
 :   The one team named as driving a project or an initiative. Other teams can still contribute
 
 Service level
-:   A standing promise a team keeps. In Linear it's an [SLA](https://linear.app/docs/sla) rule on a kind of BAU work, such as incidents or vulnerabilities. It doesn't reset each quarter, and BAU work exists to keep it. [Set up a team](team-setup.md#service-levels)
+:   A standing promise a team keeps. In Linear it's an [SLA](https://linear.app/happydevs/view/c51ef229-df32-4d64-970e-335c369c81ac) rule on a kind of BAU work, such as incidents or vulnerabilities. It doesn't reset each quarter, and BAU work exists to keep it. [Set up a team](team-setup.md#service-levels)
 
 Delegate
 :   The agent doing the work on an issue. The assignee is always a person, and stays accountable. [Working with agents](agents.md)
@@ -87,7 +87,7 @@ Linear Asks
 :   Linear's way of turning a Slack message into an issue. Each team has an asks channel that feeds its Triage. [Integrations](integrations.md#linear-asks)
 
 Triage responsibility
-:   Linear's [duty rota](https://linear.app/docs/triage). The named person who decides what happens to each item in Triage
+:   Linear's duty rota for a team's [Triage](https://linear.app/happydevs/team/GRI/triage). The named person who decides what happens to each item in Triage
 
 The five outcomes
 :   What a triage decision can be: accept into a project, accept as BAU, redirect, merge or decline

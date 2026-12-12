@@ -36,7 +36,7 @@ The template team's settings
 :   Triage, cycles and the rest of [what a new team starts with](team-setup.md#the-template-team).
 
 Cycle length
-:   [Cycles](https://linear.app/docs/use-cycles) run weekly to begin with. Fortnightly if a week is too short to finish anything.
+:   [Cycles](https://linear.app/happydevs/team/GRI/cycles) run weekly to begin with. Fortnightly if a week is too short to finish anything.
 
 Team size
 :   [Four to six people](team-rhythm.md#squads): few enough to follow each other's work, enough

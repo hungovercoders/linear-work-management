@@ -15,7 +15,7 @@ arranged the way it is.
 ## What you'll see { #what-youll-see }
 
 Eight words cover most of Linear. The [glossary](glossary.md) has the rest. Each link on this
-page opens that place in our workspace or Linear's own help. Where a link names the `GRI` team,
+page opens that place in our Linear workspace. Where a link names the `GRI` team,
 swap in your team's key.
 
 Workspace
@@ -25,7 +25,7 @@ Workspace
 :   The group you belong to. It has its own issues, its own Triage and its own cycles, and it
     sits in your sidebar.
 
-[Issue](https://linear.app/docs/issue-properties)
+[Issue](https://linear.app/happydevs/team/GRI/active)
 :   One task. It has an ID such as `GRI-123`, an assignee, a status, a priority and labels.
 
 [Project](https://linear.app/happydevs/projects/all)
@@ -34,13 +34,13 @@ Workspace
 [Initiative](https://linear.app/happydevs/initiatives)
 :   An outcome we want, which projects serve.
 
-[Cycle](https://linear.app/docs/use-cycles)
+[Cycle](https://linear.app/happydevs/team/GRI/cycles)
 :   The issues your team has agreed to do in a set period, a week by default.
 
 [Triage](https://linear.app/happydevs/team/GRI/triage)
 :   Your team's inbox for work nobody planned. Whoever is on duty decides what happens to it.
 
-[View](https://linear.app/docs/custom-views)
+[View](https://linear.app/happydevs/views/issues)
 :   A saved filter, such as every open bug or everything due this month.
 
 ## Where to look each morning { #each-morning }

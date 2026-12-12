@@ -73,7 +73,7 @@ The team measures BAU separately, against
 | Start of the quarter | Scene setting: the company's strategy, the team's mission and tenets | Up to a day |
 | | Choose objectives and Key Results. Sleep on them before confirming | Up to two days |
 | | Impact planning: turn the best hypotheses into projects and first issues | Up to two days |
-| Every [cycle](https://linear.app/docs/use-cycles) | Plan it around one goal that names the Key Result it serves | Up to 90 minutes |
+| Every [cycle](https://linear.app/happydevs/team/GRI/cycles) | Plan it around one goal that names the Key Result it serves | Up to 90 minutes |
 | | Review what moved, then a retrospective | Up to an hour, then up to 90 minutes |
 | Every week | Refinement: move issues through [Backlog, Planning and Todo](issues/index.md#backlog-planning-todo-commitment-then-readiness) | Up to two hours |
 | | Service level check: SLAs at risk or breached, plus errors, vulnerabilities and ageing software | Up to an hour |
