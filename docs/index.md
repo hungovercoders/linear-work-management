@@ -1,7 +1,6 @@
 ---
 title: Start here
 hide:
-  - navigation
   - toc
 ---
 
