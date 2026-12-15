@@ -1,6 +1,8 @@
-# Adoption checklist
+# Linear setup checklist
 
 <div class="lwm-lead" markdown>
+<span class="lwm-for">For whoever switches Linear on, and for team owners</span>
+
 Everything that needs switching on in Linear for this [way of working](index.md). Ticked items
 are already done in `{{ workspace }}`, and each heading links to the page that explains it.
 </div>
@@ -93,7 +95,6 @@ says what is still open.
 - [x] Triage enabled for the team
 - [ ] **Triage Responsibility** rota assigned (the duty is to decide)
 - [ ] Priority required before an issue leaves Triage (team setting)
-- [ ] **Triage Rules** auto-applying labels on arrival
 - [ ] An issue template for each kind of BAU, setting its `bau/*` label and priority
 - [ ] The team's asks channel connected to its Triage, with those templates switched on
       ([how](integrations.md#linear-asks))

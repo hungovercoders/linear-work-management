@@ -7,8 +7,8 @@ nobody has to go hunting.
 
 ## Views that should be empty
 
-Each of these lists something that breaks a rule. Anything that appears in one needs a
-conversation.
+Each of these lists something that breaks a rule. We call them the drift views. Anything
+that appears in one needs a conversation.
 
 [Unclassified issues]({{ view: Unclassified issues }})
 :   Open issues with no project and no `bau/*` label. Issues still in Triage don't count.
@@ -49,7 +49,8 @@ everything.
 
 ## When to look
 
-Whoever is on triage duty looks over the drift views each week, and anything they find goes in
+Whoever runs the weekly [service level check](team-rhythm.md#the-rhythm) looks over the drift
+views as part of it, and anything they find goes in
 the [team digest](communications.md). Before a review, run the doctor on whatever is being
 reviewed.
 

@@ -6,7 +6,7 @@ Claude Code plugin and are the executable half of the guide, and every skill has
 companion page in the docs.
 
 Each skill lives in `skills/<name>/` and follows the conventions below. New skills conform to
-these, and `linear-doctor` maintains them. Skill prose follows the
+these. Skill prose follows the
 [writing style](../STYLE.md), checked by `task lint:prose`.
 
 ## Layout
@@ -21,8 +21,9 @@ skills/<name>/
 Most skills ship a single `template.md`. Where the artefact's shape differs by a
 native field, a skill ships one template per value instead: `linear-issue` has one per `type/*`
 (`template-action.md` is the default and base, then `feature` · `bug` · `analysis` · `spike`).
-Skills that produce a decision or a report rather than a description carry no template at all;
-`linear-doctor` (a drift report) and `linear-triage` (a routing decision) are `SKILL.md`-only.
+Skills that produce a decision or a report in their own words carry no template at all:
+`linear-doctor`, `linear-triage`, `linear-team-setup` and `linear-stakeholder-deck` are
+`SKILL.md`-only.
 
 The generated catalogue at `docs/skills/index.md` is built from each `SKILL.md` by
 `scripts/gen_skill_index.py` (`task skills:index`); never hand-edit it.
@@ -38,14 +39,14 @@ The generated catalogue at `docs/skills/index.md` is built from each `SKILL.md` 
    labels or the connected Slack channel, is set as a native Linear field rather than baked into
    the description text. That's what lets Linear filter, sort and roll up, and lets
    `linear-doctor` check it. Each template opens with an HTML comment listing the fields to set.
-3. **Self-contained.** A skill needs nothing but its own files and the tooling it declares. There's
-   no "Related" section pulling in other skills, so the flow stands alone.
+3. **Self-contained.** A skill needs nothing but its own files and the tooling it declares. Where
+   a neighbouring skill does a similar job, each says in one line which to use for what.
 4. **Linear MCP is the prerequisite.** These skills act on the workspace through the **Linear MCP
    server**, and each `SKILL.md` states it under a `**Requires:**` line.
 5. **Docs round-trip.** Each `SKILL.md` carries a `<!-- doc: <page>.md -->` marker pointing at its
    companion guide page. The skill is the *how* and the page the *why*, and they stay in lockstep.
-6. **Deep links.** Link the live workspace (the `linear.app/happydevs/…` slug pattern) so people
-   arrive where they act.
+6. **Links go to the guide.** A skill links its companion page on the published site. Links into
+   the Linear workspace belong on the guide's pages, which fill in the workspace address.
 7. **Opt in to Linear's own Agent Skills.** A skill marked `linear_skill: true` in its frontmatter
    is mirrored into Linear as a team-shared Agent Skill by `task linear:skills`, so the Linear
    Agent (chat, Slack, loops) runs the same instructions Claude Code does. The repo stays the
@@ -67,7 +68,7 @@ The generated catalogue at `docs/skills/index.md` is built from each `SKILL.md` 
 | `linear-initiative-update` | The monthly `#initiative-updates` update | [Initiatives](https://hungovercoders.github.io/linear-work-management/initiatives/) |
 | `linear-project` | A project description (what & how + KR delta) | [Projects](https://hungovercoders.github.io/linear-work-management/projects/) |
 | `linear-project-update` | The weekly `#project-updates` update | [Projects](https://hungovercoders.github.io/linear-work-management/projects/) |
-| `linear-issue` | An issue description (problem + agent plan) | [Issues](https://hungovercoders.github.io/linear-work-management/issues/) |
+| `linear-issue` | An issue description (the problem and what done means) | [Issues](https://hungovercoders.github.io/linear-work-management/issues/) |
 | `linear-triage` | A routing decision per inbound issue (five outcomes) | [Triage and BAU](https://hungovercoders.github.io/linear-work-management/issues/triage/) |
 | `linear-team-digest` | The weekly team digest (cycle + triage roll-up) | [Updates](https://hungovercoders.github.io/linear-work-management/communications/) |
 | `linear-doctor` | A drift report — hard rules, taxonomy, stale updates | [The five rules](https://hungovercoders.github.io/linear-work-management/hard-rules/) |
@@ -75,3 +76,4 @@ The generated catalogue at `docs/skills/index.md` is built from each `SKILL.md` 
 | `linear-objectives` | A quarter's three objectives and their Key Results | [Run a team](https://hungovercoders.github.io/linear-work-management/team-rhythm/) |
 | `linear-service-level-check` | The weekly report of BAU against its SLAs | [Set up a team](https://hungovercoders.github.io/linear-work-management/team-setup/) |
 | `linear-stakeholder-deck` | A Marp slide deck of the live portfolio | [Updates](https://hungovercoders.github.io/linear-work-management/communications/) |
+| `linear-guide-feedback` | An issue about the guide, in the owning team's Triage | [Raise something](https://hungovercoders.github.io/linear-work-management/raise/) |

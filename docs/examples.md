@@ -6,7 +6,7 @@ what was written in Linear.
 </div>
 
 <div class="lwm-levels">
-  <div class="lwm-level"><b>Initiative</b><span>Effortless rescue-dog adoption<small>Owner Richard · Active · target 30 Sep 2026</small></span></div>
+  <div class="lwm-level"><b>Initiative</b><span>Effortless rescue-dog adoption<small>Owner Richard · Active · target 31 Mar 2027</small></span></div>
   <div class="lwm-level"><b>Project</b><span>Onboard Welsh rescues<small>Lead Richard · In Progress · moves "Welsh rescues in the portal" from 0% to 100%</small></span></div>
   <div class="lwm-level"><b>Issues</b><span>Show a rescue's dogs on search · Refresh job drops dogs with no photo · Nightly confirmation email<small>A feature, a bug and an action</small></span></div>
   <div class="lwm-level is-bau"><b>From Triage</b><span>"Your site shows a dog we rehomed last week."<small>Arrived as bau/defect, accepted into the project as a bug</small></span></div>
@@ -57,7 +57,7 @@ scored.
 This began as an idea ("could we bring Welsh rescues together?") and joined the initiative when
 it became `Planned`. It names the Key Result it moves and by how much, which is rule 2.
 
-It runs 11 Aug to 12 Sep 2026 at High priority, labelled `spend/capex` and `product/dogadopt`.
+It runs 16 Nov 2026 to 29 Jan 2027 at High priority, labelled `spend/capex` and `product/dogadopt`.
 It's blocked by the Consent process project, recorded as a
 [dependency](projects.md#dependencies-native-never-prose) so it shows on the [timeline]({{ linear }}/projects/all).
 
@@ -144,3 +144,5 @@ stayed BAU as a `bau/query`.
 Every piece answers "why?" for the one below it. The nightly email keeps listings fresh. Fresh
 listings are what the Key Result counts. The project promises to move that Key Result, and the
 initiative says why anyone cares.
+
+Next: find [the page for what you do](index.md#find-your-page).

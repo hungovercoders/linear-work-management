@@ -25,40 +25,14 @@ jobs:
           python-version: "3.12"
           cache: pip
 
-      - name: Install tooling
-        run: |
-          pip install -U pip
-          pip install -r requirements.txt
+      - uses: arduino/setup-task@v2
+        with:
+          version: 3.x
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Regenerate skill index
-        run: python scripts/gen_skill_index.py
-
-      - name: Generate the plain-text guide for agents
-        run: python scripts/gen_llms.py
-
-      - name: Build the slide deck from the guide
-        run: python scripts/gen_slides.py
-
-      - name: Check diagrams (every D2 source has a committed SVG)
-        run: python scripts/check_diagrams.py
-
-      - name: Check the guide against the model file
-        run: python scripts/check_model.py
-
-      - name: Test the doctor's checks
-        run: python scripts/test_doctor.py
-
-      - name: Test the team script
-        run: python scripts/test_team.py
-
-      - name: Test the workspace script
-        run: python scripts/test_workspace.py
-
-      - name: Lint prose (AI-tell gate)
-        run: python scripts/prose_lint.py
-
-      - name: Build site (strict)
-        run: mkdocs build --strict
+      # One definition of green, the same one people and agents run.
+      - name: Generate, check, test, lint and build
+        run: task ci
 
       - name: Upload the site for GitHub Pages
         if: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}

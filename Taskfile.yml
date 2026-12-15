@@ -81,6 +81,21 @@ tasks:
     cmds:
       - "{{.MKDOCS}} build --strict"
 
+  ci:
+    desc: Everything CI runs. Generate, check, test, lint the prose, then build the site.
+    deps: [setup]
+    cmds:
+      - task: skills:index
+      - task: llms
+      - task: slides
+      - task: diagrams:check
+      - task: model:check
+      - task: doctor:test
+      - task: team:test
+      - task: workspace:test
+      - task: lint:prose
+      - "{{.MKDOCS}} build --strict"
+
   doctor:
     desc: Audit the Linear workspace against the documented rules.
     cmds:

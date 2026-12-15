@@ -13,8 +13,9 @@ It arrives in Triage, and your job is to decide where it goes.
 ## Why BAU exists
 
 Every team keeps a few promises for as long as it exists, and BAU is the work of keeping
-them. In Linear each promise is an [SLA](https://linear.app/docs/sla): one for incidents,
-another for vulnerabilities, another for support. Judge an item in Triage by asking
+them. We call each promise a service level. Where Linear can time one, its timer is an
+[SLA](https://linear.app/docs/sla): one for incidents, another for vulnerabilities, another
+for support. Judge an item in Triage by asking
 which SLA applies to it. [Set up a team](../team-setup.md#service-levels) shows the rules to
 create.
 
@@ -45,7 +46,9 @@ and comments stay in step on both sides, so you can ask a question from Linear a
 in Slack.
 
 Integrations, [customer requests](https://linear.app/docs/customer-requests) and the API also feed
-Triage, and anyone can move a stray issue there by hand. Linear is adding a way to pull customer
+Triage, and anyone can move a stray issue there by hand. Another team's project can ask for
+your help the same way: its issue arrives in your Triage already in their project, and you
+accept it there. Linear is adding a way to pull customer
 feedback in beside the work ([Linear, as of now](../linear-now.md)). Treat what it finds like any
 other arrival: it goes through Triage, and someone decides.
 
@@ -94,13 +97,18 @@ BAU work gets exactly one, and no `type/*` label.
 
 ## How fast { #two-clocks }
 
-| Deciding where it goes | Within |
+There are two times to keep. The decision time is how soon you decide where an item goes.
+The fix deadline is how soon the work is done, and Linear's SLA measures it.
+
+| Decision time for | Within |
 |---|---|
 | `incident` | Immediately |
 | `vulnerability`, `support` | 1 working day |
 | Everything else | 2 working days |
 
-Vulnerabilities also have a fix deadline: 7 days for Critical, 30 for High, 90 for Medium.
+Vulnerabilities have a fix deadline for everyone: 7 days for a critical one (set priority
+Urgent), 30 for High and 90 for Medium. A Low has none. Incidents and support requests have
+whatever fix deadline your team has promised.
 
 Set a priority as you decide. It orders the work and can drive the deadline.
 

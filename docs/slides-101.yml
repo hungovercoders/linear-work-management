@@ -78,7 +78,7 @@ sections:
       - title: Which type is it?
         sort:
           - {text: "Let adopters filter the search by size of dog.", answer: type/feature}
-          - {text: "The search page shows a dog we rehomed last week.", answer: type/bug}
+          - {text: "The search page crashes when the postcode has a space in it.", answer: type/bug}
           - {text: "How many collies were adopted in Powys last year?", answer: type/analysis}
           - {text: "Renew the certificate before it runs out in March.", answer: type/action}
           - {text: "Could we use the charity register's API? Take two days to find out.", answer: type/spike}

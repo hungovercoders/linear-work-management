@@ -1,7 +1,7 @@
 # Initiatives
 
 <div class="lwm-lead" markdown>
-<span class="lwm-for">For leadership</span>
+<span class="lwm-for">For whoever owns an outcome</span>
 
 An [initiative](https://linear.app/docs/initiatives) is an outcome we want, and the measures that
 tell us whether we got it. You say why it matters. The [projects](projects.md) underneath work out
@@ -18,12 +18,24 @@ how.
 <div class="lwm-need" markdown>
 
 - A name people can get behind, like "Make onboarding effortless"
-- Three to five Key Results
+- Three Key Results, and never more than five
 - One owner. It can have a lead team too, but its projects may sit in other teams, so a person
   has to answer for it
 - A target date
 
 </div>
+
+## Who has initiatives { #who-has-initiatives }
+
+Leadership
+:   An outcome for the company or a whole product. Its projects usually sit in several teams.
+
+A team
+:   Each of a team's [quarterly objectives](team-rhythm.md#objectives-one-quarter-at-a-time)
+    is an initiative, with the team as its lead team and one member as its owner.
+
+Both are the same thing in Linear and follow the same rules. Where a team's objective serves a
+leadership initiative, say so in its description.
 
 ## Writing Key Results
 

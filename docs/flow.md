@@ -51,6 +51,9 @@ You only need a few shared views in Linear.
 | Todo | 14 days |
 | In Review | 5 days |
 
+In Progress isn't flagged. Work in hand changes daily, so the cycle's board shows it sooner
+than a threshold would.
+
 ??? note "How the doctor measures the wait"
     Linear doesn't record when an issue entered its state, so the doctor uses the last activity.
     Any edit resets that, so it can only underestimate. Everything it flags has waited at least

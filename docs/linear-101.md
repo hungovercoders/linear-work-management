@@ -5,7 +5,7 @@
 
 Linear is where we keep every piece of work: what it is, who has it and how far along it is.
 This page covers what you'll see when you open it and what to do in your first week. It
-assumes you have never used it. [How we use Linear](index.md) then explains why the work is
+assumes you have never used it. The home page, [How we use Linear](index.md), then explains why the work is
 arranged the way it is.
 </div>
 
@@ -59,7 +59,8 @@ Workspace
 
 ## Take an issue from Todo to Done { #todo-to-done }
 
-1. Open your team's current cycle and take the top issue in Todo. Assign it to yourself.
+1. Open your team's current cycle and take the top issue in Todo. Assign it to yourself. If
+   it has sub-issues, take one of those: the parent is the brief, and nobody picks it up.
 2. Read the description. If you would have to ask someone a question, ask it in a comment
    before you start.
 3. Write how you'll do it under the issue's Plan heading.
@@ -82,7 +83,9 @@ Something broke, or someone asked for help
     whoever is on duty picks it up.
 
 An idea nobody has agreed to yet
-:   An issue in your team's [Backlog]({{ linear }}/team/{{ team }}/backlog). Nobody has promised it, and nobody is counting how long it waits.
+:   If it's one task, an issue in your team's [Backlog]({{ linear }}/team/{{ team }}/backlog).
+    Nobody has promised it, and nobody is counting how long it waits. If it's bigger, a
+    [project in `Idea`](projects.md#discovery-phase-is-there-something-here-idea-scoping).
 
 ## Keys worth learning { #keys }
 
@@ -99,7 +102,7 @@ An idea nobody has agreed to yet
 
 <div class="lwm-need" markdown>
 
-- Ask your team owner to add you to your home team
+- Ask your [team owner](glossary.md) to add you to your home team
 - Star your team's current cycle and its initiatives
 - Connect Slack and GitHub under your own [account settings]({{ linear }}/settings/account/connections) in Linear
 - Install [the skills](skills/index.md), so Claude can do the routine parts
@@ -127,5 +130,5 @@ Say it on the issue
 Leave the states and labels alone
 :   Every team shares them. If one seems missing, ask your team owner.
 
-Once this is familiar, [How we use Linear](index.md) and [the five rules](hard-rules.md) are
+Once this is familiar, the home page ([How we use Linear](index.md)) and [the five rules](hard-rules.md) are
 the next hour.

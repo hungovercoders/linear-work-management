@@ -12,6 +12,8 @@ import json
 import re
 import sys
 
+import yaml
+
 import model
 
 ROOT = model.ROOT
@@ -103,6 +105,15 @@ def main() -> int:
         if not (ROOT / "skills" / "linear-issue" / f"{name}.md").exists():
             problems.append(f"docs/model.yml: bau.{kind}.template.description names {name}, "
                             f"and skills/linear-issue/{name}.md doesn't exist")
+    # The lists people and agents read name every skill and every task.
+    listed = (ROOT / "skills" / "README.md").read_text(encoding="utf-8")
+    for skill in sorted(p.parent.name for p in (ROOT / "skills").glob("*/SKILL.md")):
+        if f"`{skill}`" not in listed:
+            problems.append(f"skills/README.md: the table doesn't list {skill}")
+    claude = (ROOT / "CLAUDE.md").read_text(encoding="utf-8")
+    for task in yaml.safe_load((ROOT / "Taskfile.yml").read_text(encoding="utf-8"))["tasks"]:
+        if not re.search(rf"^task {re.escape(task)}\s", claude, re.M):
+            problems.append(f"CLAUDE.md: the task list doesn't name `task {task}`")
     key = m["team"]["template"]["key"]
     need("docs/team-setup.md", f"({key})", "the template team's key")
     need("docs/team-setup.md", "task team:new", "the command that creates a team")

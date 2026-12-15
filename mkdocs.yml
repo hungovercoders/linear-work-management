@@ -80,7 +80,6 @@ nav:
       - The five rules: hard-rules.md
       - What's fixed and what's yours: whats-fixed.md
       - Worked example: examples.md
-      - Slides: slides.md
       - Raise something: raise.md
   - Guides:
       - Initiatives: initiatives.md
@@ -92,6 +91,7 @@ nav:
       - How teams work: how-teams-work.md
       - Set up a team: team-setup.md
       - Run a team: team-rhythm.md
+      - Linear setup checklist: setup.md
       - Working with agents: agents.md
   - Staying on track:
       - Updates: communications.md
@@ -101,8 +101,8 @@ nav:
       - States and labels: teams.md
       - Integrations: integrations.md
       - Linear, as of now: linear-now.md
-      - Adoption checklist: setup.md
       - Skills: skills/index.md
+      - Slides: slides.md
       - Glossary: glossary.md
       - Further reading: further-reading.md
       - What changed: changelog.md

@@ -55,10 +55,14 @@ how to move a Key Result, and its issues are the work that tests it.
 
 Pick three objectives. With more than three, none gets enough attention.
 
-Give each one three Key Results with numbers, so partial success still counts. Getting to 70%
-of a stretching target usually beats hitting an easy one. Aim for targets the team is 70 to 80%
-likely to reach, and say which ones are must-haves. In this guide a must-have is a
-[committed](initiatives.md#writing-key-results) Key Result and a stretch is a measured one.
+One member owns each objective by name ([rule 4](hard-rules.md)), and the team is its lead
+team.
+
+Give each one three Key Results, and never more than five. Write most of them as
+[measured](initiatives.md#writing-key-results) Key Results, with a number, so partial success
+still counts. Getting to 70% of a stretching target usually beats hitting an easy one. Aim for
+targets the team is 70 to 80% likely to reach. Where something simply has to happen, write it
+as a committed Key Result. That one is a must-have.
 
 Then use the objectives for every decision about priority. A request that serves none of them is a
 fair "no", and because other teams can see your objectives, they can see why.
@@ -79,6 +83,10 @@ The team measures BAU separately, against
 | | Service level check: SLAs at risk or breached, plus errors, vulnerabilities and ageing software | Up to an hour |
 | Every day | Stand-up. Walk [the cycle's board]({{ linear }}/team/{{ team }}/cycle/active) from right to left, so the talk is about finishing work | 15 minutes |
 | End of the quarter | Score the Key Results, hold a retrospective, and celebrate | Up to four hours |
+
+The times are ceilings, and they suit a fortnightly cycle. On the default weekly cycle, plan
+in half an hour, review in half an hour, and hold the retrospective every second cycle. That
+keeps the week's meetings to about four hours.
 
 Linear supports each of these. The cycle review feeds the weekly
 [project update](communications.md). The service level check uses the

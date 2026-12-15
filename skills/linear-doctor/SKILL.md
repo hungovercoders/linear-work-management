@@ -29,7 +29,7 @@ The [five hard rules](https://hungovercoders.github.io/linear-work-management/ha
    *unclassified* (neither) and *both*. A sub-issue with neither is classified by its parent,
    so check the parent before flagging it.
 4. **Single named owner.** Initiatives have an owner, projects a lead.
-5. **Time-bounds.** Active initiatives have a target date; `Planned`-plus projects have a start
+5. **Time-bounds.** `Planned` and `Active` initiatives have a target date; `Planned`-plus projects have a start
    and target-end.
 
 Plus the operational layer:
@@ -49,9 +49,9 @@ Plus the operational layer:
 
 ## Known limitations (say them, don't skip silently)
 
-- Initiative blind spot: this Linear MCP exposes no initiative-read tool, so rule 1 and the
-  initiative side of rules 4 and 5 can't be checked here. The headless script covers them, so
-  say so in the report.
+- Initiatives: check whether your Linear MCP has initiative tools (`list_initiatives`,
+  `get_initiative`). If it has, check rule 1 and the initiative side of rules 4 and 5. If it
+  hasn't, say in the report that they weren't checked and that `task doctor` covers them.
 - Triage-state exemption: issues sitting in **Triage** are in-flight and awaiting a decision,
   not rule-3 violations. Distinguish them from the truly unclassified.
 - Pre-model workspaces: if the taxonomy groups don't exist yet, report *that* (rule 3 is

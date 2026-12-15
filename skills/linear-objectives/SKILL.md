@@ -12,19 +12,22 @@ Coach a team through choosing three objectives for the quarter, then draft each 
 initiative the team leads. The team chooses. This skill asks the questions and writes up the
 answers.
 
-**Requires:** the **Linear MCP server** connected, to read the team's current projects and
-link new ones.
+**Requires:** the **Linear MCP server** connected, to read the team's current projects.
 
-> Linear's API can't create initiatives, so this skill hands back a description for each
-> objective to paste into a new initiative. Set the owner, the lead team and the target date in
-> Linear's own fields.
+> This skill hands back a description for each objective, for its owner to paste into a new
+> initiative. The owner sets the owner, the lead team and the target date in Linear's own
+> fields. The skill writes nothing to Linear.
+
+Not for one initiative by itself, or one that leadership owns. Use `linear-initiative`.
 
 ## What good looks like
 
 - Three objectives. With more than three, none gets enough attention.
-- Three Key Results each, with numbers, so partial success still counts.
-- Targets the team is 70 to 80% likely to reach, and each one marked as a must-have
-  (committed) or a stretch (measured).
+- Three Key Results each, five at most. Most are measured, with a number, so partial success
+  still counts.
+- Targets the team is 70 to 80% likely to reach. Something that simply has to happen is a
+  committed Key Result, and that one is a must-have.
+- One member owns each objective by name, and the team is its lead team.
 - Each Key Result names where its evidence comes from.
 - No objective for keeping the lights on. That is BAU, and its SLAs measure it.
 - The whole team chose them. For each decision, everyone writes an answer alone or in twos,
@@ -39,17 +42,20 @@ link new ones.
    precision (can we tell which area needs attention), performance, deliverability, cost,
    reliability, risk, developer experience, and integration with other teams. If the team is
    guessing, make getting the numbers the first objective.
-3. **Pick three areas, then three objectives.** Check each against existing initiatives. If one
-   already covers it, the team's work belongs there as a project.
+3. **Pick three areas, then three objectives.** Check each against existing initiatives: read
+   them if your Linear MCP has initiative tools, and ask the team to name them if it doesn't.
+   If one already covers it, the team's work belongs there as a project.
 4. **Key Results.** Three for each objective. For each, ask whether it is measured (baseline,
    target, evidence) or committed (a definition of done), and whether the target stretches.
+   Ask who owns each objective.
 5. Sleep on it. Suggest confirming the next day. Objectives often look different then.
 6. First hypotheses. For each objective, ask what the team believes would move a Key
    Result. Each hypothesis becomes a project in `Idea`, with a lead and a line on what it
-   explores. Ask who will lead each, and prefer someone who isn't leading one already.
-7. Write them up. Fill [`template.md`](template.md) once for the quarter. Give the team an
-   initiative description for each objective (why it matters, the Key Results, what's out of
-   scope) to create in Linear with the team as lead team.
+   explores. Ask who will lead each, and prefer someone who isn't leading one already. List
+   them in the summary, and hand each to `linear-project` to create once its lead agrees.
+7. Write them up. Fill [`template.md`](template.md) once for the quarter. Then fill
+   `linear-initiative`'s template for each objective (why it matters, the Key Results, what's
+   out of scope), for its owner to create in Linear with the team as lead team.
 
 ## The objectives template
 

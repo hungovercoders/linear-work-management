@@ -1,7 +1,7 @@
 # Projects
 
 <div class="lwm-lead" markdown>
-<span class="lwm-for">For delivery leads</span>
+<span class="lwm-for">For anyone leading a project</span>
 
 A [project](https://linear.app/docs/projects) is a piece of work with a start, an end and one person
 leading it. Its job is to move a Key Result on an [initiative](initiatives.md).
@@ -27,6 +27,13 @@ A project starts as an idea. If the idea holds up, it becomes committed work. Th
 </ol>
 
 A project can also be `Paused` (with a reason and a review date) or `Canceled`.
+
+`Idea` and `Scoping` are discovery: you're finding out whether there is something here. From
+`Planned` on, it is a delivery project.
+
+If everything shipped and the number hasn't moved, the idea behind the project was wrong. Say
+so in the update. Then try something else under the same project, or cancel it and record
+what you learned. Don't mark it `Completed`.
 
 ## Starting out: just an idea { #discovery-phase-is-there-something-here-idea-scoping }
 
@@ -56,9 +63,11 @@ Here an idea becomes a commitment. First decide what it has become:
 
 <div class="lwm-cards">
   <div class="lwm-card is-slate"><span class="lwm-kicker">The usual route</span><b>Graduate</b><span>It joins an initiative: an existing one, or a new one its findings justify.</span></div>
-  <div class="lwm-card is-quiet"><span class="lwm-kicker">Allowed</span><b>Go standalone</b><span>It goes ahead with no initiative. Expect to be asked why.</span></div>
   <div class="lwm-card is-quiet"><span class="lwm-kicker">A fine result</span><b>Drop</b><span>Cancel it and record the reason.</span></div>
 </div>
+
+A project can't be planned with no initiative, because the Key Result it moves is written on
+one. If none fits and the findings don't justify a new one, it stays in `Scoping`.
 
 A planned project then needs:
 

@@ -15,18 +15,23 @@ have their own skills.
 
 **Requires:** the **Linear MCP server** connected, to read the team's cycle and Triage state.
 
+This is the week's summary for the team's channel. For the SLA detail, and to raise issues for
+service levels that slipped, use `linear-service-level-check`. The digest only counts them.
+
 ## What to gather
 
 - The current cycle (`list_cycles`, `list_issues` filtered to the team plus cycle): issues Done
   this week, In Progress or In Review, and anything stalled (no state change since last digest).
 - Triage activity: issues that arrived in Triage this week, how they were routed (accepted into a
   project, accepted as BAU, redirected, merged, declined), and what's still waiting, with the
-  oldest item's age (the decision clock is watching).
+  oldest item's age (the decision time is watching).
 - Queue ages: the oldest item in Planning, Todo and In Review, the
   [bottleneck evidence](https://hungovercoders.github.io/linear-work-management/flow/) the digest carries
   weekly. Backlog is the unmeasured pool and doesn't feature.
 - BAU against its SLAs: issues whose SLA is at high risk or breached, and how many SLAs closed
   this week as achieved or failed. That share is how the team's BAU is measured.
+- Updates overdue: a project the team leads that is In Progress or Launching with no update in
+  10 days.
 - Anything the team should flag upward, such as a slipped milestone or a blocked dependency.
 
 ## Flow

@@ -26,7 +26,8 @@ with evidence, and the issue and cycle progress is that evidence.
 
 ## Flow
 
-1. Identify the project and read its KR(s), dates and last update (`list`/`get`).
+1. Identify the project and read its KR(s), dates and last update (`get_project`,
+   `get_status_updates` with `type: project`).
 2. Check the movement underneath, since the last update. Take the last update's timestamp as the
    window and list the project's issues updated since it (`list_issues` with `updatedAt`) plus
    the cycle (`list_cycles`). "What changed" is exactly that delta, pre-gathered rather than

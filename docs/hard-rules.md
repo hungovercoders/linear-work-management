@@ -62,3 +62,6 @@ arrive in time.
 
 [Initiatives]({{ linear }}/initiatives) get a target date when they're agreed. Projects get a start and an end when they
 become `Planned`. Ideas are exempt until then.
+
+Next: [What's fixed and what's yours](whats-fixed.md) says what else is the same for
+everyone, and the [worked example](examples.md) shows the rules on real work.

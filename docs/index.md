@@ -26,7 +26,7 @@ Planned work sits on three levels. Each one answers "why?" for the level below i
 
 <div class="lwm-levels" markdown="block">
 <div class="lwm-level" markdown="span">[Initiative](initiatives.md){ .lwm-name }<span>An outcome we want, and how we'll measure it.<small>Effortless rescue-dog adoption</small></span></div>
-<div class="lwm-level" markdown="span">[Project](projects.md){ .lwm-name }<span>A piece of work that moves one of those measures.<small>Onboard the 12 Welsh rescues</small></span></div>
+<div class="lwm-level" markdown="span">[Project](projects.md){ .lwm-name }<span>A piece of work that moves one of those measures.<small>Onboard Welsh rescues</small></span></div>
 <div class="lwm-level" markdown="span">[Issue](issues/index.md){ .lwm-name }<span>One task someone can pick up and finish.<small>Show a rescue's dogs on the search page</small></span></div>
 <div class="lwm-level is-bau" markdown="span">[BAU](issues/triage.md){ .lwm-name }<span>Things break and people ask for help. This business-as-usual work arrives through Triage and gets a <code>bau/*</code> label, with no project needed.<small>A rescue emails: "you're still showing a dog we rehomed"</small></span></div>
 </div>
@@ -56,7 +56,7 @@ If a rule and a shortcut disagree, the rule wins.
 
 [<span class="lwm-kicker">Leadership</span><b>Initiatives</b><span>You own an outcome and how it's measured.</span>](initiatives.md){ .lwm-card .is-slate }
 
-[<span class="lwm-kicker">Delivery leads</span><b>Projects</b><span>You own a piece of work: what, how and when.</span>](projects.md){ .lwm-card .is-slate }
+[<span class="lwm-kicker">Project leads</span><b>Projects</b><span>You own a piece of work: what, how and when.</span>](projects.md){ .lwm-card .is-slate }
 
 [<span class="lwm-kicker">Delivery teams</span><b>Project work</b><span>You pick up issues and finish them.</span>](issues/project-work.md){ .lwm-card .is-slate }
 
@@ -90,8 +90,8 @@ Something broke, or someone asked
     in your team's asks channel.
 
 An idea you want to explore
-:   A project in `Idea`. It needs a lead and a line on what you're exploring. This is the easiest
-    way to start anything.
+:   If it's one task, an issue in your team's Backlog. If it's bigger, a project in `Idea`,
+    which needs only a lead and a line on what you're exploring.
 
 In Linear: [your inbox]({{ linear }}/inbox) · [My Issues]({{ linear }}/my-issues/assigned) ·
 [initiatives]({{ linear }}/initiatives) · [projects]({{ linear }}/projects/all)

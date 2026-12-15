@@ -30,6 +30,10 @@ The update schedule
 :   [Weekly for projects, monthly for initiatives](communications.md), so everyone knows
     when to expect one.
 
+The triage decision times
+:   [How soon an item in Triage gets a decision](issues/triage.md#two-clocks), so anyone
+    raising work knows what to expect from any team.
+
 ## Default
 
 The template team's settings
@@ -46,7 +50,7 @@ Parent issues with sub-issues
 :   [A sub-issue for each release](issues/index.md#parents-and-sub-issues). A one-release task
     doesn't need them.
 
-SLA durations
+Fix deadlines
 :   The vulnerability deadlines are ours. Incident and support promises are
     [each team's to set](team-setup.md#service-levels).
 

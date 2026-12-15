@@ -18,4 +18,6 @@
 
 - At risk: <issues close to or past their SLA, or "none">
 
+**Updates overdue:** <projects In Progress or Launching with none in 10 days, or "none">
+
 **Flags:** <slipped milestone, blocked dependency, capacity note, or "none">
