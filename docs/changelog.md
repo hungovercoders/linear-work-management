@@ -10,7 +10,7 @@ To propose the next change, [raise something](raise.md).
 
 ## 0.3.0, December 2026 { #0-3-0 }
 
-From a review of the whole guide, read cold by a person and by an agent.
+From a review of the whole guide by a person and by an agent, each new to it.
 
 Changed rules and defaults
 

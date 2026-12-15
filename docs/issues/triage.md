@@ -106,8 +106,8 @@ The fix deadline is how soon the work is done, and Linear's SLA measures it.
 | `vulnerability`, `support` | 1 working day |
 | Everything else | 2 working days |
 
-Vulnerabilities have a fix deadline for everyone: 7 days for a critical one (set priority
-Urgent), 30 for High and 90 for Medium. A Low has none. Incidents and support requests have
+Every team fixes vulnerabilities to the same deadline: 7 days for a critical one (set
+priority Urgent), 30 for High and 90 for Medium. A Low has none. Incidents and support requests have
 whatever fix deadline your team has promised.
 
 Set a priority as you decide. It orders the work and can drive the deadline.

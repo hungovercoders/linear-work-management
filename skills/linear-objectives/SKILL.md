@@ -25,7 +25,7 @@ Not for one initiative by itself, or one that leadership owns. Use `linear-initi
 - Three objectives. With more than three, none gets enough attention.
 - Three Key Results each, five at most. Most are measured, with a number, so partial success
   still counts.
-- Targets the team is 70 to 80% likely to reach. Something that simply has to happen is a
+- Targets the team is 70 to 80% likely to reach. Something that has to happen whatever else does is a
   committed Key Result, and that one is a must-have.
 - One member owns each objective by name, and the team is its lead team.
 - Each Key Result names where its evidence comes from.
