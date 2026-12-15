@@ -61,7 +61,7 @@ team.
 Give each one three Key Results, and never more than five. Write most of them as
 [measured](initiatives.md#writing-key-results) Key Results, with a number, so partial success
 still counts. Getting to 70% of a stretching target usually beats hitting an easy one. Aim for
-targets the team is 70 to 80% likely to reach. Where something simply has to happen, write it
+targets the team is 70 to 80% likely to reach. Where something has to happen whatever else does, write it
 as a committed Key Result. That one is a must-have.
 
 Then use the objectives for every decision about priority. A request that serves none of them is a
@@ -84,7 +84,7 @@ The team measures BAU separately, against
 | Every day | Stand-up. Walk [the cycle's board]({{ linear }}/team/{{ team }}/cycle/active) from right to left, so the talk is about finishing work | 15 minutes |
 | End of the quarter | Score the Key Results, hold a retrospective, and celebrate | Up to four hours |
 
-The times are ceilings, and they suit a fortnightly cycle. On the default weekly cycle, plan
+The times are upper limits, and they suit a fortnightly cycle. On the default weekly cycle, plan
 in half an hour, review in half an hour, and hold the retrospective every second cycle. That
 keeps the week's meetings to about four hours.
 

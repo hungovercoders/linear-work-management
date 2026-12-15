@@ -50,7 +50,7 @@ nearest its decision-clock limit.
 **4. Set priority.** Urgent → Low. It orders the item and can drive the SLA (Linear can require a
 priority before an issue leaves Triage).
 
-**5. Respect the clocks.** Decide within the decision time (`incident` immediately,
+**5. Keep both times.** Decide within the decision time (`incident` immediately,
 `vulnerability` or `support` 1 working day, `compliance`, `defect`, `toil` or `query` 2). The
 rota and Triage's time-in-status keep that in check, since it isn't a native SLA. Fixing is
 measured by a Linear SLA. The team has an SLA rule for each kind of BAU it has promised a fix
