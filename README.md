@@ -53,6 +53,7 @@ Uses [Task](https://taskfile.dev); everything humans, agents and CI run goes thr
 ```bash
 task serve         # live-preview the docs at http://127.0.0.1:8000
 task build         # strict static build into ./site
+task ci            # everything CI runs: checks, tests, prose lint and the build
 task skills:index  # regenerate docs/skills/index.md from skills/*/SKILL.md
 task diagrams      # re-render docs/diagrams/*.d2 to committed SVGs (needs the d2 CLI)
 task doctor        # audit the workspace against the hard rules and the template team
@@ -75,7 +76,8 @@ authoring notes live in [`CLAUDE.md`](CLAUDE.md).
 /plugin install linear-work-management@linear-work-management
 ```
 
-Then invoke by name, e.g. *"run linear-doctor on the workspace"*.
+Then invoke by name, e.g. *"run linear-doctor on my team"*. For the whole workspace, use
+`task doctor`.
 
 ## Deployment
 

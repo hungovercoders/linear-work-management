@@ -2,7 +2,7 @@
        • Name        → an inspiring objective (e.g. "Make onboarding effortless"); the Key Results below make it measurable
        • Owner / Lead → one named person, strategic seniority
        • Status       → Proposed (or Planned once agreed)
-       • Target date  → the timeframe (add a start date too, from Planned onward)
+       • Target date  → the timeframe, set from Planned onward
        • Slack        → connect the #initiative-updates channel (updates post there) -->
 
 ## Why this matters
@@ -10,7 +10,7 @@
 
 ## Key Results
 
-<!-- Keep 3–5 KRs total. Measured = a quantifiable metric (baseline → target).
+<!-- Keep to three Key Results, five at most. Measured = a quantifiable metric (baseline → target).
      Committed = a binary deliverable with a Definition of Done, for work that
      just needs to happen. Omit whichever table you don't need. -->
 

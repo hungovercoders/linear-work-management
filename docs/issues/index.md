@@ -50,11 +50,15 @@ Each sub-issue
     project and cycle from the parent when you create it there.
 
 <ol class="lwm-flow">
-  <li class="is-gate"><b>Parent</b>The brief, in Todo</li>
+  <li class="is-gate"><b>Parent</b>The brief, split in Planning</li>
   <li><b>Sub-issue</b>Branch, pull request, release</li>
   <li><b>Sub-issue</b>And again</li>
   <li class="is-done"><b>Parent closes</b>When the last one is done</li>
 </ol>
+
+The parent moves with its work. Split it while it's in Planning, move it to In Progress when
+the first sub-issue starts, and leave it there until the last one is done. People pick up
+sub-issues, and nobody picks up the parent.
 
 Small releases keep work moving. Each sub-issue is reviewed and shipped in hours, so
 nothing waits on one large pull request, and a parent that's half done has still delivered

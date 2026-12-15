@@ -8,7 +8,7 @@ The shared lists every team uses. If a value isn't on this page, it isn't shared
 
 A few things have to mean the same everywhere, or cross-team views stop working: the
 [five rules](hard-rules.md), the states and labels on this page, the
-[update schedule](communications.md) and the [triage deadlines](issues/triage.md#two-clocks).
+[update schedule](communications.md) and the [triage decision times](issues/triage.md#two-clocks).
 
 How your team runs day to day is up to you. You can add your own states and labels. You can't
 remove or rename a shared one.
@@ -82,14 +82,10 @@ These are defaults. The [template team](team-setup.md#the-template-team) has the
 and a team that chooses differently [records why](team-setup.md#staying-set-up).
 [What's fixed and what's yours](whats-fixed.md) has the whole list.
 
-- Turn [Triage](issues/triage.md) on, keep a named person on duty, and connect an asks channel
-  in Slack.
-- Run weekly [cycles](https://linear.app/docs/use-cycles). Anything bigger belongs in project
-  milestones.
-- Keep your Current and Upcoming cycle views visible to other teams.
-- Shape work as [a parent issue with sub-issues](issues/index.md#parents-and-sub-issues), and
-  let the parent close with the last one.
-- If you estimate, use the numbers for your own planning and don't compare them across teams.
+[Set up a team](team-setup.md#what-every-team-should-have) lists them, and the
+[Linear setup checklist](setup.md) has the same items to tick off. One more suggestion sits
+outside Linear's settings: if you estimate, use the numbers for your own planning and don't
+compare them across teams.
 
 ## Membership { #membership }
 

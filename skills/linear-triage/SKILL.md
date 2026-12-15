@@ -1,6 +1,6 @@
 ---
 name: linear-triage
-description: Work a Linear team's Triage inbox to the Ways of Working standard: for each incoming issue give it one of the five outcomes (accept into a project · accept as BAU · redirect · merge · decline), set the single bau/* label and a priority, and act within the decision clock. Drives Linear's native Triage; reuses the linear-issue templates when accepting. Use when you're on triage duty and clearing the queue.
+description: Work a Linear team's Triage inbox to the Ways of Working standard: for each incoming issue give it one of the five outcomes (accept into a project · accept as BAU · redirect · merge · decline), set the single bau/* label and a priority, and act within the decision time. Drives Linear's native Triage; reuses the linear-issue templates when accepting. Use when you're on triage duty and clearing the queue.
 linear_skill: true
 ---
 
@@ -9,7 +9,7 @@ linear_skill: true
 # linear-triage
 
 Work the team's Triage inbox: give every incoming issue a fast routing decision (one of the
-five outcomes) and clear the queue within the decision clock. It uses Linear's built-in Triage and
+five outcomes) and clear the queue within the decision time. It uses Linear's built-in Triage and
 its native actions; the skill's part is making each decision to standard.
 
 **Requires:** the **Linear MCP server** connected, to read the Triage queue and apply decisions.
@@ -24,7 +24,7 @@ its native actions; the skill's part is making each decision to standard.
   accepted into a project with a `type/*` and no `bau/*`. Never both, never neither.
 - A priority (Urgent → Low) is set, so it orders the item and lets the SLA rule match.
 - You can say which SLA applies to the item. One that no SLA covers can wait, or be declined.
-- The decision is made within the decision clock for its `bau/*` kind.
+- The decision is made within the decision time for its `bau/*` kind.
 
 ## Flow
 
@@ -42,7 +42,7 @@ nearest its decision-clock limit.
 | Outcome | Do this |
 |---|---|
 | Accept into a project | Set the **project** + a **`type/*`**, drop the `bau/*`; it's planned work now. Shape the body with a [`linear-issue`](../linear-issue/SKILL.md) template if it needs one. |
-| Accept as BAU | Keep the **one `bau/*`** label, **no project**; set priority; leave it in the workflow. If it will take more than one release, it becomes a parent, with a sub-issue for each. |
+| Accept as BAU | Keep the **one `bau/*`** label, **no project**; set priority; move it to Backlog. If it will take more than one release, it becomes a parent, with a sub-issue for each. |
 | Redirect | **Move it to the right team** (change `team`) — it moves to that team's Triage. |
 | Merge | **Mark duplicate of** / merge into the existing issue (`duplicateOf`). |
 | Decline | **Cancel** it with a reason. |
@@ -50,18 +50,21 @@ nearest its decision-clock limit.
 **4. Set priority.** Urgent → Low. It orders the item and can drive the SLA (Linear can require a
 priority before an issue leaves Triage).
 
-**5. Respect the clocks.** Decide within the decision clock (`incident` immediately,
+**5. Respect the clocks.** Decide within the decision time (`incident` immediately,
 `vulnerability` or `support` 1 working day, `compliance`, `defect`, `toil` or `query` 2). The
 rota and Triage's time-in-status keep that in check, since it isn't a native SLA. Fixing is
 measured by a Linear SLA. The team has an SLA rule for each kind of BAU it has promised a fix
 time for, matched on the `bau/*` label and priority (`bau/vulnerability`: Urgent 7 days, High 30,
 Medium 90). So after you set the label and priority, check the issue shows an SLA. If a kind
 that should carry one (`incident`, `vulnerability`, `support`) has none, fix the label or
-priority, or set `slaBreachesAt` directly (with `slaType: onlyBusinessDays`).
+priority. If it still has none, the team has no rule for it: tell the duty person. For a
+vulnerability you may propose setting `slaBreachesAt` (with `slaType: onlyBusinessDays`) from
+the durations above. For an incident or support request, ask the duty person what the team
+has promised, because only the team knows.
 
 **6. Apply it.** The outcome and the priority are the duty person's call, so propose each one
 and apply it once they agree. Use `save_issue` for the state, team, project, `bau/*` or `type/*` labels,
-priority, `duplicateOf` and (for vulnerabilities) `slaBreachesAt`. One decision per item, then
+priority, `duplicateOf` and, where they agreed one, `slaBreachesAt`. One decision per item, then
 move on.
 
 ## No template

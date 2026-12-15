@@ -43,6 +43,13 @@ Linear's API can't do them:
 - Connecting a Slack asks channel.
 - Making anyone but the API key's own user a team owner.
 
+Creating an initiative is also left to a person, by choice: an initiative and its Key Results
+are its owner's to decide, so the skills draft the description and the owner creates it.
+
+Linear's MCP server, which the skills use, has gained tools over time. Whether yours can read
+initiatives depends on its version. The skills that need initiatives check for the tools and
+ask you for the detail if they are missing.
+
 `task workspace:setup` creates the shared labels, project statuses and views. It can't set how
 a view is grouped or ordered, and a view it creates belongs to the API key's user.
 

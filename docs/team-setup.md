@@ -24,6 +24,19 @@ quarter by quarter.
 
 </div>
 
+## Before you start { #before-you-start }
+
+The commands on this page run from a copy of this guide's repository.
+
+1. Clone [the repository]({{ repo }}) and install [Task](https://taskfile.dev).
+2. Create a personal API key in Linear, under your account's security settings, and set it as
+   `LINEAR_API_KEY` in your shell. Your account must be allowed to create teams.
+3. Check the workspace itself is set up: `task workspace:check`. The
+   [Linear setup checklist](setup.md) covers that part.
+
+No terminal? Create the team in Linear by hand, choose the template team under *Copy settings
+from*, and let the `linear-team-setup` [skill](skills/index.md) tell you what is left.
+
 ## Set it up in Linear
 
 One command creates a team to this standard. Run it without `--apply` first, and it tells
@@ -46,13 +59,15 @@ The new team copies its settings from the [template team](#the-template-team), a
 
 </div>
 
-Linear's API can't do the rest, so the command lists these for you to finish by hand:
+The command leaves the rest to you, and lists it when it finishes:
 
 1. Add the members, and give each person one home team.
 2. [Connect the team's asks channel](integrations.md#linear-asks) and switch the templates on
    in it.
 3. Check an [SLA rule](#service-levels) covers each kind of BAU the team handles.
-4. Create one [initiative](initiatives.md) for each [objective](team-rhythm.md#objectives-one-quarter-at-a-time), with your team as its lead team.
+4. Create one [initiative](initiatives.md#who-has-initiatives) for each
+   [objective](team-rhythm.md#objectives-one-quarter-at-a-time), with your team as its lead
+   team and one member as its owner.
 5. Add the team's initiatives and current cycle to everyone's sidebar favourites, and keep the
    cycle views open to other teams.
 
@@ -77,7 +92,7 @@ say so under `team.differences` in `model.yml`, with the reason. The doctor then
 reporting it, and the choice is on record.
 
 The `linear-team-setup` [skill](skills/index.md) talks an owner through what is still
-missing. The [adoption checklist](setup.md) has the same steps as a list to tick off, and
+missing. The [Linear setup checklist](setup.md) has the same steps as a list to tick off, and
 adds what the whole workspace needs once.
 
 ## BAU, measured with Linear's SLAs { #service-levels }
@@ -85,7 +100,8 @@ adds what the whole workspace needs once.
 Objectives change every quarter, but service levels stay. Every team has a few promises it keeps
 for as long as it exists, and BAU is the work of keeping them.
 
-Linear has [SLAs](https://linear.app/docs/sla) built in, so use them. An SLA rule puts a
+A service level is the promise. An [SLA](https://linear.app/docs/sla) is Linear's timer for
+one, and Linear has them built in, so use them. An SLA rule puts a
 deadline on every issue that matches it, and you can match on team, label and priority. Give
 each kind of BAU the team handles its own rule:
 
@@ -113,6 +129,8 @@ arrives already labelled, with its SLA running.
 | Defect | `bau/defect` | `template-bug` |
 | Query | `bau/query` | `template-analysis` |
 | Support | `bau/support` | `template-action` |
+| Compliance | `bau/compliance` | `template-action` |
+| Toil | `bau/toil` | `template-action` |
 
 The description templates are in the
 [`linear-issue` folder]({{ repo }}/tree/main/skills/linear-issue).

@@ -11,12 +11,12 @@ linear_skill: true
 Draft or refine a Linear project to the Ways of Working standard: what you'll do and how, the
 Key Result(s) it moves and by how much, a single named lead, dates from `Planned` onward.
 
-Requires the Linear MCP server connected, to read the workspace, link initiatives, set fields,
-and post updates.
+Requires the Linear MCP server connected, to read the workspace, link initiatives and set
+fields.
 
-> A project can be created directly in Linear (unlike initiatives). This skill coaches it to
-> standard and sets the native fields; link initiatives with `save_project` (`addInitiatives`)
-> and post updates with `save_status_update` (`type: project`).
+> This skill coaches the project to standard and drafts it. It creates or changes the project
+> in Linear (`save_project`) only once the lead has seen the draft and agreed. Weekly updates
+> are `linear-project-update`'s job.
 
 ## What good looks like
 
@@ -27,10 +27,12 @@ and post updates.
   it, with agents doing much of the building. If the same person leads most of the team's
   projects, say so and suggest another lead.
 - Shape its work as parent issues, each with a sub-issue for every task that can be released
-  by itself. Offer to draft them with `linear-issue` once the project is `Planned`.
+  by itself. Offer to draft them with `linear-issue` once the project is `Planned`. The
+  sub-issues are written later, while each parent is in the Planning state.
 - Rule 5: start + target-end dates from `Planned` onward, so it can be sequenced.
-- It serves one or more initiatives (many-to-many), and names the KR + delta on each.
-  Standalone is allowed but questioned.
+- From `Planned` it serves one or more initiatives (many-to-many), and names the KR + delta on
+  each. A project with no initiative can't be planned, because its Key Result is written on
+  one.
 - It carries the *what & how*, the milestones, dependencies and scope. Never the *why*, which
   is the initiative's, and never the individual tasks, which are its issues.
 
@@ -45,7 +47,7 @@ checklist to run every time:
   force them onto an idea.
 - **The `Planned` gate**: crossing into delivery is where rules 2 (KR + delta) and 5 (dates)
   switch on, and where the initiative decision is made: graduate (link an existing initiative
-  or seed a new one), standalone (allowed, questioned), or drop (`Canceled`).
+  or seed a new one), stay in `Scoping` until one fits, or drop (`Canceled`).
 - **Delivery** (`Planned` / `In Progress` / `Launching`): fully committed; every rule applies.
 
 So the flow forks up front into the three ways a project shows up, rather than assuming
@@ -56,9 +58,9 @@ a create-from-scratch path.
 1. Locate it. Ask two things, *new or existing?* and *which phase is it in, or entering?*,
 then take one of three routes.
 
-**Route A · a new idea (enters discovery).** Create the project in `Idea` (or `Scoping`) with a
+**Route A · a new idea (enters discovery).** Draft the project for `Idea` (or `Scoping`) with a
 single named lead and a description of the question it's exploring. Set nothing else: no KR, no
-dates, no initiative. It crosses the gate later, via Route B. Stop here.
+dates, no initiative. It crosses the gate later, via Route B. Go to the final step.
 
 **Route B · graduate an existing project (crossing the `Planned` gate).** The project already
 exists in discovery; this is a transition, not a creation. Decide its fate at the gate:
@@ -66,12 +68,12 @@ exists in discovery; this is a transition, not a creation. Decide its fate at th
 - Read the project and its issues / findings (`get_project`, `list_issues`).
 - Graduate → link the initiative it matures under (`save_project` → `addInitiatives`); for a
   brand-new outcome, run `linear-initiative` to seed one *from those findings*, then link it.
-  Standalone → proceed with no initiative, note it's questioned. Drop → move to `Canceled`,
-  record why, then stop.
-- Then run the gate checklist below and move the status to `Planned`.
+  No initiative fits → it stays in `Scoping`; say so and stop. Drop → propose `Canceled` with
+  the reason, and make the change once the lead agrees.
+- Then run the gate checklist below. The status moves to `Planned` in the final step.
 
 **Route C · a new delivery project (born committed).** The outcome is already known, so it skips
-discovery. Create it and run the gate checklist straight away.
+discovery. Run the gate checklist straight away.
 
 The gate checklist (Routes B & C, rules 2 · 4 · 5):
 
@@ -86,7 +88,10 @@ The gate checklist (Routes B & C, rules 2 · 4 · 5):
 - Dependencies: any Blocked by / Blocking relations to other projects, as native project
   relations (never prose); now that both ends have dates, the timeline can warn on conflicts.
 
-**Final · create or update it in Linear.** Set the lead, status, dates, priority, initiative
+**Final · show it, then create or update it in Linear.** Show the lead the description and
+every field you would set. A project, its Key Result and its dates are the lead's to decide
+([Working with agents](https://hungovercoders.github.io/linear-work-management/agents/)), so
+write nothing until they say yes. Then set the lead, status, dates, priority, initiative
 link(s), the `spend/*` / `product/*` labels and any milestones (dated checkpoints) as the
 project's native Linear fields, never as text, and connect the `#project-updates` Slack channel
 so updates post there. Put only the description body (what & how · KR(s) + delta · out of scope

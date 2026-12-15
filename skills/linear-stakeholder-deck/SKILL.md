@@ -10,13 +10,14 @@ description: Generate a stakeholder slide deck from live Linear state — the in
 Make stakeholder feedback cheap: a slide deck generated from **live Linear state**, so the
 review reflects reality, not a hand-built snapshot that was stale on arrival.
 
-**Requires:** `LINEAR_API_KEY` in the environment (initiatives aren't readable via the Linear
-MCP; the data comes from the headless script).
+**Requires:** a clone of the guide's repository to run from, and `LINEAR_API_KEY` in the
+environment. The data comes from the headless script, so the installed plugin alone isn't
+enough.
 
 ## Flow
 
-1. **Generate the data deck.** Run `task deck` (`scripts/linear_deck.py`); it emits a Marp
-   markdown deck: portfolio table (initiative · status · health · owner · target), one slide
+1. **Generate the data deck.** Run `task deck > deck.md` (`scripts/linear_deck.py`); it prints
+   a Marp markdown deck: portfolio table (initiative · status · health · owner · target), one slide
    per initiative with its KR tables lifted from the description, and a projects drill-down
    per initiative (status · health · lead · dates).
 2. **Add the judgement.** The script gives the *state*; the deck needs the *story*. For each

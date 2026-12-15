@@ -7,6 +7,9 @@ Every term the guide and the skills use, one line each.
 Initiative
 :   An outcome we want, with Key Results that say how we'll know it worked. [Initiatives](initiatives.md)
 
+Objective
+:   What a team sets out to achieve in a quarter. In Linear it is an initiative, with the team as its lead team and one member as its owner. [Run a team](team-rhythm.md#objectives-one-quarter-at-a-time)
+
 Project
 :   A piece of work with one lead that moves a Key Result. [Projects](projects.md)
 
@@ -18,6 +21,9 @@ Team
 
 Template team
 :   The team that owns the ways of working and works to them. It holds the recommended settings, new teams copy it, and the doctor checks every team against it. [Raise something](raise.md) [Set up a team](team-setup.md#the-template-team)
+
+Team owner
+:   The named person who answers for a team's setup in Linear: its members, Triage duty, SLAs and cycles. [States and labels](teams.md)
 
 Squad
 :   A team of four to six where every member leads a project. Small enough to follow what everyone's agents are doing, with enough people to cover for each other. [Run a team](team-rhythm.md#squads)
@@ -32,13 +38,16 @@ Fixed, default, example
 :   The three kinds of statement in this guide: the same for everyone, where a team starts, and an illustration. [What's fixed and what's yours](whats-fixed.md)
 
 Workspace setup
-:   The shared labels, project statuses and views every team uses, created by `task workspace:setup`. [Adoption checklist](setup.md)
+:   The shared labels, project statuses and views every team uses, created by `task workspace:setup`. [Linear setup checklist](setup.md)
 
 Lead team
 :   The one team named as driving a project or an initiative. Other teams can still contribute
 
 Service level
-:   A standing promise a team keeps. In Linear it's an [SLA]({{ view: SLA health }}) rule on a kind of BAU work, such as incidents or vulnerabilities. It doesn't reset each quarter, and BAU work exists to keep it. [Set up a team](team-setup.md#service-levels)
+:   A standing promise a team keeps, such as how fast it fixes a vulnerability. It doesn't reset each quarter, and BAU work exists to keep it. [Set up a team](team-setup.md#service-levels)
+
+SLA
+:   Linear's timer for a service level: a [rule]({{ view: SLA health }}) that puts a deadline on every issue of one kind of BAU. Some service levels, such as uptime, have no SLA because Linear can't see them
 
 Delegate
 :   The agent doing the work on an issue. The assignee is always a person, and stays accountable. [Working with agents](agents.md)
@@ -92,11 +101,11 @@ Triage responsibility
 The five outcomes
 :   What a triage decision can be: accept into a project, accept as BAU, redirect, merge or decline
 
-Decision clock
+Decision time
 :   How quickly an item in Triage must be routed. At once for incidents, one or two working days otherwise
 
 Fix deadline
-:   How quickly a vulnerability must be fixed: 7, 30 or 90 days by severity. The skills call it the resolution clock
+:   How quickly a vulnerability must be fixed: 7, 30 or 90 days by priority. Linear's SLA measures it
 
 Planning (issue state)
 :   The state between Backlog and Todo, where the team has committed and is working out the details. Different from a project being `Planned`
@@ -133,7 +142,10 @@ The doctor
 :   `linear-doctor` (one team or project, interactive) and `task doctor` (the whole workspace). Both report problems and neither fixes them
 
 Drift
-:   Anything that has slipped out of line with the rules. [Dashboards](dashboards.md)
+:   Anything that has slipped out of line with the rules. The drift views are the six shared views that should be empty. [Dashboards](dashboards.md)
+
+Delivery project
+:   A project that is `Planned` or later, so it has a Key Result, dates and a place in the order
 
 Pulse
 :   Linear's [feed]({{ linear }}/pulse) of project and initiative updates. [Updates](communications.md)

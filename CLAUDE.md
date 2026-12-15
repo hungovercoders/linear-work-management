@@ -7,10 +7,16 @@ lives in `docs/` and is the product; the notes here are about *building* it.
 
 Everything humans, agents and CI run goes through [Task](https://taskfile.dev), so versions and
 commands stay identical across contexts. Prefer a Taskfile target over an ad-hoc command.
+CI runs `task ci` and nothing else, so a check added there runs everywhere. `task model:check`
+fails if a task is missing from the list below, or a skill from `skills/README.md`.
 
 ```bash
+task setup         # create the virtualenv and install the tooling (other tasks run it for you)
+task ci            # everything CI runs: generate, check, test, lint the prose, build
 task serve         # live-preview the docs at http://127.0.0.1:8000
 task build         # strict static build into ./site
+task diagrams      # render docs/diagrams/*.d2 to SVG (needs the d2 CLI)
+task diagrams:check  # every diagram source has a committed SVG
 task skills:index  # regenerate docs/skills/index.md from skills/*/SKILL.md
 task lint:prose    # AI-tell gate on the guide + skill prose
 task model:check   # the guide and skills agree with docs/model.yml
@@ -19,6 +25,8 @@ task slides        # build the two one-hour slide decks from the guide
 task doctor        # audit the Linear workspace against the hard rules
 task doctor:test   # exercise the doctor's checks without a workspace
 task team:new      # create a Linear team to the recommended setup (-- --name N --key K [--apply])
+task team:align    # bring an existing team into line (-- KEY [--apply])
+task team:template # create or repair the template team (-- --duty EMAIL [--apply])
 task team:check    # report how each team differs from the template team
 task team:test     # exercise the team script against an in-memory workspace
 task workspace:setup  # create the shared labels, project statuses and views (-- --apply to write)
@@ -26,6 +34,8 @@ task workspace:check  # report which of those the workspace is missing
 task workspace:test   # exercise the workspace script against an in-memory workspace
 task adopt            # point the guide at another organisation and workspace (-- --org O --workspace W --team K)
 task adopt:check      # the files that can't read the model still agree with it
+task deck             # print a Marp stakeholder deck from live Linear state
+task linear:skills    # publish the skills to Linear as Agent Skills (-- --check, -- --dry-run)
 ```
 
 ## The model file

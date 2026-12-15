@@ -170,9 +170,9 @@ def main() -> int:
             flag("rule 1 — initiatives declare Key Results", label)
         if not ini["owner"]:
             flag("rule 4 — single named owner", f"initiative {label}")
+        if ini["status"] in ("Planned", "Active") and not ini["targetDate"]:
+            flag("rule 5 — time-bounds", f"{ini['status']} initiative with no target date: {label}")
         if ini["status"] == "Active":
-            if not ini["targetDate"]:
-                flag("rule 5 — time-bounds", f"Active initiative with no target date: {label}")
             updates = ini["lastUpdate"]["nodes"]
             if days_ago(updates[0]["createdAt"] if updates else None) > INITIATIVE_STALE_DAYS:
                 flag("stale updates", f"initiative (monthly while Active): {label}")

@@ -8,6 +8,36 @@ doesn't move it.
 
 To propose the next change, [raise something](raise.md).
 
+## 0.3.0, December 2026 { #0-3-0 }
+
+From a review of the whole guide, read cold by a person and by an agent.
+
+Changed rules and defaults
+
+- A team's quarterly objective is an initiative, owned by one member, with the team as its
+  lead team. [Initiatives](initiatives.md#who-has-initiatives) now says so.
+- An initiative has three Key Results, and never more than five.
+- A project can't be planned with no initiative. The standalone route is gone, because rule 2
+  couldn't be met on it.
+- A project that shipped without moving its number is not `Completed`.
+- The triage decision times are fixed for every team.
+- A parent issue is split in Planning and sits in In Progress while its sub-issues run.
+
+Changed in the skills
+
+- `linear-project`, `linear-issue` and `linear-initiative` show a draft and wait for a yes
+  before they write to Linear.
+- `linear-issue` puts a BAU issue in Triage.
+- The doctor checks `Planned` initiatives for a target date as well as `Active` ones.
+- Skills that need initiatives check whether the Linear MCP can read them, and ask if it can't.
+
+Changed for whoever maintains the guide
+
+- `task ci` runs everything CI runs, and CI runs only that.
+- The setup page is now the Linear setup checklist, and sits beside Set up a team.
+- One name for each thing: decision time, fix deadline, service level (the promise) and SLA
+  (Linear's timer).
+
 ## 0.2.0, December 2026 { #0-2-0 }
 
 Changed defaults

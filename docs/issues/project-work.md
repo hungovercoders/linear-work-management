@@ -11,7 +11,7 @@ its Key Result.
 
 <div class="lwm-need" markdown>
 
-- A project. The issue takes that project's `product/*` label
+- A project, and the same `product/*` label the project has
 - One `type/*` [label](https://linear.app/docs/labels). If you're unsure, use `action`
 - A priority, so it's clear what gets picked up next
 - A description [someone could start from](index.md#the-body-is-the-prompt)
@@ -51,7 +51,8 @@ The type decides which [template](https://linear.app/docs/issue-templates) the d
 === "By hand"
 
     1. Create the issue in the [project]({{ linear }}/projects/all).
-    2. Set the `type/*` label, the project's `product/*` label, an assignee and a priority.
+    2. Set the `type/*` label, the project's `product/*` label and a priority. Linear doesn't
+       copy the label for you. Leave it unassigned until someone picks it up.
     3. Paste the matching template from the
        [`linear-issue` folder]({{ repo }}/tree/main/skills/linear-issue)
        into the description.

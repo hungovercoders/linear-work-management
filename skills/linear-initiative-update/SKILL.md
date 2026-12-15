@@ -27,10 +27,12 @@ Key Result movement is that evidence.
 
 ## Flow
 
-1. Identify the initiative and read its Key Results and last update (`list`/`get`).
+1. Identify the initiative and read its Key Results and last update (`get_initiative`,
+   `get_status_updates` with `type: initiative`). If your Linear MCP has no initiative tools,
+   ask the owner to paste the Key Results and the last update.
 2. Check the feeding projects. List the initiative's projects and each one's latest status
-   update (`get_status_updates`, `type: project`). Note any project with no update or a stale one
-   (older than its weekly cadence).
+   update (`get_status_updates`, `type: project`). Note any project with no update, or none in the last
+   10 days.
 3. Fill the update body from [`template.md`](template.md): the KR movement table, what changed,
    risks and asks, and the project-reporting note (which projects are missing or stale, or that
    all reported).

@@ -235,12 +235,13 @@ standing:
     - the shared states and labels
     - one accountable person, never an agent
     - the update schedule
+    - the triage decision times
   default:
     - the template team's settings
     - cycle length
     - team size
     - parent issues with sub-issues
-    - SLA durations
+    - fix deadlines
     - the quarterly rhythm
     - the doctor's thresholds
   example:

@@ -13,6 +13,9 @@ promises, and Linear's SLAs measure most of them.
 
 **Requires:** the **Linear MCP server** connected, to read the team's BAU issues and their SLAs.
 
+This is the working check for whoever holds the duty this cycle. For the week's summary to the
+team's channel, use `linear-team-digest`.
+
 ## What to gather
 
 - Open BAU issues (one `bau/*` label, no project) for the team, with their SLA

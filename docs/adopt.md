@@ -34,7 +34,7 @@ changes.
 4. Switch on GitHub Pages for the repository, with GitHub Actions as the source, and push.
 5. Set up Linear: `task workspace:setup -- --apply`, then
    `task team:template -- --duty you@example.com --apply`. The
-   [adoption checklist](setup.md) covers the rest.
+   [Linear setup checklist](setup.md) covers the rest.
 6. In Linear's GitHub settings, link your repository to the template team, so issues raised on
    GitHub arrive in its Triage.
 7. Tell people how to install the skills: `/plugin marketplace add <your-org>/<your-repo>`.

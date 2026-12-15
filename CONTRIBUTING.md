@@ -18,12 +18,12 @@ Each page of the guide also ends with a link that raises an issue about that pag
 1. If the change is to a fact, change it in `docs/model.yml` first. `task model:check` then
    names every page and skill that still states the old value.
 2. Change the pages and skills. Follow [`STYLE.md`](STYLE.md).
-3. Run `task build`. It runs every check CI runs.
+3. Run `task ci`. It is what CI runs: the checks, the tests, the prose lint and the build.
 4. Add a line to `docs/changelog.md`, and move the version in `.claude-plugin/plugin.json` if
    the change alters a rule, a default or what a skill does.
 5. Open a draft pull request that closes the issue.
 
-[`CLAUDE.md`](CLAUDE.md) lists the tasks and explains how the model file, the template team,
+[`CLAUDE.md`](CLAUDE.md) lists every task and explains how the model file, the template team,
 the slides and the diagrams fit together.
 
 ## Run your own copy

@@ -43,7 +43,7 @@ GitHub arrives in the same Triage as one raised in Slack.
 
 | You say | It becomes | Then |
 |---|---|---|
-| The guide, a skill or a script is wrong | A `bau/defect` in Triage | Fixed within the team's service level for defects |
+| The guide, a skill or a script is wrong | A `bau/defect` in Triage | Decided within two working days, then fixed in priority order |
 | I can't tell what the guide wants | A `bau/query` in Triage | Answered, and the page made clearer if others would ask too |
 | We work differently now | An issue in the project that keeps the guide current | Discussed, tried, then written in |
 

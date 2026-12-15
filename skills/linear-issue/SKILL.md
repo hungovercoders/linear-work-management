@@ -1,6 +1,6 @@
 ---
 name: linear-issue
-description: Capture a Linear issue to the Ways of Working standard: one discrete task got down clearly (the problem and what "done" means), classified in a project or under one bau/* label (never both), with a type/*, a priority and the product/* it inherits. Sets the native fields and lands it in Backlog, ready to refine. Use when capturing planned project work or writing up a BAU item. The how, the agent plan, comes later when the issue is picked up.
+description: Capture a Linear issue to the Ways of Working standard: one discrete task got down clearly (the problem and what "done" means), classified in a project or under one bau/* label (never both), with a type/*, a priority and the product/* it inherits. Proposes the native fields and, once the person agrees, creates it: a project issue in Backlog ready to refine, a BAU issue in Triage. Use when capturing planned project work or writing up a BAU item. The how, the agent plan, comes later when the issue is picked up.
 linear_skill: true
 ---
 
@@ -9,12 +9,13 @@ linear_skill: true
 # linear-issue
 
 Capture a Linear issue to the Ways of Working standard: get one discrete task down (the problem
-and what "done" means), classified correctly, with the native fields set and landed in Backlog.
+and what "done" means), classified correctly, with the native fields set. A project issue starts in Backlog and a
+BAU issue in Triage.
 This is capture rather than planning; the *how* (the agent plan) is worked out later, when the
 issue is picked up.
 
 **Requires:** the **Linear MCP server** connected, to read the project, set the native fields
-and create the issue.
+and create the issue. It creates the issue only once the person has seen the draft and agreed.
 
 > Issues have no status-update object. Progress shows through state and cycle, so there's no
 > update skill. Create and edit issues with `save_issue`.
@@ -38,8 +39,9 @@ The default shape is a parent issue with a sub-issue for each task that can be c
 released by itself. The parent holds the brief, the project and the `type/*` or `bau/*` label.
 Each sub-issue is one branch and one release, and takes its project from the parent.
 
-- Capture the parent first. Offer to split it once the problem and "done" are clear, and
-  propose the sub-issues for the person to confirm.
+- Capture the parent first. The split happens while the parent is in Planning, so offer it
+  then, and propose the sub-issues for the person to confirm. The parent moves to In
+  Progress when its first sub-issue starts, and nobody picks the parent up.
 - Give each sub-issue a title that names what ships, and a line on how to tell it worked.
 - A task that is one release needs no sub-issues.
 - The parent closes when its last sub-issue is done, so its "done" must be met by then.
@@ -87,15 +89,20 @@ a project issue or a BAU issue. One or the other, never both.
   [`template-bug.md`](template-bug.md) for `bau/defect`, [`template-analysis.md`](template-analysis.md)
   for `bau/query`, otherwise the general [`template-action.md`](template-action.md). Triage decides
   its fate, which is the `linear-triage` skill's job.
-- Start from the team's issue template for that kind where one exists. It sets the `bau/*` label
-  and a default priority, and those two are what make the team's Linear SLA rule match. A BAU
-  issue of a kind that carries an SLA (`incident`, `vulnerability`, `support`) with no priority
-  set goes unmeasured.
+- Set the same `bau/*` label the team's own issue template for that kind would. The label and
+  the priority are what make the team's Linear SLA rule match, so a BAU issue of a kind that
+  carries an SLA (`incident`, `vulnerability`, `support`) with no priority goes unmeasured.
 
-3. Set the native fields. On the issue itself, never in the description: the **team** (an issue
-belongs to exactly one, even when its project spans several), **assignee**,
-**priority** (Urgent → Low), **status** (Backlog for new work), the project *or* `bau/*`
-classification, the `type/*` (project issues) and the inherited `product/*`. Use `save_issue`.
+3. Propose the native fields. They go on the issue itself, never in the description: the
+**team** (an issue belongs to exactly one, even when its project spans several), the
+**status** (Backlog for a project issue, Triage for a BAU issue), the project *or* `bau/*`
+classification, the `type/*` (project issues) and the inherited `product/*`. Suggest a
+**priority** (Urgent → Low). Leave a project issue unassigned unless the person names
+someone, and leave a BAU issue's priority to whoever is on Triage duty unless it is urgent.
+
+4. Show the draft and the fields, and ask. A priority is a person's call
+([Working with agents](https://hungovercoders.github.io/linear-work-management/agents/)).
+Create the issue with `save_issue` once they agree.
 
 That's capture, so stop here. The issue is down and classified. Two things happen *later*,
 not in this skill:
@@ -124,7 +131,7 @@ body** at capture. Pick the one matching the type:
 the same fixed parts: the native-fields header, a why, and the `## Plan` section left empty
 at creation and filled at pickup. Resources go in native Links, never a body section.
 
-The assignee, priority, status, project or `bau/*` classification and `type/*` or `product/*`
+The priority, status, project or `bau/*` classification and `type/*` or `product/*`
 labels are native Linear fields; set them on the issue, never in the description text. Keeping
 them native is what lets Linear filter, sort and cycle them, and what lets `linear-doctor` check
 classification.
