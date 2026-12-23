@@ -117,7 +117,7 @@ The agent plan
 :   The description is the brief, written when the issue is created. The `## Plan` section is filled in when someone picks it up. [Issues](issues/index.md#the-body-is-the-prompt)
 
 Release
-:   Linear's record of which issues went out together. Only teams that ship on a schedule need it. [Integrations](integrations.md#releases)
+:   Linear's record of which issues shipped together. Only teams that ship on a schedule need it. [Integrations](integrations.md#releases)
 
 Native fields
 :   Anything Linear has a field for (owner, dates, priority, labels, milestones, dependencies) goes in that field and stays out of the description
