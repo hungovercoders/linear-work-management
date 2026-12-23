@@ -23,16 +23,14 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import re
 import sys
-import urllib.error
-import urllib.request
 from dataclasses import dataclass
 
+import linear_api
 import model
+from linear_api import LinearError
 
-API = "https://api.linear.app/graphql"
 PRIORITY = {"Urgent": 1, "High": 2, "Medium": 3, "Low": 4}
 STATE_COLOUR = {"triage": "#FC7840", "backlog": "#bec2c8", "unstarted": "#e2e2e2",
                 "started": "#f2c94c", "completed": "#5e6ad2", "canceled": "#95a2b3"}
@@ -56,6 +54,7 @@ MUTATIONS = {
     "teamCreate": "mutation($input: TeamCreateInput!, $copy: String) { teamCreate(input: $input, copySettingsFromTeamId: $copy) { success team { id key } } }",
     "teamUpdate": "mutation($id: String!, $input: TeamUpdateInput!) { teamUpdate(id: $id, input: $input) { success } }",
     "workflowStateCreate": "mutation($input: WorkflowStateCreateInput!) { workflowStateCreate(input: $input) { success } }",
+    "issueLabelUpdate": "mutation($id: String!, $input: IssueLabelUpdateInput!) { issueLabelUpdate(id: $id, input: $input) { success } }",
     "issueLabelCreate": "mutation($input: IssueLabelCreateInput!) { issueLabelCreate(input: $input) { success issueLabel { id } } }",
     "templateCreate": "mutation($input: TemplateCreateInput!) { templateCreate(input: $input) { success } }",
     "triageResponsibilityCreate": "mutation($input: TriageResponsibilityCreateInput!) { triageResponsibilityCreate(input: $input) { success } }",
@@ -70,16 +69,6 @@ SETTING_CHECK = {"triageEnabled": ("triage", "Triage is off"),
 CREATE_FIELDS = {"triageEnabled", "requirePriorityToLeaveTriage", "cyclesEnabled"}
 
 
-class LinearError(Exception):
-    """Linear refused or couldn't be reached. `kind` is Linear's own name for the error."""
-
-    def __init__(self, message: str, kind: str = ""):
-        super().__init__(message)
-        self.kind = kind.lower()
-
-
-# Kinds of failure that a second try could fix. Nothing was refused, so nothing is "by hand".
-TRY_AGAIN = ("ratelimited", "unreachable")
 # Linear's error types that mean "you may not read this", as opposed to "try again".
 NOT_ALLOWED = ("forbidden", "feature not accessible", "feature_not_accessible", "authorization")
 NEGATION = re.compile(r"^(nin|neq|not|notin|notcontains|none|exclude[a-z]*|except)$", re.IGNORECASE)
@@ -92,54 +81,14 @@ class Gap:
     action: tuple | None = None     # (mutation, variables), or None when it's done by hand
 
 
-class Api:
+class Api(linear_api.Client):
     """The few Linear calls this script makes. The tests swap in an in-memory one."""
 
-    def gql(self, q: str, variables: dict | None = None) -> dict:
-        key = os.environ.get("LINEAR_API_KEY", "")
-        if not key:
-            raise LinearError("LINEAR_API_KEY is not set. Create a personal API key in Linear "
-                              "(Settings → Account → Security & access) and export it.")
-        req = urllib.request.Request(
-            API, data=json.dumps({"query": q, "variables": variables or {}}).encode(),
-            headers={"Authorization": key, "Content-Type": "application/json"})
-        try:
-            with urllib.request.urlopen(req, timeout=60) as resp:
-                payload = json.load(resp)
-        except urllib.error.HTTPError as err:
-            try:
-                payload = json.load(err)
-            except ValueError:
-                kind = "ratelimited" if err.code == 429 else "unreachable" if err.code >= 500 else ""
-                raise LinearError(f"Linear answered {err.code}", kind) from err
-        except (urllib.error.URLError, OSError) as err:
-            raise LinearError(f"couldn't reach Linear ({getattr(err, 'reason', err)})", "unreachable") from err
-        except ValueError as err:
-            raise LinearError("Linear's answer wasn't JSON") from err
-        if not isinstance(payload, dict):
-            raise LinearError("Linear's answer wasn't a JSON object")
-        if payload.get("errors"):
-            first = payload["errors"][0]
-            ext = first.get("extensions") or {}
-            raise LinearError(first.get("message", "unknown error"), f"{ext.get('type', '')} {ext.get('code', '')}")
-        if not isinstance(payload.get("data"), dict):
-            raise LinearError("Linear's answer had no data in it")
-        return payload["data"]
-
-    def _pages(self, q: str, root: str) -> list[dict]:
-        nodes, cursor = [], None
-        while True:
-            data = self.gql(q, {"after": cursor})[root]
-            nodes += data["nodes"]
-            if not data["pageInfo"]["hasNextPage"]:
-                return nodes
-            cursor = data["pageInfo"]["endCursor"]
-
     def teams(self) -> list[dict]:
-        return self._pages(Q_TEAMS, "teams")
+        return self.pages(Q_TEAMS, "teams")
 
     def labels(self) -> list[dict]:
-        return self._pages(Q_LABELS, "issueLabels")
+        return self.pages(Q_LABELS, "issueLabels")
 
     def sla_rules(self, team_id: str) -> list[dict] | None:
         """The SLA rules that could apply to a team, or None if this key may not read them.
@@ -199,6 +148,21 @@ def label_in_the_way(labels: list[dict], name: str, group: str | None) -> str | 
     return None
 
 
+def group_gap(labels: list[dict], group: str, was: str | None, check: str, what: str, kind: str) -> Gap:
+    """What to do about a label group that isn't there.
+
+    A group the model says used to be called something else is renamed, which keeps its labels
+    on the issues that carry them. `kind` is issueLabel or projectLabel.
+    """
+    old = label_ids(labels).get(f"{was.lower()}/") if was else None
+    if old:
+        return Gap(check, f"the {what} group {group}/ still has its old name, {was}/",
+                   (f"{kind}Update", {"id": old, "input": {"name": group}}))
+    blocked = label_in_the_way(labels, group, None)
+    return Gap(check, f"the {what} group {group}/ is missing" + (f": {blocked}" if blocked else ""),
+               None if blocked else (f"{kind}Create", {"input": {"name": group, "isGroup": True}}))
+
+
 def covers(rule: dict, kind: str, label: str | None) -> bool:
     """Whether an SLA rule applies to one kind of BAU.
 
@@ -221,6 +185,13 @@ def covers(rule: dict, kind: str, label: str | None) -> bool:
     if found:
         return not all(found)
     return re.search(rf"\b{re.escape(kind)}\b", rule["name"], re.IGNORECASE) is not None
+
+
+def may_catch(rule: dict, kind: str, label: str | None, ids: dict[str, str]) -> bool:
+    """Whether a rule could match an issue of this kind: it names the kind, or no kind of BAU at all."""
+    text = json.dumps(rule.get("conditions") or {})
+    others = [i for name, i in ids.items() if name.startswith("bau/") and name != "bau/"]
+    return covers(rule, kind, label) or not any(i in text for i in others)
 
 
 def template_data(node: dict) -> dict:
@@ -268,6 +239,9 @@ def team_gaps(team: dict, labels: list[dict], sla_rules: list[dict] | None, m: d
             if team.get("triageEnabled"):
                 gaps.append(Gap("states", "the Triage state is missing; turn Triage off and on again"))
             continue
+        if kind == "duplicate":         # Linear's own state too: its API won't create one
+            gaps.append(Gap("states", f"the shared state {name} is missing; check the team's issue statuses in Linear"))
+            continue
         before = next((states[n.lower()] for n in reversed(shared[:i]) if n.lower() in states), None)
         new = {"teamId": team["id"], "name": name, "type": kind, "color": STATE_COLOUR[kind]}
         if before and before["type"] == kind:
@@ -284,9 +258,7 @@ def team_gaps(team: dict, labels: list[dict], sla_rules: list[dict] | None, m: d
 
     for group in ("type", "bau"):
         if group + "/" not in ids:
-            blocked = label_in_the_way(labels, group, None)
-            gaps.append(Gap("templates", f"the workspace label group {group}/ is missing" + (f": {blocked}" if blocked else ""),
-                            None if blocked else ("issueLabelCreate", {"input": {"name": group, "isGroup": True}})))
+            gaps.append(group_gap(labels, group, m["labels"][group].get("was"), "templates", "workspace label", "issueLabel"))
             continue
         for value in m["labels"][group]["values"]:
             if f"{group}/{value}" not in ids:
@@ -320,10 +292,17 @@ def team_gaps(team: dict, labels: list[dict], sla_rules: list[dict] | None, m: d
         gaps.append(Gap("sla", "the SLA rules couldn't be read (SLAs need a Business or Enterprise plan, "
                                "and a key that can see the team's settings)"))
     else:
-        setting = [r for r in sla_rules if not r.get("removesSla")]
         for kind in m["sla_required"]:
-            if not any(covers(rule, kind, ids.get(f"bau/{kind}")) for rule in setting):
+            label = ids.get(f"bau/{kind}")
+            last = max((i for i, r in enumerate(sla_rules) if not r.get("removesSla") and covers(r, kind, label)), default=None)
+            if last is None:
                 gaps.append(Gap("sla", f"no SLA rule covers bau/{kind} (Settings → SLAs; Linear's API can't create one)"))
+                continue
+            # Linear applies only the first rule that matches, and lists them in that order.
+            above = next((r for r in sla_rules[:last] if r.get("removesSla") and may_catch(r, kind, label, ids)), None)
+            if above:
+                gaps.append(Gap("sla", f"the rule {above['name']!r} removes SLAs and comes before a rule for bau/{kind}, "
+                                       f"so it can take that SLA off; move it below (Settings → SLAs)"))
 
     return [g for g in gaps if g.check not in accepted]
 

@@ -10,6 +10,10 @@ A skill opts in with `linear_skill: true` in its SKILL.md frontmatter. Because a
 Agent skill is self-contained markdown that can't reach repo files, any companion
 `template*.md` is inlined into the published body.
 
+A published skill is found by the id saved in skills/.linear-skills.json, then by its title in
+the team that owns the skills (`linear.skills_team` in docs/model.yml). One that has been moved
+to another team is updated where it is, and the script says so.
+
 Requires LINEAR_API_KEY in the environment. Team-shared skills need the API key's user to
 hold the team's "Agent skills management" permission.
 
@@ -24,16 +28,18 @@ import os
 import pathlib
 import re
 import sys
-import urllib.request
 
+import linear_api
 import model
+from linear_api import LinearError
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SKILLS_DIR = ROOT / "skills"
 MAP_FILE = SKILLS_DIR / ".linear-skills.json"
-API = "https://api.linear.app/graphql"
-GUIDE_BASE = model.load()["guide"]["site"].rstrip("/")
-TEAM_KEY = os.environ.get("LINEAR_TEAM", model.load()["linear"]["team"])
+MODEL = model.load()
+GUIDE_BASE = MODEL["guide"]["site"].rstrip("/")
+# The team the skills belong to in Linear, set by `linear.skills_team` in docs/model.yml.
+TEAM_KEY = os.environ.get("LINEAR_TEAM") or MODEL["linear"].get("skills_team") or MODEL["linear"]["team"]
 
 FRONTMATTER = re.compile(r"^---\s*\n(.*?)\n---\s*\n", re.DOTALL)
 DOC_MARKER = re.compile(r"^<!--\s*doc:\s*(?P<doc>\S+)\s*-->\s*$\n?", re.MULTILINE)
@@ -105,51 +111,43 @@ def build_body(skill: dict) -> str:
 
 # --- Linear API ---------------------------------------------------------------
 
-def query(q: str, variables: dict | None = None) -> dict:
-    key = os.environ.get("LINEAR_API_KEY", "")
-    if not key:
-        sys.exit("LINEAR_API_KEY is not set — create a personal API key in Linear "
-                 "(Settings → Account → Security & access) and export it.")
-    req = urllib.request.Request(
-        API,
-        data=json.dumps({"query": q, "variables": variables or {}}).encode(),
-        headers={"Authorization": key, "Content-Type": "application/json"},
-    )
-    with urllib.request.urlopen(req) as resp:
-        payload = json.load(resp)
-    if "errors" in payload:
-        sys.exit(f"GraphQL error: {payload['errors'][0]['message']}")
-    return payload["data"]
+Q_TEAM = "query($k: String!) { teams(filter: { key: { eq: $k } }) { nodes { id key name } } }"
+Q_SKILLS = """query($after: String) { agentSkills(first: 100, after: $after) {
+  nodes { id title body teamId slugId shared } pageInfo { hasNextPage endCursor } } }"""
+CREATE = """mutation($input: AgentSkillCreateInput!) {
+  agentSkillCreate(input: $input) { success agentSkill { id slugId title } } }"""
+UPDATE = """mutation($id: String!, $input: AgentSkillUpdateInput!) {
+  agentSkillUpdate(id: $id, input: $input) { success agentSkill { id slugId title } } }"""
 
 
-def team_id(key: str) -> str:
-    data = query("query($k:String!){teams(filter:{key:{eq:$k}}){nodes{id key name}}}", {"k": key})
-    nodes = data["teams"]["nodes"]
+def team_id(api: linear_api.Client, key: str) -> str:
+    nodes = api.gql(Q_TEAM, {"k": key})["teams"]["nodes"]
     if not nodes:
-        sys.exit(f"No team with key {key!r} in the workspace.")
+        raise LinearError(f"there is no team with the key {key} (linear.skills_team in docs/model.yml)")
     return nodes[0]["id"]
 
 
-def existing_skills(tid: str) -> dict[str, dict]:
-    data = query("query{agentSkills(first:250){nodes{id title body teamId slugId shared}}}")
-    return {n["title"]: n for n in data["agentSkills"]["nodes"] if n["teamId"] == tid}
+def match(names: list[str], published: list[dict], saved: dict, tid: str) -> dict[str, dict]:
+    """Skill name -> its copy in Linear: by the saved id first, then by title within the team."""
+    by_id = {n["id"]: n for n in published}
+    by_title = {n["title"]: n for n in published if n["teamId"] == tid}
+    out = {}
+    for name in names:
+        found = by_id.get((saved.get(name) or {}).get("id")) or by_title.get(name)
+        if found:
+            out[name] = found
+    return out
 
 
-CREATE = """mutation($input:AgentSkillCreateInput!){
-  agentSkillCreate(input:$input){success agentSkill{id slugId title}}
-}"""
-UPDATE = """mutation($id:String!,$input:AgentSkillUpdateInput!){
-  agentSkillUpdate(id:$id,input:$input){success agentSkill{id slugId title}}
-}"""
+def change(api: linear_api.Client, name: str, q: str, variables: dict) -> dict:
+    result = api.gql(q, variables)[name]
+    if not result.get("success"):
+        raise LinearError(f"Linear did not carry out {name}")
+    return result["agentSkill"]
 
 
-def main() -> int:
-    mode = "push"
-    if "--dry-run" in sys.argv:
-        mode = "dry-run"
-    elif "--check" in sys.argv:
-        mode = "check"
-
+def main(argv: list[str] | None = None, api: linear_api.Client | None = None, map_file: pathlib.Path = MAP_FILE) -> int:
+    argv = sys.argv[1:] if argv is None else argv
     skills = [parse_skill(p) for p in sorted(SKILLS_DIR.glob("*/SKILL.md"))]
     opted = [s for s in skills if s["opt_in"]]
     if not opted:
@@ -157,46 +155,52 @@ def main() -> int:
         return 0
     print(f"{len(opted)} skill(s) opted in: {', '.join(s['name'] for s in opted)}")
 
-    if mode == "dry-run":
+    if "--dry-run" in argv:
         for s in opted:
             print(f"\n{'='*72}\n# {s['name']}\n{'='*72}\n{build_body(s)}")
         return 0
 
-    tid = team_id(TEAM_KEY)
-    live = existing_skills(tid)
-
-    if mode == "check":
-        drift = []
+    api = api or linear_api.Client()
+    saved = json.loads(map_file.read_text(encoding="utf-8")) if map_file.exists() else {}
+    try:
+        tid = team_id(api, TEAM_KEY)
+        live = match([s["name"] for s in opted], api.pages(Q_SKILLS, "agentSkills"), saved, tid)
+        elsewhere = [name for name, n in live.items() if n["teamId"] != tid]
+        for name in elsewhere:
+            print(f"  ! {name} isn't in the team {TEAM_KEY}. It stays where it is; move it in Linear, "
+                  "or change linear.skills_team in docs/model.yml.")
+        if "--check" in argv:
+            return check(opted, live)
         for s in opted:
-            want = build_body(s).strip()
-            have = (live.get(s["name"], {}).get("body") or "").strip()
-            if s["name"] not in live:
-                drift.append(f"  ✗ {s['name']}: not published to Linear yet")
-            elif want != have:
-                drift.append(f"  ✗ {s['name']}: Linear body differs from repo (run `task linear:skills`)")
-        if drift:
-            print("Drift:")
-            print("\n".join(drift))
-            return 1
-        print(f"In sync: {len(opted)} skill(s) match Linear.")
-        return 0
+            name, body = s["name"], build_body(s)
+            if name in live:
+                got = change(api, "agentSkillUpdate", UPDATE, {"id": live[name]["id"], "input": {"title": name, "body": body}})
+                print(f"  ↻ updated {name} ({got['slugId']})")
+            else:
+                got = change(api, "agentSkillCreate", CREATE, {"input": {"title": name, "body": body, "teamId": tid}})
+                print(f"  ✦ created {name} ({got['slugId']})")
+            saved[name] = {"id": got["id"], "slugId": got["slugId"]}
+            # Saved after each one, so a run that stops half-way doesn't lose what it published.
+            map_file.write_text(json.dumps(saved, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    except LinearError as err:
+        print(f"Linear: {err}", file=sys.stderr)
+        return 2
+    print(f"Wrote {map_file.name} ({len(saved)} skill(s)).")
+    return 0
 
-    mapping = json.loads(MAP_FILE.read_text()) if MAP_FILE.exists() else {}
+
+def check(opted: list[dict], live: dict[str, dict]) -> int:
+    drift = []
     for s in opted:
-        body = build_body(s)
-        if s["name"] in live:
-            res = query(UPDATE, {"id": live[s["name"]]["id"],
-                                 "input": {"title": s["name"], "body": body, "teamId": tid}})
-            got = res["agentSkillUpdate"]["agentSkill"]
-            print(f"  ↻ updated {s['name']} ({got['slugId']})")
-        else:
-            res = query(CREATE, {"input": {"title": s["name"], "body": body, "teamId": tid}})
-            got = res["agentSkillCreate"]["agentSkill"]
-            print(f"  ✦ created {s['name']} ({got['slugId']})")
-        mapping[s["name"]] = {"id": got["id"], "slugId": got["slugId"], "teamKey": TEAM_KEY}
-
-    MAP_FILE.write_text(json.dumps(mapping, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    print(f"Wrote {MAP_FILE.relative_to(ROOT)} ({len(mapping)} skill(s)).")
+        if s["name"] not in live:
+            drift.append(f"  ✗ {s['name']}: not published to Linear yet")
+        elif build_body(s).strip() != (live[s["name"]].get("body") or "").strip():
+            drift.append(f"  ✗ {s['name']}: Linear body differs from repo (run `task linear:skills`)")
+    if drift:
+        print("Drift:")
+        print("\n".join(drift))
+        return 1
+    print(f"In sync: {len(opted)} skill(s) match Linear.")
     return 0
 
 

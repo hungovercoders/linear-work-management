@@ -37,7 +37,7 @@ class FakeLinear(lt.Api):
                 "autoCloseParentIssues": False, "triageResponsibility": None,
                 "states": {"nodes": []}, "templates": {"nodes": []}, "members": {"nodes": [{"id": "me"}]}}
         for i, (name_, kind) in enumerate([("Backlog", "backlog"), ("Todo", "unstarted"), ("In Progress", "started"),
-                                           ("Done", "completed"), ("Canceled", "canceled"), ("Duplicate", "canceled")]):
+                                           ("Done", "completed"), ("Canceled", "canceled"), ("Duplicate", "duplicate")]):
             team["states"]["nodes"].append({"id": self._id(), "name": name_, "type": kind, "position": float(i)})
         self.team_list.append(team)
         self._set(team, settings)
@@ -79,8 +79,15 @@ class FakeLinear(lt.Api):
             self._set(next(t for t in self.team_list if t["id"] == v["id"]), i)
         elif name == "workflowStateCreate":
             team = next(t for t in self.team_list if t["id"] == i["teamId"])
+            assert i["type"] not in ("triage", "duplicate"), "Linear's API won't create this kind of state"
             team["states"]["nodes"].append({"id": self._id(), "name": i["name"], "type": i["type"],
                                             "position": i.get("position", 99.0)})
+        elif name == "issueLabelUpdate":
+            group = next(l for l in self.label_list if l["id"] == v["id"])
+            for label in self.label_list:
+                if label["parent"] and label["parent"]["name"] == group["name"]:
+                    label["parent"] = {"name": i["name"]}
+            group["name"] = i["name"]
         elif name == "issueLabelCreate":
             parent = next((l for l in self.label_list if l["id"] == i.get("parentId")), None)
             self.label_list.append({"id": self._id(), "name": i["name"], "isGroup": bool(i.get("isGroup")),
@@ -105,6 +112,46 @@ def run(api, *argv):
 
 def checks(api, key):
     return sorted({g.check for g in lt.check_all(api, M, [key])[key]})
+
+
+def t_a_missing_duplicate_state_is_left_to_a_person():
+    api = FakeLinear()
+    run(api, "new", "--name", "Payments", "--key", "PAY", "--apply")
+    states = api.team_list[0]["states"]["nodes"]
+    states[:] = [s for s in states if s["name"] != "Duplicate"]
+    api.calls.clear()
+    code, out = run(api, "align", "PAY", "--apply")
+    assert code == 1 and "the shared state Duplicate is missing" in out and not api.calls, (out, api.calls)
+
+
+def t_an_old_label_group_is_renamed():
+    api = FakeLinear()
+    run(api, "new", "--name", "Payments", "--key", "PAY", "--apply")
+    for label in api.label_list:
+        if label["name"] == "bau":
+            label["name"] = "flow"
+        elif label["parent"] and label["parent"]["name"] == "bau":
+            label["parent"] = {"name": "flow"}
+    count = len(api.label_list)
+    run(api, "align", "PAY", "--apply")
+    assert "issueLabelUpdate" in api.calls and len(api.label_list) == count and "bau/toil" in lt.label_ids(api.label_list)
+
+
+def t_a_removal_rule_above_ours_is_reported():
+    api = FakeLinear()
+    run(api, "new", "--name", "Payments", "--key", "PAY", "--apply")
+    ids = lt.label_ids(api.label_list)
+
+    def rule(name, label=None, removes=False):
+        return {"name": name, "removesSla": removes, "conditions": {"labels": {"some": {"id": {"eq": ids[label]}}}} if label else {}}
+    ours = [rule(k, f"bau/{k}") for k in M["sla_required"]]
+    linears = rule("Medium, Low or none", removes=True)
+    team, labels = api.team_list[0], api.label_list
+    def sla(rules):
+        return [g.message for g in lt.team_gaps(team, labels, rules, M) if g.check == "sla"]
+    assert sla([*ours, linears]) == []
+    assert len(sla([linears, *ours])) == len(ours) and "comes before" in sla([linears, *ours])[0]
+    assert sla([rule("tidy queries", "bau/query", removes=True), *ours]) == []      # another kind's rule
 
 
 def t_dry_run_writes_nothing():
