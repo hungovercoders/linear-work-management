@@ -58,9 +58,6 @@ Key Result (KR)
 Delta
 :   How far a project promises to move a Key Result, such as "activation 22% → 30%". The guide mostly says "by how much"
 
-Ladder
-:   The skills' word for the line from an issue, through its project's Key Result, up to the initiative
-
 Health
 :   On track, at risk or off track. Always a claim backed by evidence. [Updates](communications.md#health-is-a-claim-with-evidence)
 
@@ -74,9 +71,6 @@ The `Planned` gate
 
 Graduation
 :   A discovery project becoming delivery work under an initiative
-
-Seeding
-:   The skills' word for starting a new initiative from what a discovery project found
 
 Aggregation
 :   Starting one initiative from what several projects found
@@ -113,7 +107,7 @@ Planning (issue state)
 Time in state
 :   How long an issue has sat in its current state. Backlog isn't counted. [Flow](flow.md)
 
-Agent-plan convention
+The agent plan
 :   The description is the brief, written when the issue is created. The `## Plan` section is filled in when someone picks it up. [Issues](issues/index.md#the-body-is-the-prompt)
 
 Native fields
@@ -132,9 +126,6 @@ Native fields
 
 `product/*`
 :   Which product the work serves. Set on the project and inherited by its issues
-
-Additive-only
-:   The rule that teams may add states and labels, but never remove or rename shared ones. [States and labels](teams.md)
 
 ## Keeping it honest
 

@@ -37,11 +37,16 @@ changes.
    [Linear setup checklist](setup.md) covers the rest.
 6. In Linear's GitHub settings, link your repository to the template team, so issues raised on
    GitHub arrive in its Triage.
-7. Tell people how to install the skills: `/plugin marketplace add <your-org>/<your-repo>`.
+7. Save a read-only Linear API key as the repository secret `LINEAR_API_KEY`, and [the doctor runs
+   each week](dashboards.md).
+8. Tell people how to install the skills: `/plugin marketplace add <your-org>/<your-repo>`.
 
 `task adopt` changes the values under `guide` and `linear` in `model.yml`, and rewrites the
 few files that can't read them: `mkdocs.yml`, the plugin files, the skills and the READMEs.
-Run it again whenever one of those values changes. `task adopt:check` says whether every file
+Run it again whenever one of those values changes. If your workspace only moved to a new
+address, add `--same-workspace`, which keeps the ids of its views and published skills.
+`linear.skills_team` names the team `task linear:skills` publishes to, and starts as your
+team key. `task adopt:check` says whether every file
 agrees, and the build runs the same check.
 
 ## What's yours to change { #yours }

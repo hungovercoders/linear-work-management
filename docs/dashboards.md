@@ -1,6 +1,8 @@
 # Dashboards
 
 <div class="lwm-lead" markdown>
+<span class="lwm-for">For people who own or lead work, and team owners</span>
+
 Shared [Linear views](https://linear.app/docs/custom-views) that show when something has slipped, so
 nobody has to go hunting.
 </div>
@@ -34,6 +36,12 @@ also lists any incident, vulnerability or support issue that has no SLA and so i
 measured. Run
 the [`linear-doctor`](skills/index.md) skill on one team or project, or `task doctor` for
 everything.
+
+The doctor also runs each Monday on GitHub, in the repository's [doctor workflow]({{ repo }}/actions/workflows/doctor.yml).
+[Whoever owns the guide](whats-fixed.md#keeping-the-guide-current) reads the result. It fails when
+it finds something and shows only the counts, because the log is public. Run `task doctor` for
+the names. It needs a Linear API key saved as a repository secret called `LINEAR_API_KEY`, and
+does nothing without one.
 
 ## Views for running the work
 

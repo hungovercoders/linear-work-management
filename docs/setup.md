@@ -24,9 +24,9 @@ without `--apply` first, and it lists what it would create.
 task workspace:setup -- --apply
 ```
 
-It leaves alone any view that already has the same name, so compare the names it reports with
-the views you have. `task workspace:check` says what is still missing, and
-[`model.yml`](model.yml) lists each view with its filter under `workspace`.
+It never touches the filter of a view that exists. If a view or label group still has an old
+name that [`model.yml`](model.yml) knows, it renames it, and the labels stay on their issues. `task workspace:check` says what is still missing, and
+`model.yml` lists each view with its filter under `workspace`.
 
 #### Workflow states: [States and labels](teams.md#the-shared-state-sets)
 
@@ -67,52 +67,28 @@ the views you have. `task workspace:check` says what is still missing, and
 
 #### SLAs: [Triage and BAU](issues/triage.md)
 
-- [x] The `slaBreachesAt` fallback (the `linear-triage` skill), which works on every plan
 - [ ] SLA rules for each kind of BAU the team handles, starting with `bau/vulnerability` by
-      priority ([the rules](team-setup.md#service-levels))
+      priority ([the rules](team-setup.md#service-levels)), and [above Linear's own](team-setup.md#rule-order)
 
 ---
 
-## Per team (each team, on adoption)
+#### The weekly doctor: [Dashboards](dashboards.md)
 
-`task team:new` creates a team with most of this done, and `task team:align` brings an existing
-team into line. [Set up a team](team-setup.md#set-it-up-in-linear) shows both. `task team:check`
-says what is still open.
+- [ ] A read-only Linear API key saved as the repository secret `LINEAR_API_KEY`, so the doctor
+      runs each Monday
 
-#### The template team: [what new teams copy](team-setup.md#the-template-team)
+## Per team (each team, on adoption) { #per-team }
 
-- [ ] The template team exists, with someone on Triage duty (`task team:template -- --duty you@example.com --apply`)
-- [ ] This repository is linked to the template team in Linear's GitHub settings, so [what people raise](raise.md) arrives in its Triage
+[Set up a team](team-setup.md#set-it-up-in-linear) has the steps, whether the team is new or
+already exists. `task team:check` says which are still open for each team.
 
-#### Issue states: [the shared set](teams.md#issue-states)
-
-- [ ] Triage · Backlog · Planning · Todo · In Progress · In Review · Done · Canceled · Duplicate
-      (teams may add their own; Planning is a `backlog`-type state ordered after
-      Backlog)
-
-#### Triage: [where BAU work arrives](issues/triage.md)
-
-- [x] Triage enabled for the team
-- [ ] **Triage Responsibility** rota assigned (the duty is to decide)
-- [ ] Priority required before an issue leaves Triage (team setting)
-- [ ] An issue template for each kind of BAU, setting its `bau/*` label and priority
-- [ ] The team's asks channel connected to its Triage, with those templates switched on
-      ([how](integrations.md#linear-asks))
-
-#### Parent issues: [a sub-issue for each release](issues/index.md#parents-and-sub-issues)
-
-- [ ] Parent issues close when their last sub-issue is done (team setting)
-
-#### Cycles: [team-owned](teams.md#team-settings-recommended-not-required)
-
-- [ ] Cycles configured at the team's cadence (weekly recommended); Current and Upcoming views
-      visible to others
-
-#### Ownership & membership: [rule 4](hard-rules.md) · [membership](teams.md#membership)
-
-- [x] Team has a named owner and members
-- [x] Every initiative and project carries a single named owner or lead (watched by the
-      [drift views](dashboards.md))
+- [ ] The [template team](team-setup.md#the-template-team) exists, with someone on Triage duty
+      (`task team:template -- --duty you@example.com --apply`)
+- [ ] This repository is linked to the template team in Linear's GitHub settings, so
+      [what people raise](raise.md) arrives in its Triage
+- [ ] Every other team has been through [Set up a team](team-setup.md), and `task team:check`
+      reports nothing for it
+- [x] Every team has a named owner and members ([membership](teams.md#membership))
 
 ---
 

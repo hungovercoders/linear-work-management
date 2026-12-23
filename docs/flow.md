@@ -1,6 +1,8 @@
 # Flow
 
 <div class="lwm-lead" markdown>
+<span class="lwm-for">For teams and team owners</span>
+
 How to tell where work is getting stuck. When one stage can't keep up, issues pile up in the
 state before it. Look at how long they've waited and the bottleneck shows itself.
 </div>
@@ -50,6 +52,8 @@ You only need a few shared views in Linear.
 | Planning | 10 days |
 | Todo | 14 days |
 | In Review | 5 days |
+
+Issues still in Triage past their [decision time](issues/triage.md#two-clocks) are reported too.
 
 In Progress isn't flagged. Work in hand changes daily, so the cycle's board shows it sooner
 than a threshold would.

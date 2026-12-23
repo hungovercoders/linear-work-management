@@ -79,7 +79,7 @@ leaves everything else alone.
 A team called Template team (`TPL`) holds the recommended settings, and new teams copy it. It
 is a working team too: it [owns this guide](raise.md#who-owns-it) and works to it, so the
 settings are in use every week. Add nothing to it that other teams shouldn't get. If you create a team by hand, pick it under *Copy settings from* and you get
-most of the same result. Its settings are listed under `team` in [`model.yml`](model.yml), and
+most of the same result. Adding the states yourself? Planning is of Linear's Backlog type, and comes after Backlog. Its settings are listed under `team` in [`model.yml`](model.yml), and
 `task team:template -- --apply` creates or repairs it.
 
 ### Staying set up
@@ -92,8 +92,7 @@ say so under `team.differences` in `model.yml`, with the reason. The doctor then
 reporting it, and the choice is on record.
 
 The `linear-team-setup` [skill](skills/index.md) talks an owner through what is still
-missing. The [Linear setup checklist](setup.md) has the same steps as a list to tick off, and
-adds what the whole workspace needs once.
+missing. The [Linear setup checklist](setup.md) covers what the whole workspace needs once.
 
 ## BAU, measured with Linear's SLAs { #service-levels }
 
@@ -115,6 +114,17 @@ each kind of BAU the team handles its own rule:
 
 Only the first rule that matches an issue applies, so put the most urgent at the top. Add a
 rule for any other kind where you've made a promise.
+
+### Put these above Linear's own rules { #rule-order }
+
+Switching SLAs on also creates Linear's default rules. They give an Urgent issue 24 hours and a
+High one a week, and they remove the SLA from anything Medium, Low or with no priority. If one
+of those comes first, it wins: a Medium vulnerability gets no SLA at all, and an Urgent one gets
+24 hours where you promised 7 days.
+
+So drag the `bau/*` rules to the top of the list. Linear recommends keeping its removal rules,
+and below yours they do no harm. `task doctor` reports a removal rule that comes before one of
+yours. A changed rule doesn't reach issues that already exist, so set those by hand.
 
 An SLA only starts if the issue has the right label and priority, and people forget labels.
 So make an [issue template](https://linear.app/docs/issue-templates) for each kind of BAU. The

@@ -1,6 +1,8 @@
 # Integrations
 
 <div class="lwm-lead" markdown>
+<span class="lwm-for">For whoever switches Linear on, and for team owners</span>
+
 GitHub moves issues along as code ships. Slack carries updates out and brings requests in. Both are
 set up once in [Linear settings]({{ linear }}/settings/integrations).
 </div>

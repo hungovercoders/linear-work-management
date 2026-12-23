@@ -1,6 +1,8 @@
 # Updates
 
 <div class="lwm-lead" markdown>
+<span class="lwm-for">For initiative owners and project leads</span>
+
 Who posts which [update](https://linear.app/docs/initiative-and-project-updates), where and how
 often. People should hear how things are going without having to ask, and without being buried in
 messages.
