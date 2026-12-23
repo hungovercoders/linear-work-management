@@ -56,7 +56,10 @@ The generated catalogue at `docs/skills/index.md` is built from each `SKILL.md` 
    Every skill is marked except `linear-stakeholder-deck`, which runs a local script with an
    API key and so can't work inside Linear.
 
-8. **Agent limits.** A skill never does more than [Working with agents](https://hungovercoders.github.io/linear-work-management/agents/)
+8. Actions, not tool names. Linear's MCP server renames its tools as it grows, so a skill
+   says what to do ("list the team's issues in Triage") and leaves the agent to find the tool.
+   `task model:check` fails on a tool name.
+9. **Agent limits.** A skill never does more than [Working with agents](https://hungovercoders.github.io/linear-work-management/agents/)
    allows. It drafts and proposes. A person confirms a Triage outcome, a priority, a health
    claim and anything that commits the team, and a person owns every initiative and project.
 

@@ -1,0 +1,26 @@
+# Requests a person might make, and the skill that should answer. `none` means no skill here
+# fits. The near misses matter most: each sits close to a neighbouring skill.
+- {ask: "Our Q1 outcome is making onboarding effortless. Help me write the initiative with its key results.", skill: linear-initiative}
+- {ask: "Is this a good key result for our activation initiative: launch the new checklist?", skill: linear-initiative}
+- {ask: "It's the start of the quarter and my squad needs to choose its OKRs.", skill: linear-objectives}
+- {ask: "Post this month's update for the onboarding initiative.", skill: linear-initiative-update}
+- {ask: "I've got an idea for a welcome email series. Set up the project.", skill: linear-project}
+- {ask: "The search discovery is finished and we want to commit to building it. Move the project to Planned.", skill: linear-project}
+- {ask: "Write this week's project update for Welcome emails.", skill: linear-project-update}
+- {ask: "Add a task to the Welcome emails project to write the third email.", skill: linear-issue}
+- {ask: "Split this parent issue into sub-issues we can release one at a time.", skill: linear-issue}
+- {ask: "A customer emailed to say exports are broken. Write it up in Linear.", skill: linear-issue}
+- {ask: "I'm on duty this week. Go through what has arrived with me.", skill: linear-triage}
+- {ask: "This issue in our inbox belongs to the payments team. What should I do with it?", skill: linear-triage}
+- {ask: "Draft the weekly summary of our cycle for the team channel.", skill: linear-team-digest}
+- {ask: "Which of our vulnerabilities are close to their deadline?", skill: linear-service-level-check}
+- {ask: "How is the team doing against its SLAs this week?", skill: linear-service-level-check}
+- {ask: "Check the payments project for anything that breaks the rules.", skill: linear-doctor}
+- {ask: "Which issues have been stuck in Todo for weeks?", skill: linear-doctor}
+- {ask: "We've just started a new team. What do we still need to switch on in Linear?", skill: linear-team-setup}
+- {ask: "Is Triage set up properly for my team, with someone on duty?", skill: linear-team-setup}
+- {ask: "Make slides for the board showing where every initiative stands.", skill: linear-stakeholder-deck}
+- {ask: "The rule about one owner doesn't work for us. How do I get it changed?", skill: linear-guide-feedback}
+- {ask: "The triage page in the ways of working is out of date.", skill: linear-guide-feedback}
+- {ask: "Fix the failing unit test in src/parser.py.", skill: none}
+- {ask: "Summarise this PDF of our annual report.", skill: none}

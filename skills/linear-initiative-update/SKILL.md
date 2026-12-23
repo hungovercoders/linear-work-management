@@ -27,11 +27,10 @@ Key Result movement is that evidence.
 
 ## Flow
 
-1. Identify the initiative and read its Key Results and last update (`get_initiative`,
-   `get_status_updates` with `type: initiative`). If your Linear MCP has no initiative tools,
-   ask the owner to paste the Key Results and the last update.
+1. Identify the initiative and read its Key Results and last update. If your
+   Linear MCP can't read initiatives, ask the owner to paste the Key Results and the last update.
 2. Check the feeding projects. List the initiative's projects and each one's latest status
-   update (`get_status_updates`, `type: project`). Note any project with no update, or none in the last
+   update. Note any project with no update, or none in the last
    10 days.
 3. Fill the update body from [`template.md`](template.md): the KR movement table, what changed,
    risks and asks, and the project-reporting note (which projects are missing or stale, or that
@@ -40,8 +39,8 @@ Key Result movement is that evidence.
    initiative can't be greener than the projects moving its KRs, so if feeding projects are
    silent or stale, temper the health and say why.
 5. Show the owner the draft and the health you propose. Health is their claim, so post only
-   once they confirm. Post with `save_status_update` (`type: initiative`, `initiative: <name or id>`, `health`,
-   `body`).
+   once they confirm. Post it as a status update on the initiative, with the health set in its
+   own field.
 
 ## The update template
 

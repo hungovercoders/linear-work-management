@@ -1,6 +1,6 @@
 ---
 name: linear-issue
-description: Capture a Linear issue to the Ways of Working standard: one discrete task got down clearly (the problem and what "done" means), classified in a project or under one bau/* label (never both), with a type/*, a priority and the product/* it inherits. Proposes the native fields and, once the person agrees, creates it: a project issue in Backlog ready to refine, a BAU issue in Triage. Use when capturing planned project work or writing up a BAU item. The how, the agent plan, comes later when the issue is picked up.
+description: Capture a Linear issue to the Ways of Working standard: one discrete task got down clearly (the problem and what "done" means), classified in a project or under one bau/* label (never both), with a type/*, a priority and the product/* it inherits. Proposes the native fields and, once the person agrees, creates it: a project issue in Backlog ready to refine, a BAU issue in Triage. Also splits a parent issue into sub-issues that can each be released alone. Use when capturing planned project work, breaking an issue down, or writing up a BAU item. The how, the agent plan, comes later when the issue is picked up.
 linear_skill: true
 ---
 
@@ -18,7 +18,7 @@ issue is picked up.
 and create the issue. It creates the issue only once the person has seen the draft and agreed.
 
 > Issues have no status-update object. Progress shows through state and cycle, so there's no
-> update skill. Create and edit issues with `save_issue`.
+> update skill.
 
 ## What good looks like
 
@@ -50,7 +50,7 @@ Each sub-issue is one branch and one release, and takes its project from the par
 
 The skill's first job is to classify, and that fork decides everything after it:
 
-- A project issue sits in a project and ladders to its KR. It gets a `type/*`, inherits the
+- A project issue sits in a project and helps move that project's Key Result. It gets a `type/*`, inherits the
   project's `product/*`, and carries no `bau/*`.
 - A BAU issue arrived through Triage. It carries one `bau/*` label and no project, no
   `type/*`. Where BAU work arrives, the five outcomes and the SLAs are on the
@@ -63,7 +63,7 @@ a project issue or a BAU issue. One or the other, never both.
 
 2a. Project issue.
 
-- Identify the project it belongs to (`list_projects` / `get_project`) so it ladders to a KR.
+- Identify the project it belongs to, and read which Key Result it moves.
 - Pick the `type/*`, defaulting to `action` (any work that needs doing); use `feature`, `bug`,
   `analysis` (a data question to answer or report to produce) or `spike` when the work is
   specifically that. `analysis` differs from `spike` in that it delivers an answer or report
@@ -102,7 +102,7 @@ someone, and leave a BAU issue's priority to whoever is on Triage duty unless it
 
 4. Show the draft and the fields, and ask. A priority is a person's call
 ([Working with agents](https://hungovercoders.github.io/linear-work-management/agents/)).
-Create the issue with `save_issue` once they agree.
+Create the issue once they agree.
 
 That's capture, so stop here. The issue is down and classified. Two things happen *later*,
 not in this skill:

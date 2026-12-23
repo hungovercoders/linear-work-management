@@ -19,12 +19,15 @@ team's channel, use `linear-team-digest`.
 ## What to gather
 
 - Open BAU issues (one `bau/*` label, no project) for the team, with their SLA
-  (`list_issues`, reading `slaBreachesAt` and the SLA status).
+  deadline and status.
 - Those at high risk or already breached. These come first.
 - Open `bau/incident`, `bau/vulnerability` and `bau/support` issues with no SLA at all. They are
-  unmeasured, usually because a priority is missing.
+  unmeasured, usually because a priority is missing, or because one of
+  Linear's own rules comes first and removes the SLA from a Medium or Low priority.
 - BAU issues closed in the last seven days, and whether each SLA was achieved or failed.
-- The oldest item still in Triage and its age.
+- The oldest item still in Triage and its age, and how many are past their decision time, in
+  working days: at once for an incident, 1 day for a vulnerability or support request, 2 for the
+  rest.
 - From the person running the check: the measures Linear can't see. Uptime against the team's
   target, critical vulnerabilities reported by scanners, and software within three months of
   its end of life.

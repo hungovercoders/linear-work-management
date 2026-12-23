@@ -23,7 +23,8 @@ doctor reports rather than fixes: it hands you a list, and you decide.
 
 The [five hard rules](https://hungovercoders.github.io/linear-work-management/hard-rules/):
 
-1. **Initiatives declare Key Results.** The description names measurable KRs with targets.
+1. **Initiatives declare Key Results.** The description names measurable KRs with targets. The headings
+   and placeholders of an unfilled template don't count.
 2. **Projects name a KR + delta**, once past discovery (`Planned` onward).
 3. **Every issue is classified**: in a project or exactly one `bau/*` label. Flag
    *unclassified* (neither) and *both*. A sub-issue with neither is classified by its parent,
@@ -31,6 +32,9 @@ The [five hard rules](https://hungovercoders.github.io/linear-work-management/ha
 4. **Single named owner.** Initiatives have an owner, projects a lead.
 5. **Time-bounds.** `Planned` and `Active` initiatives have a target date; `Planned`-plus projects have a start
    and target-end.
+
+Completed and canceled initiatives and projects are finished, so none of the checks apply to
+them. Neither do they apply to a done, canceled or duplicate issue.
 
 Plus the operational layer:
 
@@ -43,15 +47,17 @@ Plus the operational layer:
 - BAU with no SLA: an open `bau/incident`, `bau/vulnerability` or `bau/support` issue that
   carries no SLA. BAU is measured by its SLAs, so one without is unmeasured. The usual cause is
   a missing priority, or a label added after the SLA rule ran.
+- Undecided in Triage: an issue still there after its decision time, counted in working days
+  since it entered Triage. An incident is due at once, a vulnerability or support request within
+  1 working day, anything else or with no label yet within 2. Leave out snoozed issues.
 - Languishing issues ([Flow](https://hungovercoders.github.io/linear-work-management/flow/)): no activity for
   10 days in Planning, 14 in Todo, or 5 in In Review. Backlog is exempt by design, the
   unmeasured pool.
 
 ## Known limitations (say them, don't skip silently)
 
-- Initiatives: check whether your Linear MCP has initiative tools (`list_initiatives`,
-  `get_initiative`). If it has, check rule 1 and the initiative side of rules 4 and 5. If it
-  hasn't, say in the report that they weren't checked and that `task doctor` covers them.
+- Initiatives: check whether your Linear MCP can read initiatives. If it can, check rule 1 and the initiative side of rules 4 and 5. If it
+  can't, say in the report that they weren't checked and that `task doctor` covers them.
 - Triage-state exemption: issues sitting in **Triage** are in-flight and awaiting a decision,
   not rule-3 violations. Distinguish them from the truly unclassified.
 - Pre-model workspaces: if the taxonomy groups don't exist yet, report *that* (rule 3 is
@@ -63,13 +69,13 @@ Plus the operational layer:
 - Languishing is a proxy: Linear stores no entered-state timestamp outside per-issue history,
   so the check reads last activity instead. Any touch resets it, meaning it understates the
   true wait and every finding is real. It also matches the shared state *names*, which is safe
-  only because the additive-only rule forbids renaming them; a renamed shared state would
+  only because teams may not rename them; a renamed shared state would
   silently escape the check (and is already a violation in its own right).
 
 ## How to run it
 
 1. Scope first. Ask (or infer) the slice: a team, a project, or a filter, never "everything".
-2. Read minimally. Call `list_projects` and `list_issues` with only the fields each check needs.
+2. Read minimally. Read projects and issues with only the fields each check needs.
    The MCP has a query-complexity cap around 10k, and over-fetching nested fields (lead, members,
    teams, labels and initiatives together) trips it. Paginate explicitly and filter issues to
    non-terminal states.

@@ -9,7 +9,7 @@
 - In flight: <what's moving, anything at risk>
 - Stalled: <no movement since last digest; why, or "none">
 
-**Triage**: <arrived> arrived · <decided> decided · <waiting> waiting
+**Triage**: <arrived> arrived · <decided> decided · <waiting> waiting · <late> past their decision time
 
 - Routed: <n> into projects · <n> as BAU · <n> redirected · <n> merged · <n> declined
 - Waiting: <oldest item + age, or "queue clear">
