@@ -33,6 +33,11 @@ A comment you add on such an issue appears in the requester's Slack thread, so a
 questions on the issue. Take the most time-critical first, which is `bau/incident`, then whatever's
 nearest its decision-clock limit.
 
+An automation may have looked at a bug already, and left a comment or a draft pull request. Read
+it and tell the duty person what it found. It is evidence for the decision and doesn't make it:
+the item still needs an outcome, a label and a priority. If they decline the item, propose
+closing the draft.
+
 **2. Classify the kind.** Pick the single `bau/*`: `incident` · `vulnerability` · `defect` ·
 `query` · `compliance` · `support` · `toil`.
 

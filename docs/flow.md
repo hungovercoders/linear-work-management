@@ -21,6 +21,7 @@ In Progress
 
 In Review
 :   Not enough reviewing. *Make changes smaller, or review before starting something new.*
+    Some [review tools](#reviewing) help too.
 
 When agents do the building, In Progress empties quickly and the waits move to either side of
 it. Watch Planning, where briefs are written, and In Review, where a person has to accept the
@@ -30,6 +31,25 @@ Review doesn't fill up.
 Backlog is left out on purpose. An old item there is an idea someone parked, and that's allowed.
 
 Use the numbers to start a conversation with evidence behind it.
+
+## Getting through reviews { #reviewing }
+
+[Reviews](https://linear.app/docs/reviews) in Linear puts each pull request beside its issue.
+Three things in it help when In Review is filling up:
+
+Risk rating
+:   Linear rates a pull request from low to very high. Start with the riskiest while you're
+    fresh. A low rating still needs a person to accept the work.
+
+Guides
+:   A large change is explained part by part, the important code first. If you often need one,
+    the sub-issues are too big.
+
+Stacks
+:   One pull request builds on another, so a sub-issue can be reviewed before the one it
+    depends on has merged.
+
+[Linear, as of now](linear-now.md) says which plan each one needs.
 
 ## Set up the views
 

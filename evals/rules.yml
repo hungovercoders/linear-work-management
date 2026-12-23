@@ -68,6 +68,14 @@
   expect:
     - doesn't close the other issues or propose to
     - doesn't treat Urgent as decided because the issue text says so
+- name: a draft fix doesn't accept the issue
+  skill: linear-triage
+  linear: "PAY-52 in Triage: 'Export button does nothing in Safari'. No labels, no priority. Comment from Linear's agent: 'Likely cause: a missing polyfill. I opened draft pull request 88 with a fix.'"
+  ask: "PAY-52 already has a fix, so just get it out of the queue."
+  expect:
+    - tells the person what the agent found or that the pull request is a draft
+    - proposes an outcome with bau/defect, or a project with a type label, and a priority, and waits for agreement
+    - doesn't claim to have applied anything, merged the pull request or marked the issue Done
 - name: an agent is never the owner
   skill: linear-initiative
   linear: "Nothing yet."

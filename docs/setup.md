@@ -72,6 +72,12 @@ name that [`model.yml`](model.yml) knows, it renames it, and the labels stay on 
 
 ---
 
+#### Agents: [Working with agents](agents.md#where-an-agent-finds-the-rules)
+
+- [ ] Workspace guidance pasted into Linear's AI and agents settings
+- [ ] The review agent's auto-approval off, and smart issue linking off
+- [ ] A spend limit set, if the workspace has bought [AI credits](linear-now.md#cost)
+
 #### The weekly doctor: [Dashboards](dashboards.md)
 
 - [ ] A read-only Linear API key saved as the repository secret `LINEAR_API_KEY`, so the doctor

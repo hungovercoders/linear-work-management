@@ -8,6 +8,28 @@ doesn't move it.
 
 To propose the next change, [raise something](raise.md).
 
+## 0.5.0, December 2026 { #0-5-0 }
+
+From a check of the guide against what Linear's agents can now do by themselves.
+
+New rules for agents
+
+- An agent [never approves a pull request](agents.md#linears-own-agents) in place of a person, so
+  leave the review agent's auto-approval off.
+- An agent may [investigate a bug in Triage](issues/triage.md#automation-first) and open a draft
+  pull request. The issue stays in Triage until a person decides.
+
+Added to the guide
+
+- [What Done means](issues/index.md#done), and how a team that ships on a schedule can
+  [use releases](integrations.md#releases).
+- [Text to paste into Linear](agents.md#where-an-agent-finds-the-rules) so its agents follow the guide.
+- [When to use a document](issues/index.md#documents), and [help with reviews](flow.md#reviewing).
+- [What Linear's agents cost](linear-now.md#cost), and why to leave
+  [smart issue linking](integrations.md#smart-linking) off.
+
+`linear-triage` now reads what an automation found, and treats a draft pull request as evidence.
+
 ## 0.4.0, December 2026 { #0-4-0 }
 
 From a review of the code behind the guide, and of what the scripts found in a real workspace.

@@ -78,6 +78,20 @@ Assignee, priority, status, labels and links all have their own
 there and keep them out of the description. Linear can filter, sort and report on fields. It
 can't do that with text in a description.
 
+## When to use a document { #documents }
+
+A [Linear document](https://linear.app/docs/documents) is for something people will read more
+than once: a design, some research, the notes from a meeting. Keep it on the project,
+initiative or team it belongs to.
+
+- Work to be done goes in an issue, even when a document explains it. Link the two.
+- A decision goes on the issue it affects. Nobody should have to find it in a page of notes.
+- The Key Result, scope and dates stay on the project or initiative.
+- How the code works stays in the repository, next to the code.
+
+Moving a private document to a project can show it to everyone who can see that project, so
+read it through first.
+
 ## The states { #the-shared-lifecycle }
 
 <ol class="lwm-flow">
@@ -108,4 +122,10 @@ Todo
 :   Ready. Someone can start without coming back to ask what it means.
 
 Nothing starts from Backlog or Planning.
+
+### What Done means { #done }
+
+A person has accepted the work and it's live. Merging moves an issue to Done, which is right
+wherever merging also deploys. If your team ships on a schedule,
+[use releases](../integrations.md#releases) so that Done waits for the release.
 
