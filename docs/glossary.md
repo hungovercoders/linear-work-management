@@ -52,6 +52,12 @@ SLA
 Delegate
 :   The agent doing the work on an issue. The assignee is always a person, and stays accountable. [Working with agents](agents.md)
 
+Workspace guidance
+:   Instructions Linear gives to every agent working in the workspace. [Working with agents](agents.md#where-an-agent-finds-the-rules)
+
+Automation
+:   A prompt Linear's agent runs on a schedule or when something happens. Linear used to call them loops. [Working with agents](agents.md#linears-own-agents)
+
 Key Result (KR)
 :   How an initiative is measured. Either measured (a number with a baseline and a target) or committed (done or not done, with a definition of done)
 
@@ -109,6 +115,9 @@ Time in state
 
 The agent plan
 :   The description is the brief, written when the issue is created. The `## Plan` section is filled in when someone picks it up. [Issues](issues/index.md#the-body-is-the-prompt)
+
+Release
+:   Linear's record of which issues went out together. Only teams that ship on a schedule need it. [Integrations](integrations.md#releases)
 
 Native fields
 :   Anything Linear has a field for (owner, dates, priority, labels, milestones, dependencies) goes in that field and stays out of the description

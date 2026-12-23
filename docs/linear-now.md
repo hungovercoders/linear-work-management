@@ -15,15 +15,28 @@ Everything in this guide that depends on Linear's plans and newest features, las
 | What | State when checked | What it means here |
 |---|---|---|
 | [Workbench](https://linear.app/docs/workbench), one place to start and review work with agents | Beta. Each person switches it on | A delegated issue can be built there. [The brief](issues/index.md#the-body-is-the-prompt) is what the agent starts from |
-| Linear's cloud coding agent | Every current plan, charged by use. Claude Code and Codex can run on your own computer instead | The person stays the assignee and [accepts the work](agents.md) |
-| [Review agent](https://linear.app/docs/review-agent) | Paid plans, private repositories only, charged for each review | A first pass before a person reviews |
-| [Automations](https://linear.app/docs/automations), a prompt on a schedule or an event | Every current plan, charged by use | Can run the doctor, the service level check and the digest from our [skills](skills/index.md) |
+| Linear's cloud coding agent | Every current plan, charged by use. Claude Code and Codex can run on your own computer instead, on the subscription you already pay for | The person stays the assignee and [accepts the work](agents.md) |
+| [Review agent](https://linear.app/docs/review-agent) | Private repositories only, charged for each review. Linear's docs disagree on the plan: one page says Basic and up, another Business and up | A first pass before a person reviews. [Leave auto-approval off](agents.md#linears-own-agents) |
+| [Automations](https://linear.app/docs/automations), a prompt on a schedule or an event | Every current plan, charged by use | Can run the doctor, the service level check and the digest from our [skills](skills/index.md), or [look at a bug first](issues/triage.md#automation-first) |
 | Signals, customer feedback beside the work | Waiting list when announced | Another source for [Triage](issues/triage.md) |
 | Autopilot | Announced, with no date | Nothing yet |
 
+## What it costs { #cost }
+
 The charges come out of [AI credits](https://linear.app/docs/ai-credits) the workspace buys in
 advance, and anyone who can use the feature can spend them. Before a team turns one on, its
-owner should know who pays for it.
+owner should know who pays for it. When last checked:
+
+- A review cost $0.98 (Standard) or $2.60 (Deep). Deep is the default.
+- An automation run usually cost $0.07 to $0.20, plus any coding it started.
+- The coding agent charged for the model it used and the time its machine ran.
+
+An admin can see the spend and set limits under *Settings → Usage & limits*. When the credits
+run out, this work stops until someone buys more. That happens by itself only if automatic
+reload is on.
+
+The workspace can also use its own Anthropic or OpenAI account for the coding agent. The provider then
+bills for the model, and Linear's credits still pay for the machine.
 
 ## What depends on your plan
 
@@ -34,6 +47,10 @@ owner should know who pays for it.
 | Settings for each asks channel | Enterprise | Keep a channel for each team by habit |
 | A team leading an initiative | Business or Enterprise | Name the team in the initiative's description |
 | [Saved initiative views](https://linear.app/docs/initiatives) | Enterprise | The doctor reports an initiative with no owner |
+| [Releases](https://linear.app/docs/releases) | Business (15 pipelines) or Enterprise | [Merging is Done](issues/index.md#done) |
+| Smart issue linking | Business or Enterprise | Nothing to do. [We leave it off](integrations.md#smart-linking) |
+| [Review guides](https://linear.app/docs/reviews) | Basic, Business or Enterprise | Keep pull requests small |
+| Risk ratings by Linear | The review agent, above | Decide the order yourself |
 | [Insights](https://linear.app/docs/insights) | Business or Enterprise | Use the views on the [Flow](flow.md) page |
 
 ## What the API can't do

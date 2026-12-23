@@ -28,7 +28,8 @@ One named person owns it at a time. You decide what happens to each item. You do
 the work yourself.
 
 The [`linear-triage`](../skills/index.md) skill will go through the inbox with you. An agent can
-prepare each item, but [the decision stays yours](../agents.md).
+prepare each item, and [look into a bug before you get to it](#automation-first), but
+[the decision stays yours](../agents.md).
 
 ## How work arrives
 
@@ -69,6 +70,22 @@ option.
 
 Work accepted as BAU joins the team's normal [states](index.md#the-shared-lifecycle) alongside
 everything else. It isn't a lesser queue.
+
+## Letting an automation look at bugs first { #automation-first }
+
+Linear's [automations](https://linear.app/docs/automations) can start on a bug as soon as it
+arrives: read the code, comment with the likely cause and open a draft pull request. You then
+decide with the evidence in front of you. The issue stays in Triage until you do. A draft
+doesn't mean the work is accepted, and you can still decline the issue and close the draft.
+
+??? note "Before you switch one on"
+    - Tell it not to change the issue's status, priority, labels or assignee.
+    - Try it on one bug. A linked pull request can move an issue along, and leaving Triage counts
+      as accepting it. If that happens, let the automation comment and leave the code alone.
+    - Give it read access to the code first, and write access once its comments are useful.
+    - Take care with reports from outside the company. Whoever writes one is writing part of the
+      agent's prompt. Linear makes you allow each outside source, so allow only what you need.
+    - Each run [is charged for](../linear-now.md#cost).
 
 ## The `bau/*` labels
 

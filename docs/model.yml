@@ -271,6 +271,7 @@ agents:
     - write the plan on a delegated issue, then do the work
     - label an issue it creates
     - move its own issue to In Progress and In Review
+    - investigate a bug in Triage and open a draft pull request for it, leaving the issue in Triage
   propose_for_confirmation:
     - a Triage outcome
     - a priority
@@ -283,4 +284,5 @@ agents:
     - own an initiative or a project
     - set or change Key Results, dates or SLA promises
     - mark work Done that a person hasn't accepted
+    - approve a pull request in place of a person
     - rename or remove a shared state or label
