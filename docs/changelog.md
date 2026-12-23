@@ -10,12 +10,12 @@ To propose the next change, [raise something](raise.md).
 
 ## 0.5.0, December 2026 { #0-5-0 }
 
-From a check of the guide against what Linear's agents can now do by themselves.
+We checked the guide against what Linear's agents can now do by themselves.
 
 New rules for agents
 
-- An agent [never approves a pull request](agents.md#linears-own-agents) in place of a person, so
-  leave the review agent's auto-approval off.
+- An agent [never approves a pull request](agents.md#linears-own-agents) in place of a person.
+  Leave the review agent's auto-approval off.
 - An agent may [investigate a bug in Triage](issues/triage.md#automation-first) and open a draft
   pull request. The issue stays in Triage until a person decides.
 
@@ -28,7 +28,8 @@ Added to the guide
 - [What Linear's agents cost](linear-now.md#cost), and why to leave
   [smart issue linking](integrations.md#smart-linking) off.
 
-`linear-triage` now reads what an automation found, and treats a draft pull request as evidence.
+The `linear-triage` skill now reports what an automation found. A draft pull request doesn't
+settle the outcome.
 
 ## 0.4.0, December 2026 { #0-4-0 }
 

@@ -85,12 +85,12 @@ than once: a design, some research, the notes from a meeting. Keep it on the pro
 initiative or team it belongs to.
 
 - Work to be done goes in an issue, even when a document explains it. Link the two.
-- A decision goes on the issue it affects. Nobody should have to find it in a page of notes.
+- A decision goes on the issue it affects, so nobody has to hunt for it in the notes.
 - The Key Result, scope and dates stay on the project or initiative.
 - How the code works stays in the repository, next to the code.
 
-Moving a private document to a project can show it to everyone who can see that project, so
-read it through first.
+If you move a private document to a project, everyone who can see the project may be able to
+read it. Check it first.
 
 ## The states { #the-shared-lifecycle }
 
@@ -125,7 +125,7 @@ Nothing starts from Backlog or Planning.
 
 ### What Done means { #done }
 
-A person has accepted the work and it's live. Merging moves an issue to Done, which is right
-wherever merging also deploys. If your team ships on a schedule,
-[use releases](../integrations.md#releases) so that Done waits for the release.
+Done means a person has accepted the work and it's live. Merging moves an issue to Done, which
+is right if merging also deploys. If your team ships on a schedule,
+[use releases](../integrations.md#releases) so that Done waits until it ships.
 

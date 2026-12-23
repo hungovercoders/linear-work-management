@@ -71,21 +71,22 @@ option.
 Work accepted as BAU joins the team's normal [states](index.md#the-shared-lifecycle) alongside
 everything else. It isn't a lesser queue.
 
-## Letting an automation look at bugs first { #automation-first }
+## Let an automation look at bugs first { #automation-first }
 
 Linear's [automations](https://linear.app/docs/automations) can start on a bug as soon as it
-arrives: read the code, comment with the likely cause and open a draft pull request. You then
-decide with the evidence in front of you. The issue stays in Triage until you do. A draft
-doesn't mean the work is accepted, and you can still decline the issue and close the draft.
+arrives. It reads the code, comments with the likely cause and opens a draft pull request, so
+you have evidence when you decide. The issue stays in Triage until then. A draft doesn't mean
+the work is accepted: you can still decline the issue and close the draft.
 
 ??? note "Before you switch one on"
     - Tell it not to change the issue's status, priority, labels or assignee.
-    - Try it on one bug. A linked pull request can move an issue along, and leaving Triage counts
-      as accepting it. If that happens, let the automation comment and leave the code alone.
-    - Give it read access to the code first, and write access once its comments are useful.
-    - Take care with reports from outside the company. Whoever writes one is writing part of the
-      agent's prompt. Linear makes you allow each outside source, so allow only what you need.
-    - Each run [is charged for](../linear-now.md#cost).
+    - Try it on one bug. A linked pull request may move the issue out of Triage, which counts
+      as accepting it. If it does, let the automation comment but not open pull requests.
+    - Let it only read the code at first. Give it write access once its comments prove useful.
+    - Take care with reports from outside the company. The agent reads whatever they say, and
+      a report could be written to mislead it. Linear asks you to allow each outside source, so
+      allow only the ones you need.
+    - Check [what each run costs](../linear-now.md#cost).
 
 ## The `bau/*` labels
 

@@ -30,23 +30,23 @@ description. That links the issue and closes it on merge.
 
 ### If merging doesn't ship it { #releases }
 
-A mobile app or a monthly release can be merged weeks before anyone gets it. Linear's
+In a mobile app or a monthly release, code can be merged weeks before anyone gets it. Linear's
 [releases](https://linear.app/docs/releases) (Business and Enterprise plans) connect to your
-build and record which issues went out in each one. To make Done wait for that:
+build and record which issues shipped in each one. To make Done wait for the release:
 
 1. Add a `Merged` state to your team, of Linear's Started type, after In Review.
 2. Change the team's pull request automation so that merging moves an issue to `Merged`.
 3. Set up a release pipeline, and have a completed release move its issues to Done.
 
-`Merged` is your team's own state, so the shared ones stay as they are. A parent issue then
-closes when its last sub-issue is released.
+`Merged` is your team's own state, so the shared ones don't change. A parent issue then closes
+when its last sub-issue is released.
 
 ### Leave smart issue linking off { #smart-linking }
 
-On the same plans, Linear can link a merged pull request to an issue it thinks matches, or
-create an issue when there isn't one. An issue made that way records work nobody agreed to, and
-it may break [rule 3](hard-rules.md). With the setting off, Linear still suggests a match and a person
-decides. If you do turn it on, watch the
+On the same plans, Linear can link a merged pull request to the issue it seems to match, or
+create an issue if it finds none. An issue made that way records work nobody agreed to, and it
+may break [rule 3](hard-rules.md). With the setting off, Linear still suggests a match and a
+person decides. If you turn it on, watch the
 [Unclassified issues]({{ view: Unclassified issues }}) view.
 
 ## Slack

@@ -27,16 +27,16 @@ The charges come out of [AI credits](https://linear.app/docs/ai-credits) the wor
 advance, and anyone who can use the feature can spend them. Before a team turns one on, its
 owner should know who pays for it. When last checked:
 
-- A review cost $0.98 (Standard) or $2.60 (Deep). Deep is the default.
+- A Standard review cost $0.98 and a Deep one $2.60. Deep is the default.
 - An automation run usually cost $0.07 to $0.20, plus any coding it started.
-- The coding agent charged for the model it used and the time its machine ran.
+- The coding agent cost whatever its model used, plus the time its cloud machine ran.
 
 An admin can see the spend and set limits under *Settings → Usage & limits*. When the credits
-run out, this work stops until someone buys more. That happens by itself only if automatic
-reload is on.
+run out, the agents can't start new work until someone buys more. Linear tops them up by itself
+only if automatic reload is on.
 
-The workspace can also use its own Anthropic or OpenAI account for the coding agent. The provider then
-bills for the model, and Linear's credits still pay for the machine.
+The coding agent can also use your own Anthropic or OpenAI account. The provider then bills you
+for the model, and Linear's credits still pay for the machine.
 
 ## What depends on your plan
 
@@ -48,7 +48,7 @@ bills for the model, and Linear's credits still pay for the machine.
 | A team leading an initiative | Business or Enterprise | Name the team in the initiative's description |
 | [Saved initiative views](https://linear.app/docs/initiatives) | Enterprise | The doctor reports an initiative with no owner |
 | [Releases](https://linear.app/docs/releases) | Business (15 pipelines) or Enterprise | [Merging is Done](issues/index.md#done) |
-| Smart issue linking | Business or Enterprise | Nothing to do. [We leave it off](integrations.md#smart-linking) |
+| Smart issue linking | Business or Enterprise | Nothing changes. [We leave it off](integrations.md#smart-linking) |
 | [Review guides](https://linear.app/docs/reviews) | Basic, Business or Enterprise | Keep pull requests small |
 | Risk ratings by Linear | The review agent, above | Decide the order yourself |
 | [Insights](https://linear.app/docs/insights) | Business or Enterprise | Use the views on the [Flow](flow.md) page |
