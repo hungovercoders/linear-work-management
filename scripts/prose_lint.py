@@ -2,8 +2,8 @@
 """Prose linter — flag AI-generated-text tells in the guide.
 
 Measures the countable tells from the style guide (STYLE.md) so "reads like AI"
-becomes a gate rather than an opinion. Runs over the docs + skill prose, skips the
-auto-generated skill index, and ignores fenced code, HTML comments (native-field
+becomes a gate rather than an opinion. Runs over the docs, the skills, the README,
+CONTRIBUTING.md and CLAUDE.md, skips the auto-generated skill index, and ignores fenced code, HTML comments (native-field
 blocks), and table rows for the density counts.
 
 Hard failures (exit 1): per-file em-dash and bold budgets, and any banned
@@ -77,7 +77,7 @@ def prose_lines(text: str):
 def collect_files():
     files = [p for p in (ROOT / "docs").rglob("*.md") if p.name != "index.md" or p.parent.name != "skills"]
     files += list((ROOT / "skills").rglob("*.md"))
-    files.append(ROOT / "README.md")
+    files += [ROOT / "README.md", ROOT / "CONTRIBUTING.md", ROOT / "CLAUDE.md"]
     return sorted(f for f in files if f.exists())
 
 

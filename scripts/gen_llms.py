@@ -11,6 +11,7 @@ Both are build outputs (git-ignored) and are published at the site root.
 
     task llms      # or: python scripts/gen_llms.py
 """
+import itertools
 import pathlib
 import posixpath
 import re
@@ -54,9 +55,16 @@ def absolute_links(text: str, page: str) -> str:
     return re.sub(r"(\[[^\]]*\])\(([^)\s]+)\)", fix, text)
 
 
+def numbered_rules(text: str) -> str:
+    """The site numbers the rules with CSS, and plain text would lose that."""
+    count = itertools.count(1)
+    return re.sub(r'(<div class="lwm-rule"><div><b>)', lambda m: f"{m.group(1)}{next(count)}. ", text)
+
+
 def flatten(text: str, page: str) -> str:
     """Reduce a guide page to plain Markdown."""
     text = re.sub(r"\A---\n.*?\n---\n", "", text, flags=re.DOTALL)           # front matter
+    text = numbered_rules(text)
     text = re.sub(r"<!--.*?-->", "", text, flags=re.DOTALL)                    # comments
     text = re.sub(r"^\s*!\[([^\]]*)\]\([^)]*\)\s*$", r"Diagram: \1", text, flags=re.MULTILINE)
 

@@ -22,6 +22,19 @@ def expected_labels(model: dict) -> dict:
     return out
 
 
+def decision_days(model: dict) -> dict[str, int]:
+    """Kind of BAU -> the working days it may wait in Triage, 0 for "immediately"."""
+    out = {}
+    for kind, spec in model["bau"].items():
+        within = spec["decide_within"]
+        days = re.fullmatch(r"(\d+) working days?", within)
+        if within != "immediately" and not days:
+            raise ValueError(f"docs/model.yml: bau.{kind}.decide_within is {within!r}; "
+                             "write `immediately` or a number of working days")
+        out[kind] = int(days.group(1)) if days else 0
+    return out
+
+
 PLACEHOLDER = re.compile(r"\{\{\s*(\w+)\s*(?::\s*([^}]+?))?\s*\}\}")
 
 
@@ -50,6 +63,8 @@ def expand(text: str, model: dict | None = None) -> str:
         if name == "marketplace" and not arg:                  # owner/repo, as `/plugin marketplace add` takes it
             return "/".join(guide["repo"].rstrip("/").split("/")[-2:])
         if name == "view" and arg:
+            if arg not in {v["name"] for v in model["workspace"]["views"]}:
+                raise ValueError(f"{m.group(0)!r} names a view that isn't in workspace.views")
             view = (linear.get("views") or {}).get(arg)
             return f"{url}/view/{view}" if view else f"{url}/views/issues"
         raise ValueError(f"unknown placeholder {m.group(0)!r}")

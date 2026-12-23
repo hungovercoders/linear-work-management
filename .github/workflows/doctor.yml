@@ -1,0 +1,63 @@
+name: doctor
+
+# Audits the Linear workspace each week. It needs a repository secret called LINEAR_API_KEY (a
+# Linear personal API key; read-only is enough) and says so and stops if there isn't one.
+#
+# The log shows how many of each finding and no names, because anyone can read a public
+# repository's logs. Run `task doctor` yourself for the detail.
+on:
+  schedule:
+    - cron: "43 6 * * 1"        # Monday morning
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  doctor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LINEAR_API_KEY: ${{ secrets.LINEAR_API_KEY }}
+    steps:
+      - name: Look for the API key
+        id: key
+        run: |
+          if [ -n "$LINEAR_API_KEY" ]; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::No LINEAR_API_KEY secret, so the doctor didn't run. See the Dashboards page of the guide."
+          fi
+
+      - if: steps.key.outputs.found
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - if: steps.key.outputs.found
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - if: steps.key.outputs.found
+        uses: arduino/setup-task@b91d5d2c96a56797b48ac1e0e89220bf64044611 # v2.0.0
+        with:
+          version: 3.x
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - if: steps.key.outputs.found
+        run: task setup
+
+      # 0 is clean, 1 means findings, and anything else means Linear couldn't be read.
+      # The script runs directly because `task` turns every failure into one exit code.
+      - name: Audit the workspace
+        if: steps.key.outputs.found
+        run: |
+          code=0
+          .venv/bin/python scripts/linear_doctor.py --counts > report.txt || code=$?
+          { echo "## Linear doctor"; echo; cat report.txt; } >> "$GITHUB_STEP_SUMMARY"
+          cat report.txt
+          case $code in
+            0) ;;
+            1) echo "::error::The doctor found drift. Run task doctor to see what."; exit 1 ;;
+            *) echo "::error::The doctor couldn't read Linear. Check the LINEAR_API_KEY secret."; exit "$code" ;;
+          esac

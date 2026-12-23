@@ -1,0 +1,4 @@
+# What the build needs. `task lock` resolves these into the exact versions in requirements.txt.
+mkdocs-material>=9.5
+pymdown-extensions>=10.7
+pyyaml>=6.0
