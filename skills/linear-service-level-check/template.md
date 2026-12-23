@@ -9,7 +9,7 @@ SLAs this week: <achieved> achieved · <failed> failed · <share>% achieved
 - At risk: <issues close to their SLA, or "none">
 - Unmeasured: <incident, vulnerability or support issues with no SLA, or "none">
 
-Triage: oldest item waiting <age>, or "queue clear"
+Triage: oldest item waiting <age>, <late> past their decision time, or "queue clear"
 
 Outside Linear: uptime <figure against target> · critical vulnerabilities <n> · software near
 end of life <n>

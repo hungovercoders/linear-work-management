@@ -23,8 +23,9 @@ task team:align -- PAY --apply                       # bring an existing team in
 **Requires:** the **Linear MCP server** connected, to read the team, its states, labels and
 cycles.
 
-> Some of the setup lives in Linear's settings and can't be read through the MCP: SLA rules,
-> issue templates, Triage responsibility and the Slack asks channel. Ask the owner about those
+> Some of the setup lives in Linear's settings. SLA rules and the Slack asks channel can't be
+> read through the MCP, and issue templates and Triage responsibility only through some versions
+> of it. Read what you can. Ask the owner about those
 > and record their answers as stated, not as verified.
 
 ## What good looks like
@@ -35,16 +36,16 @@ cycles.
 
 ## Flow
 
-1. Ask which team, and read it (`list_teams`). Note its owner and members. A team of four to six
+1. Ask which team, and read it. Note its owner and members. A team of four to six
    is the size to aim for. Report a smaller or larger one as something to consider, since size
    is a default and the team may have a reason.
 2. Check what Linear exposes:
    - The shared issue states exist: Triage, Backlog, Planning, Todo, In Progress, In Review,
-     Done, Canceled, Duplicate (`list_issue_statuses`). Extra states are fine. A missing or
+     Done, Canceled, Duplicate. Extra states are fine. A missing or
      renamed shared state is a finding.
-   - The four label groups exist with their values (`list_issue_labels`): `type/*`, `bau/*`,
+   - The four label groups exist with their values: `type/*`, `bau/*`,
      `spend/*`, `product/*`.
-   - Cycles are on, and their length is steady (`list_cycles`).
+   - Cycles are on, and their length is steady.
    - The team leads an initiative for each of this quarter's objectives, each with an owner, Key
      Results and a target date.
 3. Ask the owner about what Linear doesn't expose:
@@ -52,7 +53,9 @@ cycles.
    - Do parent issues close when their last sub-issue is done (a team setting)?
    - Is the team's asks channel connected in Slack, with templates switched on?
    - Is there an SLA rule for each kind of BAU the team handles? At least `bau/incident`,
-     `bau/support`, and `bau/vulnerability` by priority (Urgent 7 days, High 30, Medium 90).
+     `bau/support`, and `bau/vulnerability` by priority (Urgent 7 days, High 30, Medium 90). Do
+     those rules come before every rule Linear made itself? Only the first match applies, and
+     Linear's own remove the SLA from a Medium or Low priority.
    - Is there an issue template for each kind, setting its `bau/*` label and a priority?
    - Does each person have one home team, and does each lead a project?
    - Where does the team see its objectives every day?

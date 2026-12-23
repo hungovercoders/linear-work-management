@@ -37,6 +37,16 @@ class FakeLinear(lw.Api):
 
     def mutate(self, name, v):
         i = v["input"]
+        if name.endswith("Update"):
+            store = {"issueLabelUpdate": self.issue, "projectLabelUpdate": self.project, "customViewUpdate": self.view_list}[name]
+            assert set(i) == {"name"}, f"a rename should change nothing else: {i}"
+            thing = next(t for t in store if t["id"] == v["id"])
+            for child in store:                                  # a label names its group
+                if name != "customViewUpdate" and child.get("parent") and child["parent"]["name"] == thing["name"]:
+                    child["parent"] = {"name": i["name"]}
+            thing["name"] = i["name"]
+            self.calls.append((name, i["name"]))
+            return {"success": True}
         self.calls.append((name, i["name"]))
         if self.fail and self.fail[:2] == (name, i["name"]):
             raise lt.LinearError("slow down", self.fail[2])
@@ -99,6 +109,38 @@ def t_an_existing_view_is_left_alone():
     api.view_list.append({"id": "mine", "name": "sla health", "shared": True, "team": None})
     run(api, "setup", "--apply")
     assert [v["id"] for v in api.view_list if v["name"].lower() == "sla health"] == ["mine"]
+
+
+def t_a_view_with_an_old_name_is_renamed():
+    api = FakeLinear()
+    run(api, "setup", "--apply")
+    known = M["linear"]["views"]
+    for v in api.view_list:
+        if v["name"] in known:                                  # the ids the model holds, under names it has dropped
+            v["id"], v["name"] = known[v["name"]], f"Drift — {v['name']}"
+    code, out = run(api, "check")
+    assert code == 1 and out.count("is still called 'Drift — ") == len(known), out
+    api.calls.clear()
+    assert run(api, "setup", "--apply")[0] == 0
+    assert {n for n, _ in api.calls} == {"customViewUpdate"} and len(api.view_list) == len(VIEWS)
+    assert sorted(v["name"] for v in api.view_list) == sorted(VIEWS)
+
+
+def t_a_label_group_with_an_old_name_is_renamed():
+    api = FakeLinear()
+    run(api, "setup", "--apply")
+    was = M["labels"]["bau"]["was"]
+    for label in api.issue:
+        if label["name"] == "bau":
+            label["name"] = was
+        elif label["parent"] and label["parent"]["name"] == "bau":
+            label["parent"] = {"name": was}
+    ids = {l["name"]: l["id"] for l in api.issue}
+    code, out = run(api, "check")
+    assert code == 1 and "bau/ still has its old name, flow/" in out and "bau/toil" not in out, out
+    api.calls.clear()
+    assert run(api, "setup", "--apply")[0] == 0 and api.calls == [("issueLabelUpdate", "bau")]
+    assert ids["toil"] == lt.label_ids(api.issue)["bau/toil"]
 
 
 def t_a_private_or_team_view_with_the_name_is_by_hand():

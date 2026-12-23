@@ -26,11 +26,10 @@ with evidence, and the issue and cycle progress is that evidence.
 
 ## Flow
 
-1. Identify the project and read its KR(s), dates and last update (`get_project`,
-   `get_status_updates` with `type: project`).
+1. Identify the project and read its KR(s), dates and last update.
 2. Check the movement underneath, since the last update. Take the last update's timestamp as the
-   window and list the project's issues updated since it (`list_issues` with `updatedAt`) plus
-   the cycle (`list_cycles`). "What changed" is exactly that delta, pre-gathered rather than
+   window and list the project's issues updated since it, plus
+   the cycle. "What changed" is exactly that delta, pre-gathered rather than
    remembered. Note anything stalled (nothing moved in the window, or the cycle slipped).
 3. Fill the update body from [`template.md`](template.md): what changed, KR and delta progress,
    risks, and the progress-reporting note (stalled work or a slipped cycle, or that it's on
@@ -39,7 +38,7 @@ with evidence, and the issue and cycle progress is that evidence.
    can't be greener than the issues moving its KR, so if work has stalled or the cycle slipped,
    temper the health and say why.
 5. Show the lead the draft and the health you propose. Health is their claim, so post only once
-   they confirm. Post with `save_status_update` (`type: project`, `project: <name or id>`, `health`, `body`).
+   they confirm. Post it as a status update on the project, with the health set in its own field.
 
 ## The update template
 

@@ -2,7 +2,7 @@
 """Set up what the whole Linear workspace shares, or check it.
 
 docs/model.yml lists the label groups, the project statuses and the shared views. This
-script creates whichever are missing and reports what it can't. `task doctor` runs the
+script creates whichever are missing, renames what has an old name, and reports what it can't do. `task doctor` runs the
 same check.
 
     task workspace:check              # what is missing; exits 1 if anything is
@@ -12,8 +12,10 @@ same check.
 Nothing is written without --apply. Requires LINEAR_API_KEY, and for --apply a key whose
 user may manage workspace labels and project statuses.
 
-A view is matched by its name. One that already exists is left alone, whatever its filter,
-so views people have adjusted and links to them keep working. A new view belongs to the
+A view is matched by its id if `linear.views` has one, and by its name if not. One that already
+exists keeps its filter, so views people have adjusted and links to them keep working. Only a
+name that has fallen behind the model is changed. A label group whose old name the model
+records (`was`) is renamed too, which keeps its labels on their issues. A new view belongs to the
 key's user and is shared with everyone. Its grouping and ordering are set by hand.
 """
 from __future__ import annotations
@@ -23,7 +25,8 @@ import sys
 
 import linear_team as lt
 import model
-from linear_team import Gap, LinearError
+from linear_api import TRY_AGAIN, LinearError
+from linear_team import Gap
 
 Q_PROJECT_LABELS = """query($after: String) { projectLabels(first: 100, after: $after) {
   nodes { id name isGroup parent { name } } pageInfo { hasNextPage endCursor } } }"""
@@ -33,6 +36,9 @@ Q_VIEWS = """query($after: String) { customViews(first: 100, after: $after) {
 
 MUTATIONS = {
     "issueLabelCreate": lt.MUTATIONS["issueLabelCreate"],
+    "issueLabelUpdate": lt.MUTATIONS["issueLabelUpdate"],
+    "projectLabelUpdate": "mutation($id: String!, $input: ProjectLabelUpdateInput!) { projectLabelUpdate(id: $id, input: $input) { success } }",
+    "customViewUpdate": "mutation($id: String!, $input: CustomViewUpdateInput!) { customViewUpdate(id: $id, input: $input) { success } }",
     "projectLabelCreate": "mutation($input: ProjectLabelCreateInput!) { projectLabelCreate(input: $input) { success } }",
     "projectStatusCreate": "mutation($input: ProjectStatusCreateInput!) { projectStatusCreate(input: $input) { success } }",
     "customViewCreate": "mutation($input: CustomViewCreateInput!) { customViewCreate(input: $input) { success } }",
@@ -45,33 +51,34 @@ STATUS_COLOUR = {"backlog": "#bec2c8", "planned": "#e2e2e2", "started": "#f2c94c
 
 class Api(lt.Api):
     def project_labels(self) -> list[dict]:
-        return self._pages(Q_PROJECT_LABELS, "projectLabels")
+        return self.pages(Q_PROJECT_LABELS, "projectLabels")
 
     def project_statuses(self) -> list[dict]:
-        return self._pages(Q_STATUSES, "projectStatuses")
+        return self.pages(Q_STATUSES, "projectStatuses")
 
     def views(self) -> list[dict]:
-        return self._pages(Q_VIEWS, "customViews")
+        return self.pages(Q_VIEWS, "customViews")
 
     def mutate(self, name: str, variables: dict) -> dict:
         return self.gql(MUTATIONS[name], variables)[name]
 
 
-def label_gaps(existing: list[dict], groups: dict, mutation: str, what: str) -> list[Gap]:
-    """Missing groups and values among one kind of label. `groups` maps a group to its values."""
+def label_gaps(existing: list[dict], groups: dict, m: dict, kind: str, what: str) -> list[Gap]:
+    """Missing groups and values among one kind of label (issueLabel or projectLabel).
+
+    `groups` maps a group to its values.
+    """
     ids, gaps = lt.label_ids(existing), []          # its keys are lower case
     for group, values in groups.items():
         group_id = ids.get(group.lower() + "/")
         if not group_id:
-            blocked = lt.label_in_the_way(existing, group, None)
-            gaps.append(Gap("labels", f"the {what} group {group}/ is missing" + (f": {blocked}" if blocked else ""),
-                            None if blocked else (mutation, {"input": {"name": group, "isGroup": True}})))
+            gaps.append(lt.group_gap(existing, group, m["labels"][group].get("was"), "labels", what, kind))
             continue
         for value in values:
             if f"{group}/{value}".lower() not in ids:
                 blocked = lt.label_in_the_way(existing, value, group)
                 gaps.append(Gap("labels", f"the {what} {group}/{value} is missing" + (f": {blocked}" if blocked else ""),
-                                None if blocked else (mutation, {"input": {"name": value, "parentId": group_id}})))
+                                None if blocked else (f"{kind}Create", {"input": {"name": value, "parentId": group_id}})))
     return gaps
 
 
@@ -102,8 +109,8 @@ def workspace_gaps(issue_labels: list[dict], project_labels: list[dict], statuse
     check_spec(m)
     spec = m["workspace"]
     values = {g: ([] if s["values"] == "open" else list(s["values"])) for g, s in m["labels"].items()}
-    gaps = label_gaps(issue_labels, values, "issueLabelCreate", "label")
-    gaps += label_gaps(project_labels, {g: values[g] for g in spec["project_labels"]}, "projectLabelCreate", "project label")
+    gaps = label_gaps(issue_labels, values, m, "issueLabel", "label")
+    gaps += label_gaps(project_labels, {g: values[g] for g in spec["project_labels"]}, m, "projectLabel", "project label")
 
     have = {s["name"].lower(): s for s in statuses}
     order, before = m["states"]["project"], None        # `before` is the position of the status ahead
@@ -130,12 +137,17 @@ def workspace_gaps(issue_labels: list[dict], project_labels: list[dict], statuse
                         ("projectStatusCreate", {"input": {"name": name, "type": kind, "color": STATUS_COLOUR[kind],
                                                            "position": position}})))
 
-    by_name = {}
+    by_id, by_name = {v["id"]: v for v in views}, {}
+    known = m["linear"].get("views") or {}
     for v in views:
         by_name.setdefault(v["name"].lower(), []).append(v)
     for view in spec["views"]:
-        found = by_name.get(view["name"].lower(), [])
+        ours = by_id.get(known.get(view["name"]))           # the model knows this one, whatever it is called
+        found = [ours] if ours else by_name.get(view["name"].lower(), [])
         if any(v["shared"] and not v.get("team") for v in found):
+            if ours and ours["name"].lower() != view["name"].lower():
+                gaps.append(Gap("views", f"the shared view {view['name']} is still called {ours['name']!r}",
+                                ("customViewUpdate", {"id": ours["id"], "input": {"name": view["name"]}})))
             continue
         if found:
             gaps.append(Gap("views", f"the view {view['name']} exists but isn't shared with the whole workspace; "
@@ -166,9 +178,10 @@ def setup(api: Api, m: dict) -> tuple[list[Gap], dict[str, str]]:
         for gap in todo:
             try:
                 lt.change(api, *gap.action)
-                print(f"  + created: {gap.message.replace(' is missing', '')}")
+                print(f"  + created: {gap.message.replace(' is missing', '')}" if gap.action[0].endswith("Create")
+                      else f"  + renamed: {gap.message}")
             except LinearError as err:
-                if any(word in err.kind for word in lt.TRY_AGAIN):
+                if any(word in err.kind for word in TRY_AGAIN):
                     raise LinearError(f"{err}. Stopped part-way; run it again to carry on", err.kind) from err
                 refused[gap.message] = str(err)
     return current(api, m), refused
@@ -183,7 +196,7 @@ def report(gaps: list[Gap], refused: dict[str, str] | None = None, note: bool = 
     for g in gaps:
         if g.message in refused:
             continue
-        how = "this script can create it" if g.action else "by hand"
+        how = "this script can fix it" if g.action else "by hand"
         print(f"  - {g.message}" + (f"  [{how}]" if note else ""))
     for message, why in refused.items():
         print(f"  - Linear refused: {message} ({why})  [by hand]")
@@ -205,7 +218,7 @@ def main(argv: list[str] | None = None, api: Api | None = None) -> int:
             gaps = current(api, m)
             report(gaps)
             if args.command == "setup" and any(g.action for g in gaps):
-                print("Nothing was changed. Add --apply to create what this script can.")
+                print("Nothing was changed. Add --apply to do what this script can.")
         return 1 if gaps else 0
     except LinearError as err:
         print(f"Linear: {err}", file=sys.stderr)

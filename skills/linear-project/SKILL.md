@@ -1,6 +1,6 @@
 ---
 name: linear-project
-description: Draft or refine a Linear project to the Ways of Working standard: a bounded piece of work that names the Key Result(s) it moves and by how much, has a single named lead, start + target-end dates, a priority, and spend and product labels. Coaches the KR-delta and produces the project description ready to create in the happydevs workspace. Use when starting a new project, graduating one out of discovery, or tidying an existing one.
+description: Draft or refine a Linear project to the Ways of Working standard: a bounded piece of work that names the Key Result(s) it moves and by how much, has a single named lead, start + target-end dates, a priority, and spend and product labels. Coaches the KR-delta and produces the project description ready to create in Linear. Use when starting a new project, graduating one out of discovery, or tidying an existing one.
 linear_skill: true
 ---
 
@@ -15,7 +15,7 @@ Requires the Linear MCP server connected, to read the workspace, link initiative
 fields.
 
 > This skill coaches the project to standard and drafts it. It creates or changes the project
-> in Linear (`save_project`) only once the lead has seen the draft and agreed. Weekly updates
+> in Linear only once the lead has seen the draft and agreed. Weekly updates
 > are `linear-project-update`'s job.
 
 ## What good looks like
@@ -47,7 +47,7 @@ checklist to run every time:
   force them onto an idea.
 - **The `Planned` gate**: crossing into delivery is where rules 2 (KR + delta) and 5 (dates)
   switch on, and where the initiative decision is made: graduate (link an existing initiative
-  or seed a new one), stay in `Scoping` until one fits, or drop (`Canceled`).
+  or start a new one), stay in `Scoping` until one fits, or drop (`Canceled`).
 - **Delivery** (`Planned` / `In Progress` / `Launching`): fully committed; every rule applies.
 
 So the flow forks up front into the three ways a project shows up, rather than assuming
@@ -65,9 +65,9 @@ dates, no initiative. It crosses the gate later, via Route B. Go to the final st
 **Route B · graduate an existing project (crossing the `Planned` gate).** The project already
 exists in discovery; this is a transition, not a creation. Decide its fate at the gate:
 
-- Read the project and its issues / findings (`get_project`, `list_issues`).
-- Graduate → link the initiative it matures under (`save_project` → `addInitiatives`); for a
-  brand-new outcome, run `linear-initiative` to seed one *from those findings*, then link it.
+- Read the project, its issues and what they found.
+- Graduate → link the initiative it matures under. For a
+  brand-new outcome, run `linear-initiative` to write one *from those findings*, then link it.
   No initiative fits → it stays in `Scoping`; say so and stop. Drop → propose `Canceled` with
   the reason, and make the change once the lead agrees.
 - Then run the gate checklist below. The status moves to `Planned` in the final step.
@@ -79,6 +79,8 @@ The gate checklist (Routes B & C, rules 2 · 4 · 5):
 
 - Key Result(s) + delta: for each initiative served, name which KR and the delta
   (baseline → target). This is rule 2. Serving several initiatives means a row per initiative.
+  If the lead can't say by how much yet, the project stays in `Scoping`. Say that both the Key
+  Result and the size of the move are needed, and don't fill in a figure for them.
 - Lead: one named deliverer (rule 4). Set the project's lead team as well, and add any teams
   that will contribute issues. A lead team says which team drives the work. It doesn't replace
   the named lead.

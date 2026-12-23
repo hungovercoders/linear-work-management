@@ -43,7 +43,7 @@ Not for one initiative by itself, or one that leadership owns. Use `linear-initi
    reliability, risk, developer experience, and integration with other teams. If the team is
    guessing, make getting the numbers the first objective.
 3. **Pick three areas, then three objectives.** Check each against existing initiatives: read
-   them if your Linear MCP has initiative tools, and ask the team to name them if it doesn't.
+   them if your Linear MCP can read initiatives, and ask the team to name them if it doesn't.
    If one already covers it, the team's work belongs there as a project.
 4. **Key Results.** Three for each objective. For each, ask whether it is measured (baseline,
    target, evidence) or committed (a definition of done), and whether the target stretches.

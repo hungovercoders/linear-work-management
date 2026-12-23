@@ -8,30 +8,23 @@ slide per initiative listing its projects (status, lead, dates, latest health).
 Requires LINEAR_API_KEY. Render with Marp (or read as plain markdown):
     task deck > deck.md && npx @marp-team/marp-cli deck.md -o deck.html
 """
-import json
-import os
 import sys
-import urllib.request
 
-API = "https://api.linear.app/graphql"
+import linear_api
+from linear_api import LinearError
 
 HEALTH = {"onTrack": "🟢 on track", "atRisk": "🟡 at risk", "offTrack": "🔴 off track"}
 
 
-def query(q: str, variables: dict | None = None) -> dict:
-    key = os.environ.get("LINEAR_API_KEY", "")
-    if not key:
-        sys.exit("LINEAR_API_KEY is not set.")
-    req = urllib.request.Request(
-        API,
-        data=json.dumps({"query": q, "variables": variables or {}}).encode(),
-        headers={"Authorization": key, "Content-Type": "application/json"},
-    )
-    with urllib.request.urlopen(req) as resp:
-        payload = json.load(resp)
-    if "errors" in payload:
-        sys.exit(f"GraphQL error: {payload['errors'][0]['message']}")
-    return payload["data"]
+# Two passes: the nested initiative→project fan-out trips Linear's complexity cap.
+Q_INITIATIVES = """query($after: String) { initiatives(first: 50, after: $after) {
+  nodes { id name status targetDate description content url owner { displayName }
+          updates: initiativeUpdates(first: 1) { nodes { health createdAt } } }
+  pageInfo { hasNextPage endCursor } } }"""
+Q_PROJECTS = """query($id: String!, $after: String) { initiative(id: $id) { projects(first: 50, after: $after) {
+  nodes { name url startDate targetDate status { name } lead { displayName }
+          updates: projectUpdates(first: 1) { nodes { health createdAt } } }
+  pageInfo { hasNextPage endCursor } } } }"""
 
 
 def latest_health(update_nodes: list[dict]) -> str:
@@ -42,24 +35,15 @@ def latest_health(update_nodes: list[dict]) -> str:
     return f"{HEALTH.get(upd['health'], upd['health'])} ({when})"
 
 
-def main() -> int:
-    # Two passes — the nested initiative→project fan-out trips Linear's complexity cap.
-    data = query(
-        """query { initiatives(first: 50) {
-             nodes { id name status targetDate description content url
-                     owner { displayName }
-                     updates: initiativeUpdates(first: 1) { nodes { health createdAt } } }
-           } }"""
-    )["initiatives"]["nodes"]
-    for ini in data:
-        ini["projects"] = query(
-            """query($id: String!) { initiative(id: $id) {
-                 projects(first: 50) { nodes {
-                   name url startDate targetDate
-                   status { name } lead { displayName }
-                   updates: projectUpdates(first: 1) { nodes { health createdAt } } } } } }""",
-            {"id": ini["id"]},
-        )["initiative"]["projects"]
+def main(api: linear_api.Client | None = None) -> int:
+    api = api or linear_api.Client()
+    try:
+        data = api.pages(Q_INITIATIVES, "initiatives")
+        for ini in data:
+            ini["projects"] = api.pages(Q_PROJECTS, "initiative.projects", {"id": ini["id"]})
+    except LinearError as err:
+        print(f"Linear: {err}", file=sys.stderr)
+        return 2
 
     print("---\nmarp: true\npaginate: true\n---\n")
     print("# Portfolio review\n")
@@ -90,7 +74,7 @@ def main() -> int:
             if in_kr and line.strip():
                 print(line)
 
-        projects = ini["projects"]["nodes"]
+        projects = ini["projects"]
         if projects:
             print(f"\n---\n\n### {ini['name']} — projects\n")
             print("| Project | Status | Health | Lead | Dates |")

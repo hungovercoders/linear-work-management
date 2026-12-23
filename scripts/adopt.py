@@ -10,6 +10,9 @@ This script rewrites those files and the model together, so a clone becomes its 
     task adopt -- --org acme --workspace acme --team PAY --apply   # change it
     task adopt:check                                               # do the files agree with the model?
 
+If only the workspace's address changed, add --same-workspace. The shared views' ids and the
+published skills' ids are then kept, because they still point at the same things.
+
 After merging from another copy, add --was-org, --was-workspace and --was-team, so the files
 that came in naming that copy are turned back into yours.
 
@@ -92,13 +95,14 @@ def replace_all(text: str, old: dict, new: dict) -> str:
 
 
 def adopt(m: dict, org: str, workspace: str, team: str, repo: str | None, site: str | None,
-          write: bool, was: dict | None = None) -> list[str]:
+          write: bool, was: dict | None = None, same_workspace: bool = False) -> list[str]:
     old = values(m)
     if was:                                                  # files merged in from another copy name its values
         old = values({"guide": {"repo": f"https://github.com/{was['org']}/{was.get('repo') or old['name']}",
                                 "site": f"https://{was['org']}.github.io/{was.get('repo') or old['name']}"},
                       "linear": {"url": f"https://linear.app/{was['workspace']}", "workspace": was["workspace"],
                                  "team": was["team"]}})
+    moved = values(m)["workspace"] != workspace and not same_workspace      # a different workspace, with other ids
     name = repo or values(m)["name"]
     new_model = {"guide": {**m["guide"], "repo": f"https://github.com/{org}/{name}",
                            "site": (site or f"https://{org}.github.io/{name}").rstrip("/")},
@@ -115,7 +119,7 @@ def adopt(m: dict, org: str, workspace: str, team: str, repo: str | None, site: 
             if write:
                 path.write_text(after, encoding="utf-8")
     sync_map = ROOT / "skills" / ".linear-skills.json"      # ids of skills synced to the old workspace
-    if values(m)["workspace"] != workspace and sync_map.exists() and sync_map.read_text(encoding="utf-8").strip() != "{}":
+    if moved and sync_map.exists() and sync_map.read_text(encoding="utf-8").strip() != "{}":
         changed.append(str(sync_map.relative_to(ROOT)))
         if write:
             sync_map.write_text("{}\n", encoding="utf-8")
@@ -129,7 +133,8 @@ def adopt(m: dict, org: str, workspace: str, team: str, repo: str | None, site: 
         line = re.search(rf"^(  {key}: )(\S+)", block.group(0), re.MULTILINE)
         start = block.start() + line.start(2)
         after = after[:start] + value + after[start + len(line.group(2)):]
-    if values(m)["workspace"] != workspace:                 # another workspace has its own view ids
+    if moved:                                               # another workspace has its own view ids and teams
+        after = re.sub(r"^(  skills_team: )\S+", rf"\g<1>{team}", after, count=1, flags=re.MULTILINE)
         after = re.sub(r"^  views:\n(?:    .+\n)+", "  views: {}\n", after, count=1, flags=re.MULTILINE)
     if after != text:
         changed.append("docs/model.yml")
@@ -146,6 +151,8 @@ def main(argv=None) -> int:
     parser.add_argument("--team", help="a team key to use in example links, such as PAY")
     parser.add_argument("--repo", help="your repo's name, if you renamed it")
     parser.add_argument("--site", help="where the guide is published, if not GitHub Pages")
+    parser.add_argument("--same-workspace", action="store_true",
+                        help="the workspace is the same one at a new address, so keep the ids of its views and skills")
     parser.add_argument("--was-org", help="after merging from another copy: the organisation its files name")
     parser.add_argument("--was-workspace", help="and its Linear workspace")
     parser.add_argument("--was-team", help="and its example team key")
@@ -167,11 +174,13 @@ def main(argv=None) -> int:
         if not (args.was_org and args.was_workspace and args.was_team):
             parser.error("give --was-org, --was-workspace and --was-team together")
         was = {"org": args.was_org, "workspace": args.was_workspace, "team": args.was_team.upper()}
-    changed = adopt(m, args.org, args.workspace, args.team.upper(), args.repo, args.site, args.apply, was)
+    changed = adopt(m, args.org, args.workspace, args.team.upper(), args.repo, args.site, args.apply, was, args.same_workspace)
     for rel in changed:
         print(f"  {'changed' if args.apply else 'would change'}  {rel}")
     if not changed:
         print("Nothing to change: the guide already has these values.")
+    elif args.apply and args.same_workspace:
+        print("\nNext: run `task build`.")
     elif args.apply:
         print("\nNext: add your shared views' ids under linear.views in docs/model.yml, check\n"
               "guide.owner, then run `task build`.")

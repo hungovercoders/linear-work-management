@@ -16,13 +16,17 @@ task ci            # everything CI runs: generate, check, test, lint the prose, 
 task serve         # live-preview the docs at http://127.0.0.1:8000
 task build         # strict static build into ./site
 task diagrams      # render docs/diagrams/*.d2 to SVG (needs the d2 CLI)
-task diagrams:check  # every diagram source has a committed SVG
+task diagrams:check  # every committed SVG was made from its current source
 task skills:index  # regenerate docs/skills/index.md from skills/*/SKILL.md
 task lint:prose    # AI-tell gate on the guide + skill prose
+task links         # check the links out of the guide (monthly in CI, not part of task ci)
 task model:check   # the guide and skills agree with docs/model.yml
 task llms          # generate llms.txt and llms-full.txt, the guide as plain text
 task slides        # build the two one-hour slide decks from the guide
-task doctor        # audit the Linear workspace against the hard rules
+task lock          # resolve requirements.in into the exact versions in requirements.txt
+task scripts:test  # exercise the client, skills sync, deck, adopt, generators and checks
+task skills:eval   # ask Claude which skill each test request calls for (needs the claude CLI)
+task doctor        # audit the Linear workspace against the hard rules (-- --counts for no names)
 task doctor:test   # exercise the doctor's checks without a workspace
 task team:new      # create a Linear team to the recommended setup (-- --name N --key K [--apply])
 task team:align    # bring an existing team into line (-- KEY [--apply])
@@ -76,8 +80,24 @@ because new teams copy its settings.
 
 `workspace` in the model file lists what every team shares beyond the label groups: project
 statuses and the shared views, each with Linear's own filter. `scripts/linear_workspace.py`
-creates what is missing and the doctor reports it. A view added there must be named on the
+creates what is missing and the doctor reports it. It knows a view by its id in `linear.views`,
+so renaming one in the model renames it in Linear. To rename a label group, give it the new name
+and put the old one in `was`. A view added there must be named on the
 Dashboards or Flow page, which `task model:check` enforces.
+
+## The scripts
+
+Every call to Linear goes through `scripts/linear_api.py`, which pages, retries when that is safe
+and turns a failure into one plain message. Write a check as a function that takes data and
+returns its findings, so a test can call it. `check_model.py` lists its checks in `CHECKS`, and
+each needs an entry in `BREAKS` in `test_scripts.py` that proves it can fail.
+
+Versions are locked. Change `requirements.in`, then run `task lock`. Actions are pinned to a
+commit with the version beside it. Dependabot proposes updates to both each month.
+
+A skill describes what to do in Linear and never names one of the MCP server's tools, because
+Linear renames them. When you change a skill's description or what it refuses to do, run
+`task skills:eval` and commit `evals/results.md`.
 
 ## The slide decks
 
@@ -102,7 +122,8 @@ cards don't: the branches, the order, what feeds what.
 Diagrams are **D2** in `docs/diagrams/*.d2`, pre-rendered to committed SVGs with `task diagrams`
 (offline via the d2 CLI) and embedded as images (`![alt](diagrams/<name>.svg)`; use
 `../diagrams/…` from pages in subfolders). Edit the `.d2`, run `task diagrams`, commit the SVG
-beside it. `task diagrams:check` (and CI) verifies every source has a committed SVG.
+beside it with `docs/diagrams/.rendered.json`, which records the source each SVG was made from.
+`task diagrams:check` (and CI) fails when a source has changed since.
 
 Every diagram imports `docs/diagrams/shared/classes.d2` (`...@shared/classes`) and styles its
 nodes and arrows with those classes, so the colours match the site: use a class, never a one-off

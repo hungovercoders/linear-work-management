@@ -19,8 +19,19 @@ tasks:
       - python3 -m venv {{.VENV}}
       - "{{.PIP}} install -U pip"
       - "{{.PIP}} install -r requirements.txt"
+    sources:                    # installs again when the lock changes
+      - requirements.txt
     status:
       - test -x {{.MKDOCS}}
+
+  lock:
+    desc: Resolve requirements.in into the exact versions in requirements.txt, taking the newest that fit.
+    deps: [setup]
+    env:
+      CUSTOM_COMPILE_COMMAND: task lock
+    cmds:
+      - "{{.PIP}} install -q pip-tools"
+      - "{{.VENV}}/bin/pip-compile -q --upgrade --generate-hashes --strip-extras --no-emit-index-url --no-emit-trusted-host -o requirements.txt requirements.in"
 
   skills:index:
     desc: Regenerate docs/skills/index.md from skills/*/SKILL.md (single source).
@@ -37,10 +48,10 @@ tasks:
           d2 --theme=0 --pad=30 --font-regular=$fonts-Regular.ttf --font-italic=$fonts-Italic.ttf \
             --font-bold=$fonts-Bold.ttf --font-semibold=$fonts-SemiBold.ttf "$f" "${f%.d2}.svg"
         done
-      - "{{.PY}} scripts/check_diagrams.py"
+      - "{{.PY}} scripts/check_diagrams.py --record"
 
   diagrams:check:
-    desc: Verify every D2 source has a committed SVG (no d2 needed).
+    desc: Verify every diagram's committed SVG was made from its current source (no d2 needed).
     cmds:
       - "{{.PY}} scripts/check_diagrams.py"
 
@@ -93,21 +104,22 @@ tasks:
       - task: doctor:test
       - task: team:test
       - task: workspace:test
+      - task: scripts:test
       - task: lint:prose
       - "{{.MKDOCS}} build --strict"
 
   doctor:
-    desc: Audit the Linear workspace against the documented rules.
+    desc: Audit the Linear workspace against the documented rules (-- --counts leaves out names and links).
     cmds:
-      - "{{.PY}} scripts/linear_doctor.py"
+      - "{{.PY}} scripts/linear_doctor.py {{.CLI_ARGS}}"
 
   doctor:test:
-    desc: Exercise the doctor's per-issue checks without a Linear workspace.
+    desc: Exercise every one of the doctor's checks without a Linear workspace.
     cmds:
       - "{{.PY}} scripts/test_doctor.py"
 
   workspace:setup:
-    desc: 'Create the shared labels, project statuses and views the workspace is missing. Usage: task workspace:setup [-- --apply]'
+    desc: 'Create the shared labels, project statuses and views the workspace is missing, and rename any with an old name. Usage: task workspace:setup [-- --apply]'
     cmds:
       - "{{.PY}} scripts/linear_workspace.py setup {{.CLI_ARGS}}"
 
@@ -145,6 +157,22 @@ tasks:
     desc: Exercise the team script against an in-memory workspace.
     cmds:
       - "{{.PY}} scripts/test_team.py"
+
+  scripts:test:
+    desc: Exercise the Linear client, the skills sync, the deck, adopt, the generators and the checks. Needs no workspace.
+    cmds:
+      - "{{.PY}} scripts/test_scripts.py"
+
+  skills:eval:
+    desc: 'Ask Claude which skill each test request calls for, and how it handles the rules (-- --help). Uses the claude CLI.'
+    cmds:
+      - "{{.PY}} scripts/eval_skills.py {{.CLI_ARGS}}"
+
+  links:
+    desc: Check that the links out of the guide still work. Run monthly by the links workflow, and not part of ci.
+    deps: [setup]
+    cmds:
+      - "{{.PY}} scripts/check_links.py"
 
   lint:prose:
     desc: Flag AI-generated-text tells in the guide prose (see STYLE.md).

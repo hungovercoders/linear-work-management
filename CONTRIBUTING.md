@@ -19,12 +19,20 @@ Each page of the guide also ends with a link that raises an issue about that pag
    names every page and skill that still states the old value.
 2. Change the pages and skills. Follow [`STYLE.md`](STYLE.md).
 3. Run `task ci`. CI runs the same thing: the checks, the tests, the prose lint and the build.
-4. Add a line to `docs/changelog.md`, and move the version in `.claude-plugin/plugin.json` if
+4. If you changed a skill, run `task skills:eval` and commit the results table. It needs the
+   `claude` command and uses your own account.
+5. Add a line to `docs/changelog.md`, and move the version in `.claude-plugin/plugin.json` if
    the change alters a rule, a default or what a skill does.
-5. Open a draft pull request that closes the issue.
+6. Open a draft pull request that closes the issue.
 
 [`CLAUDE.md`](CLAUDE.md) lists every task and explains how the model file, the template team,
 the slides and the diagrams fit together.
+
+## Versions of the tools
+
+`requirements.txt` holds exact versions, so everyone builds with the same ones. To move them, run
+`task lock`, then `task ci`. Dependabot also opens a pull request each month for the Python
+packages and another for the GitHub actions. Merge one when its checks pass.
 
 ## Run your own copy
 

@@ -68,6 +68,13 @@ extra_css:
 plugins:
   - search
 
+# A broken link or heading anchor is a warning, and `task build` fails on warnings.
+validation:
+  omitted_files: info
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn
+
 # Fills in {{ linear }}, {{ repo }} and the other placeholders from docs/model.yml, and ends
 # each page with a link that raises an issue about it.
 hooks:

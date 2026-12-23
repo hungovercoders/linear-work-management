@@ -1,6 +1,6 @@
 ---
 name: linear-initiative
-description: Draft or refine a Linear initiative to the Ways of Working standard: a defined outcome with declared Key Results (measured or committed), a single named owner, and a target date set from Planned onward. Coaches the KR table and produces the initiative description ready to create in the happydevs workspace. Use when starting a new initiative or tidying an existing one.
+description: Draft or refine a Linear initiative to the Ways of Working standard: a defined outcome with declared Key Results (measured or committed), a single named owner, and a target date set from Planned onward. Coaches the KR table and produces the initiative description ready to create in Linear. Use when starting a new initiative or tidying an existing one.
 linear_skill: true
 ---
 
@@ -15,8 +15,7 @@ declared Key Results, a single named owner, and a target date from `Planned` onw
 
 > This skill coaches the initiative and hands back a description for the owner to paste into
 > a new initiative in Linear. The owner creates it, because an initiative and its Key Results
-> are a person's to decide. Once it exists, link its projects with `save_project`
-> (`addInitiatives`). Monthly updates are `linear-initiative-update`'s job.
+> are a person's to decide. Once it exists, link its projects to it. Monthly updates are `linear-initiative-update`'s job.
 
 Not for a team's quarterly objectives as a set. Use `linear-objectives` to choose them, then
 come here to write each one up.
@@ -53,7 +52,7 @@ Challenge each one:
 
 1. **Origin.** Ask whether this outcome comes from project work (one discovery project, or
    several). Three cases:
-   - Graduation (one project): read it (`get_project` + its issues) and ground the objective,
+   - Graduation (one project): read it and its issues and ground the objective,
      the *why* and the KR baselines in its findings.
    - Aggregation (several projects): read each; the initiative is the larger outcome their
      findings share. Ground the KRs across all of them, and note which project moves which KR.
@@ -78,8 +77,8 @@ Challenge each one:
    of scope · context) from [`template.md`](template.md) into the description. Hand the filled
    body to the user to create the initiative.
 8. Link the projects. Once the owner says the initiative exists, list the projects it grew
-   from and ask whether to link them. On yes, link each (`save_project` → `addInitiatives`).
-   Each continues as a delivery project under it, or closes once its discovery job is done.
+   from and ask whether to link them. On yes, link each one to
+   the initiative. Each continues as a delivery project under it, or closes once its discovery job is done.
 
 ## The initiative template
 

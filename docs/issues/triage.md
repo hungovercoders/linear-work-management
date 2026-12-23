@@ -106,8 +106,11 @@ The fix deadline is how soon the work is done, and Linear's SLA measures it.
 | `vulnerability`, `support` | 1 working day |
 | Everything else | 2 working days |
 
-Every team fixes vulnerabilities to the same deadline: 7 days for a critical one (set
-priority Urgent), 30 for High and 90 for Medium. A Low has none. Incidents and support requests have
+`task doctor` reports anything still in Triage past its time. It counts working days from when
+the issue arrived, reports an incident after an hour, and leaves out what you have snoozed.
+
+Every team fixes vulnerabilities to the same deadline: Urgent within 7 days, High within 30
+and Medium within 90. A Low has none. Incidents and support requests have
 whatever fix deadline your team has promised.
 
 Set a priority as you decide. It orders the work and can drive the deadline.
@@ -130,7 +133,8 @@ Set a priority as you decide. It orders the work and can drive the deadline.
     Linear's SLAs measure time to completion, so they cover the fix deadline. Add the rules
     under *Settings → Issues → SLAs*: one for each kind of BAU, filtered by its `bau/*` label
     and, for vulnerabilities, by priority. [Set up a team](../team-setup.md#service-levels) lists
-    them. Use business days for the durations.
+    them. Use business days for the durations, and [put them above
+    Linear's own rules](../team-setup.md#rule-order), or a Medium vulnerability loses its SLA.
 
     A few things to know. Only the first matching rule applies. Rules apply to new or updated
     issues, and never to older ones. An issue can't have both an SLA and a due date. Each issue
@@ -138,10 +142,11 @@ Set a priority as you decide. It orders the work and can drive the deadline.
     or failed when the issue closes.
 
     There's no SLA for "decide within a day", because nothing is completed at that point. That
-    one relies on the rota, and on showing time in status on the Triage state.
+    one relies on the rota, on showing time in status on the Triage state, and on the doctor.
 
-    If you'd rather not depend on rules, the `linear-triage` skill sets the issue's
-    `slaBreachesAt` date directly.
+    If you'd rather not depend on rules, the `linear-triage` skill sets the SLA on
+    the issue by hand. A rule that removes SLAs can still take it off when the issue is next
+    edited.
 
 ??? note "Why `defect` and `query`, when project work has `bug` and `analysis`?"
     Linear label names must be unique across the workspace. The `type/*` group already uses

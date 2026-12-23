@@ -8,6 +8,44 @@ doesn't move it.
 
 To propose the next change, [raise something](raise.md).
 
+## 0.4.0, December 2026 { #0-4-0 }
+
+From a review of the code behind the guide, and of what the scripts found in a real workspace.
+
+If your workspace still has a `flow/*` label group or views with older names, run
+`task workspace:setup`. It now renames them, where before it tried to create a second set.
+
+Changed in the guide
+
+- Put the `bau/*` SLA rules [above Linear's own](team-setup.md#rule-order). Linear's defaults
+  otherwise win, and take the SLA off a Medium vulnerability.
+- [Linear, as of now](linear-now.md) was checked against Linear's documentation, and says what an
+  agent can reach through Linear's MCP server.
+- [Dashboards](dashboards.md), [Flow](flow.md), [Updates](communications.md) and
+  [Integrations](integrations.md) say who they are for.
+
+Changed in the doctor
+
+- It reports an issue left in Triage past its decision time.
+- A description copied from our template and never filled in no longer passes rules 1 and 2.
+- It leaves finished initiatives and projects alone, and treats a duplicate issue as closed.
+- It reports a rule that removes SLAs and comes before one of ours.
+- It can run each Monday on GitHub, once a repository secret holds an API key.
+
+Changed in the skills
+
+- They say what to do in Linear without naming its tools, which Linear had renamed.
+- `linear-team-digest` and `linear-service-level-check` count items past their decision time.
+- `task linear:skills` finds a published skill by its id, in the team set by `linear.skills_team`.
+
+Changed for whoever maintains the guide
+
+- Every script reads all the pages of a list and tries again when Linear is busy.
+- `task ci` tests every script, checks links to headings, and fails when a diagram is out of date.
+- Tool versions are locked, and Dependabot proposes updates each month.
+- `task skills:eval` tests which skill Claude picks and whether it keeps to the rules.
+- `task adopt` takes `--same-workspace`, for a workspace that has only changed its address.
+
 ## 0.3.0, December 2026 { #0-3-0 }
 
 From a review of the whole guide by a person and by an agent, each new to it.

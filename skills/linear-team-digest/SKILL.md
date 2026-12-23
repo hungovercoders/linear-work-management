@@ -20,11 +20,12 @@ service levels that slipped, use `linear-service-level-check`. The digest only c
 
 ## What to gather
 
-- The current cycle (`list_cycles`, `list_issues` filtered to the team plus cycle): issues Done
+- The current cycle and its issues, for this team only: issues Done
   this week, In Progress or In Review, and anything stalled (no state change since last digest).
 - Triage activity: issues that arrived in Triage this week, how they were routed (accepted into a
   project, accepted as BAU, redirected, merged, declined), and what's still waiting, with the
-  oldest item's age (set against its decision time).
+  oldest item's age. Count those past their decision time, in working days: at once for an
+  incident, 1 day for a vulnerability or support request, 2 for the rest.
 - Queue ages: the oldest item in Planning, Todo and In Review, the
   [bottleneck evidence](https://hungovercoders.github.io/linear-work-management/flow/) the digest carries
   weekly. Backlog is the unmeasured pool and doesn't feature.

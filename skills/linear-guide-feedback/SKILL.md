@@ -45,7 +45,7 @@ so feedback arrives in its Triage like any other unplanned work.
 4. Fill in [`template.md`](template.md). Keep their words where you can. Don't strengthen the
    complaint or add reasons they didn't give.
 5. Show the draft. Ask whether to raise it, change it or drop it.
-6. On yes, create the issue in the Template team (`save_issue`), in Triage, with the label
+6. On yes, create the issue in the Template team, in Triage, with the label
    from step 2 and no project. Leave the priority for whoever is on duty. If a skill or script
    is damaging real work, say so in the issue's first line and suggest Urgent to the person.
 7. Give them the issue's link. Tell them the person on Triage duty decides what happens next,
