@@ -60,6 +60,10 @@ names the workspace outright.
 read the model: `mkdocs.yml`, the plugin files, the skills, the READMEs and the issue forms.
 `task adopt` rewrites those, and `task model:check` fails when one disagrees.
 
+`{{ products }}` lists the products under `labels.product`. Don't name one of our products
+anywhere but the worked example. `{{ own_labels }}` gives the table rows for `own_labels`, where
+an organisation adds label groups of its own. `model.load()` adds those to `labels`.
+
 The file also says who owns the guide and when Linear's own features were last checked
 (`guide`), and which statements are fixed, a default or an example (`standing`).
 `docs/linear-now.md` is the one page for detail that depends on Linear's plans and newest

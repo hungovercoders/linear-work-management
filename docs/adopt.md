@@ -26,11 +26,15 @@ changes.
 2. Clone your copy, then point it at your organisation, workspace and a team key:
 
     ```bash
-    task adopt -- --org acme --workspace acme --team PAY           # shows what would change
-    task adopt -- --org acme --workspace acme --team PAY --apply
+    task adopt -- --org acme --workspace acme --team PAY \
+      --owner "Platform team" --products payments,lending
     ```
 
-3. Check `guide.owner` in [`model.yml`](model.yml), and run `task build`.
+    That shows what would change. Add `--apply` to change it. `--owner` is who looks after
+    your guide, and `--products` is the product labels it shows.
+
+3. Run `task model:check`. It warns about any page that still uses one of our products, which
+   to begin with is [the worked example](examples.md). Then run `task build`.
 4. Switch on GitHub Pages for the repository, with GitHub Actions as the source, and push.
 5. Set up Linear: `task workspace:setup -- --apply`, then
    `task team:template -- --duty you@example.com --apply`. The
@@ -54,11 +58,15 @@ agrees, and the build runs the same check.
 `docs/model.yml`
 :   Your workspace, your labels, your SLAs and thresholds, and who owns your guide.
 
+Extra labels
+:   Groups that only you need go [under `own_labels`](teams.md#own-labels) in the same file, so they
+    stay clear of ours when you take a later version.
+
 The defaults
 :   Anything [What's fixed and what's yours](whats-fixed.md) calls a default or an example.
     Change it, and say why in a commit.
 
-`docs/examples.md` and the `product/*` labels
+`docs/examples.md`
 :   The worked example is ours. Replace it with one of yours.
 
 `README.md`

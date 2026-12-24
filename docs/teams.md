@@ -11,7 +11,7 @@ A few things have to mean the same everywhere, or cross-team views stop working:
 [update schedule](communications.md) and the [triage decision times](issues/triage.md#two-clocks).
 
 How your team runs day to day is up to you. You can add your own states and labels. You can't
-remove or rename a shared one.
+remove or rename a shared one. [Add your own labels](#own-labels) says where to put them.
 
 !!! example "For example"
     The `{{ workspace }}` team has a Review Requested state next to the shared ones, and that's fine.
@@ -27,10 +27,26 @@ Browse them in [Linear settings]({{ linear }}/settings/labels). Linear's docs ex
 | `type/*` | `action` · `feature` · `bug` · `analysis` · `spike` | Project issues |
 | `bau/*` | `incident` · `vulnerability` · `defect` · `query` · `compliance` · `support` · `toil` | BAU issues, one each |
 | `spend/*` | `capex` · `opex` | Projects |
-| `product/*` | `hungovercoders` · `dogadopt` · `woolwitch` · `cheeserater` · … | Projects and their issues, and BAU issues about a product |
+| `product/*` | {{ products }} | Projects and their issues, and BAU issues about a product |
+{{ own_labels }}
 
 An issue never has both a `type/*` and a `bau/*` label. The old Improvement label belongs to no
 group, so don't use it on new work.
+
+## Add your own labels { #own-labels }
+
+For one team
+:   Add a team label in Linear's settings. It needs no change here, and nothing checks it.
+
+For everyone
+:   Add a label group under `own_labels` in [`model.yml`](model.yml), such as `region` with
+    `emea` and `apac`. Say what it goes on, and whether it is for issues, projects or both. Then
+    run `task workspace:setup -- --apply`.
+
+A group in the file appears in the table above, and the doctor reports it if it goes missing from
+Linear. Nothing checks that people use it, because the [five rules](hard-rules.md) only look at
+the shared groups. Add one when you have a question it will answer, such as how much work each region
+gets. Every extra label is one more thing to fill in.
 
 ## Products { #products }
 

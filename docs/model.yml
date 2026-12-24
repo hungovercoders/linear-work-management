@@ -28,7 +28,20 @@ labels:
     values: [capex, opex]
   product:
     on: projects, copied to their issues, and a BAU issue that is about a product
-    values: open   # one per product; the list grows
+    values: open   # one per product; the list grows in Linear
+    # The ones the guide shows as {{ products }}. `task adopt -- --products a,b` sets them.
+    examples: [hungovercoders, dogadopt, woolwitch, cheeserater]
+
+# Label groups of your own, on top of the shared ones above. `task workspace:setup` creates
+# them, the doctor says if one goes missing, and States and labels lists them. Kept apart so
+# that taking a later version of this guide doesn't touch them. To add one, replace the {}:
+#
+#   own_labels:
+#     region:
+#       goes_on: Projects and their issues   # the "Goes on" column of the table
+#       applies_to: [issues, projects]      # Linear keeps the two lists apart; issues if left out
+#       values: [emea, apac]                # or `open`, for a list that grows in Linear
+own_labels: {}
 
 # Each kind of BAU: how fast it is decided in Triage, the Linear SLA that measures it,
 # and the issue template that makes sure it arrives labelled.
@@ -256,7 +269,7 @@ standing:
     - the quarterly rhythm
     - the doctor's thresholds
   example:
-    - the dogadopt chain
+    - the worked example
     - channel names
     - the eight things to look at
 

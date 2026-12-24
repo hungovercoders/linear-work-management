@@ -198,6 +198,12 @@ def t_adopt_there_and_back():
         assert there["linear"]["skills_team"] == "PAY" and there["linear"]["views"] == {}
         assert json.loads((root / "skills/.linear-skills.json").read_text()) == {}
         assert adopt.stale(there) == [] and "acme" in (root / "mkdocs.yml").read_text()
+        assert there["guide"]["owner"] == "acme" and model.products(there) == []
+        kept = {p: model.expand(p.read_text(encoding="utf-8"), there) for p in check_model.guide_pages()}
+        for name in model.products(m):                      # only the worked example still has one of ours
+            assert {p.name for p, text in kept.items() if f"`{name}`" in text or f"product/{name}" in text} <= {"examples.md"}, name
+        assert "docs/examples.md uses the label product/dogadopt" in " ".join(check_model.unknown_products(there))
+        assert [p for check in check_model.CHECKS for p in check(there)] == []      # a warning, so the copy still builds
         adopt.adopt(there, here["org"], here["workspace"], here["team"], here["name"], here["site"], write=True)
         changed = {p.relative_to(root).as_posix() for p in watched if p.read_text(encoding="utf-8") != before[p]}
         assert changed <= {"docs/model.yml", "skills/.linear-skills.json"}, changed      # the ids don't come back
@@ -211,7 +217,28 @@ def t_adopt_keeps_the_ids_of_the_same_workspace():
         there = model.load()
         assert there["linear"]["url"].endswith("/new-address") and there["linear"]["views"] == m["linear"]["views"]
         assert there["linear"]["skills_team"] == m["linear"]["skills_team"]
+        assert there["guide"]["owner"] == m["guide"]["owner"] and model.products(there) == model.products(m)
         assert (root / "skills/.linear-skills.json").read_text() == (ROOT / "skills/.linear-skills.json").read_text()
+
+
+def t_adopt_sets_the_owner_and_the_products():
+    with copy_of_the_repo():
+        args = ["--org", "acme", "--workspace", "acme", "--team", "PAY", "--owner", "Platform: the team",
+                "--products", "payments, Home loans", "--apply"]
+        assert quietly(adopt.main, args)[0] == 0
+        there = model.load()
+        assert there["guide"]["owner"] == "Platform: the team" and model.products(there) == ["payments", "Home loans"]
+        assert model.expand("{{ products }}", there) == "`payments` · `Home loans` · …"
+        assert quietly(adopt.main, args[:6] + ["--apply"])[0] == 0            # run again without them, they stay
+        assert model.load()["guide"] == there["guide"] and model.products(model.load()) == model.products(there)
+
+
+def t_a_product_from_another_copy_is_a_warning():
+    m = model.load()
+    assert check_model.unknown_products(m) == []                  # and a web address isn't a label
+    m["labels"]["product"]["values"] = ["payments"]
+    assert model.expand("{{ products }}", m) == "`payments`"
+    assert len(check_model.unknown_products(m)) == 1
 
 
 # ---- The model and its check ---------------------------------------------------------------

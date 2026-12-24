@@ -189,6 +189,15 @@ def t_taxonomy():
     assert not whole and len(found) == 1 and "still calls it `flow/`" in found[0][1], found
 
 
+def t_only_a_missing_bau_group_stops_rule_3():
+    every = [{"name": v, "parent": {"name": g}} for g, vs in doctor.EXPECTED_LABELS.items() for v in (vs or {"x"})]
+    rest = [lb for lb in every if lb["parent"]["name"] != "product"]
+    found, checkable = doctor.taxonomy_findings(rest)
+    assert checkable and [m for _, m in found] == ["label group `product/` is missing entirely"]
+    empty = {"name": "product", "isGroup": True, "parent": None}          # there, with no products yet
+    assert doctor.taxonomy_findings(rest + [empty]) == ([], True)
+
+
 def t_setup_and_guide():
     gap = linear_team.Gap("cycles", "cycles are off")
     label = linear_team.Gap("labels", "the label bau/toil is missing")
@@ -232,7 +241,7 @@ def t_the_whole_run():
     code, out = run(Workspace(issueLabels=every, initiatives=[initiative()], projects=[project()], issues=[issue(project=True)]))
     assert code == 0 and "Clean bill of health" in out, out
     code, out = run(Workspace(issueLabels=[], issues=[issue(), issue(state="Todo", updatedAt=ago(20))]))
-    assert code == 1 and "not checkable: the label taxonomy" in out and "languishing issues (1)" in out, out
+    assert code == 1 and "not checkable: the workspace has no `bau/*` labels" in out and "languishing issues (1)" in out, out
     assert "unclassified" not in out, out
     assert run(Workspace(down=True))[0] == 2
 

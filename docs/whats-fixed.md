@@ -21,7 +21,7 @@ The five rules
 :   [All five](hard-rules.md). If a rule and a shortcut disagree, the rule wins.
 
 The shared states and labels
-:   You can add your own. You can't rename or remove [a shared one](teams.md).
+:   You can [add your own](teams.md#own-labels). You can't rename or remove [a shared one](teams.md).
 
 One accountable person, never an agent
 :   Every initiative, project and issue answers to [a named person](agents.md).
@@ -68,8 +68,8 @@ To change a default for your team, change it and write down why. Settings the do
 
 ## Example
 
-The dogadopt chain
-:   The [worked example](examples.md) and the names on the cards.
+The worked example
+:   The [chain from initiative to issue](examples.md), with its product and the names on the cards.
 
 Channel names
 :   `#project-updates` and the others. What matters is one channel for each audience.

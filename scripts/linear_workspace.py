@@ -145,7 +145,7 @@ def workspace_gaps(issue_labels: list[dict], project_labels: list[dict], statuse
     check_spec(m)
     spec = m["workspace"]
     values = {g: ([] if s["values"] == "open" else list(s["values"])) for g, s in m["labels"].items()}
-    gaps = label_gaps(issue_labels, values, m, "issueLabel", "label")
+    gaps = label_gaps(issue_labels, {g: v for g, v in values.items() if model.on_issues(m["labels"][g])}, m, "issueLabel", "label")
     gaps += label_gaps(project_labels, {g: values[g] for g in spec["project_labels"]}, m, "projectLabel", "project label")
 
     have = {s["name"].lower(): s for s in statuses}

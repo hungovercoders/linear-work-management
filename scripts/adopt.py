@@ -10,6 +10,10 @@ This script rewrites those files and the model together, so a clone becomes its 
     task adopt -- --org acme --workspace acme --team PAY --apply   # change it
     task adopt:check                                               # do the files agree with the model?
 
+--owner says who looks after the guide, and is your organisation if you leave it out. --products
+lists the product labels to show in the guide. Without it a new workspace starts with none, so
+your copy never shows somebody else's products.
+
 If only the workspace's address changed, add --same-workspace. The shared views' ids and the
 published skills' ids are then kept, because they still point at the same things.
 
@@ -25,6 +29,8 @@ import json
 import pathlib
 import re
 import sys
+
+import yaml
 
 import model
 
@@ -94,14 +100,22 @@ def replace_all(text: str, old: dict, new: dict) -> str:
     return text
 
 
+def flow(value) -> str:
+    """A name or a list of names as YAML on one line, quoted only where it has to be."""
+    return yaml.safe_dump(value, default_flow_style=True, width=float("inf"), allow_unicode=True).removesuffix("\n...\n").strip()
+
+
 def adopt(m: dict, org: str, workspace: str, team: str, repo: str | None, site: str | None,
-          write: bool, was: dict | None = None, same_workspace: bool = False) -> list[str]:
+          write: bool, was: dict | None = None, same_workspace: bool = False,
+          owner: str | None = None, products: list[str] | None = None) -> list[str]:
     old = values(m)
     if was:                                                  # files merged in from another copy name its values
         old = values({"guide": {"repo": f"https://github.com/{was['org']}/{was.get('repo') or old['name']}",
                                 "site": f"https://{was['org']}.github.io/{was.get('repo') or old['name']}"},
                       "linear": {"url": f"https://linear.app/{was['workspace']}", "workspace": was["workspace"],
                                  "team": was["team"]}})
+    if owner is None:
+        owner = m["guide"]["owner"] if values(m)["org"] == org else org
     moved = values(m)["workspace"] != workspace and not same_workspace      # a different workspace, with other ids
     name = repo or values(m)["name"]
     new_model = {"guide": {**m["guide"], "repo": f"https://github.com/{org}/{name}",
@@ -123,16 +137,22 @@ def adopt(m: dict, org: str, workspace: str, team: str, repo: str | None, site: 
         changed.append(str(sync_map.relative_to(ROOT)))
         if write:
             sync_map.write_text("{}\n", encoding="utf-8")
-    # The model itself: change the five values in place, so its comments stay.
+    # The model itself: change the values in place, so its comments stay.
     text = model.MODEL_FILE.read_text(encoding="utf-8")
     after = text
-    for section, key, value in (("guide", "site", new["site"]), ("guide", "repo", new["repo"]),
+    for section, key, value in (("guide", "owner", flow(owner)), ("guide", "site", new["site"]), ("guide", "repo", new["repo"]),
                                 ("linear", "url", new["linear"]), ("linear", "workspace", workspace),
                                 ("linear", "team", team)):
         block = re.search(rf"^{section}:\n(?:[ #].*\n|\n)*", after, re.MULTILINE)
-        line = re.search(rf"^(  {key}: )(\S+)", block.group(0), re.MULTILINE)
+        line = re.search(rf"^(  {key}: )(\S.*?)(?=\s+#|$)", block.group(0), re.MULTILINE)
         start = block.start() + line.start(2)
         after = after[:start] + value + after[start + len(line.group(2)):]
+    if products is None and moved:
+        products = []
+    if products is not None:
+        after, found = re.subn(r"^(    examples: )\[.*\]", lambda x: x.group(1) + flow(products), after, count=1, flags=re.MULTILINE)
+        if not found:
+            raise ValueError("docs/model.yml has no labels.product.examples list to put the products in")
     if moved:                                               # another workspace has its own view ids and teams
         after = re.sub(r"^(  skills_team: )\S+", rf"\g<1>{team}", after, count=1, flags=re.MULTILINE)
         after = re.sub(r"^  views:\n(?:    .+\n)+", "  views: {}\n", after, count=1, flags=re.MULTILINE)
@@ -151,6 +171,8 @@ def main(argv=None) -> int:
     parser.add_argument("--team", help="a team key to use in example links, such as PAY")
     parser.add_argument("--repo", help="your repo's name, if you renamed it")
     parser.add_argument("--site", help="where the guide is published, if not GitHub Pages")
+    parser.add_argument("--owner", help="who looks after your copy of the guide; your organisation if left out")
+    parser.add_argument("--products", help="your product labels to show in the guide, separated by commas")
     parser.add_argument("--same-workspace", action="store_true",
                         help="the workspace is the same one at a new address, so keep the ids of its views and skills")
     parser.add_argument("--was-org", help="after merging from another copy: the organisation its files name")
@@ -174,7 +196,9 @@ def main(argv=None) -> int:
         if not (args.was_org and args.was_workspace and args.was_team):
             parser.error("give --was-org, --was-workspace and --was-team together")
         was = {"org": args.was_org, "workspace": args.was_workspace, "team": args.was_team.upper()}
-    changed = adopt(m, args.org, args.workspace, args.team.upper(), args.repo, args.site, args.apply, was, args.same_workspace)
+    products = None if args.products is None else [p.strip() for p in args.products.split(",") if p.strip()]
+    changed = adopt(m, args.org, args.workspace, args.team.upper(), args.repo, args.site, args.apply, was,
+                    args.same_workspace, args.owner, products)
     for rel in changed:
         print(f"  {'changed' if args.apply else 'would change'}  {rel}")
     if not changed:
@@ -182,8 +206,8 @@ def main(argv=None) -> int:
     elif args.apply and args.same_workspace:
         print("\nNext: run `task build`.")
     elif args.apply:
-        print("\nNext: add your shared views' ids under linear.views in docs/model.yml, check\n"
-              "guide.owner, then run `task build`.")
+        print("\nNext: add your shared views' ids under linear.views in docs/model.yml, then run\n"
+              "`task model:check`. It names any page that still shows another copy's product.")
     else:
         print("\nNothing was changed. Add --apply to do it.")
     return 0
