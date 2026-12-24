@@ -90,7 +90,8 @@ the work is accepted: you can still decline the issue and close the draft.
 
 ## The `bau/*` labels
 
-BAU work gets exactly one, and no `type/*` label.
+BAU work gets exactly one, and no `type/*` label. If the issue is about a product, add its
+[`product/*` label](../teams.md#products) too, so you can see which products cause the most work.
 
 `incident`
 :   Something is down or degraded and needs a response now.
@@ -134,7 +135,7 @@ whatever fix deadline your team has promised.
 Set a priority as you decide. It orders the work and can drive the deadline.
 
 !!! tip "When the same thing keeps arriving"
-    If one kind of BAU work comes back every cycle, propose a [project](../projects.md) for it
+    If one kind of BAU work comes back every cycle, or one product keeps causing it, propose a [project](../projects.md) for it
     in the usual way. There's no shortcut that turns it into one.
 
 ??? note "Turning Triage on"
@@ -172,8 +173,8 @@ Set a priority as you decide. It orders the work and can drive the deadline.
 
 ??? note "Writing up a BAU issue yourself"
     Most arrive without your help. When you do need to write one, the
-    [`linear-issue`](../skills/index.md) skill sets the single `bau/*` label and writes the
-    description. By hand, create it in the
+    [`linear-issue`](../skills/index.md) skill sets the single `bau/*` label, adds the product
+    if there is one, and writes the description. By hand, create it in the
     [team's view]({{ linear }}/team/{{ team }}/all) with one `bau/*` label and no
     project, using `template-bug` for a defect, `template-analysis` for a query and
     `template-action` for anything else.

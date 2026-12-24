@@ -39,7 +39,8 @@ team's channel, use `linear-team-digest`.
 3. For each service level that has slipped and has no issue yet, propose a BAU issue with its
    `bau/*` label and a priority. Create it only once the person agrees, because a priority is
    theirs to set.
-4. If the share of SLAs achieved has fallen for several weeks, or BAU is taking most of the
+4. If one `product/*` accounts for several of the breaches or risks, name it.
+5. If the share of SLAs achieved has fallen for several weeks, or BAU is taking most of the
    team's time, say so plainly. That is the evidence for making the cause an objective next
    quarter.
 

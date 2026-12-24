@@ -27,7 +27,7 @@ labels:
     on: projects
     values: [capex, opex]
   product:
-    on: projects, inherited by their issues
+    on: projects, copied to their issues, and a BAU issue that is about a product
     values: open   # one per product; the list grows
 
 # Each kind of BAU: how fast it is decided in Triage, the Linear SLA that measures it,
@@ -249,6 +249,7 @@ standing:
     - team size
     - parent issues with sub-issues
     - fix deadlines
+    - a product label on BAU issues
     - the quarterly rhythm
     - the doctor's thresholds
   example:

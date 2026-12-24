@@ -54,6 +54,9 @@ Fix deadlines
 :   The vulnerability deadlines are ours. Incident and support promises are
     [each team's to set](team-setup.md#service-levels).
 
+A product label on BAU issues
+:   Set when the issue is [about a product](teams.md#products).
+
 The quarterly rhythm
 :   [Objectives each quarter](team-rhythm.md#the-rhythm). A team new to this can start monthly.
 

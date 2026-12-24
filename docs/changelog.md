@@ -8,6 +8,16 @@ doesn't move it.
 
 To propose the next change, [raise something](raise.md).
 
+## 0.6.0, December 2026 { #0-6-0 }
+
+A BAU issue about a product now carries that product's label, so you can see which products
+cause the most unplanned work. Until now only projects and their issues had one.
+
+- [Products](teams.md#products) explains why Linear has no place for a product, and where to
+  write down a product's owner and purpose.
+- `linear-triage` proposes the product with the outcome, and `linear-issue` adds it to a BAU
+  issue. `linear-service-level-check` points out a product that keeps missing its SLAs.
+
 ## 0.5.0, December 2026 { #0-5-0 }
 
 We checked the guide against what Linear's agents can now do by themselves.

@@ -134,7 +134,7 @@ Native fields
 :   How a project is funded: `capex` or `opex`
 
 `product/*`
-:   Which product the work serves. Set on the project and inherited by its issues
+:   Which product the work is for. It goes on a project and its issues, and on a BAU issue about a product. [Products](teams.md#products)
 
 ## Keeping it honest
 
