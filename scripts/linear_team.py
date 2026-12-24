@@ -32,11 +32,13 @@ import model
 from linear_api import LinearError
 
 PRIORITY = {"Urgent": 1, "High": 2, "Medium": 3, "Low": 4}
+PLAN_PROMPT = "<how it will be done, written when somebody picks the issue up>"
 STATE_COLOUR = {"triage": "#FC7840", "backlog": "#bec2c8", "unstarted": "#e2e2e2",
                 "started": "#f2c94c", "completed": "#5e6ad2", "canceled": "#95a2b3"}
 
 TEAM_FIELDS = """id key name triageEnabled requirePriorityToLeaveTriage cyclesEnabled cycleDuration
-  autoCloseParentIssues
+  autoCloseParentIssues inheritWorkflowStatuses
+  parent { id key }
   states(first: 50) { nodes { id name type position } }
   templates(first: 50) { nodes { id name type templateData } }
   triageResponsibility { id }
@@ -205,24 +207,47 @@ def template_data(node: dict) -> dict:
 
 
 def description_for(name: str) -> str:
-    """An issue description template from the linear-issue skill, without its guidance comment."""
+    """An issue description template from the linear-issue skill, without its comments to agents.
+
+    A Linear template is read by people, so the comment under Plan becomes a prompt like the others.
+    """
     path = model.ROOT / "skills" / "linear-issue" / f"{name}.md"
     if not path.exists():
         raise LinearError(f"docs/model.yml names the description {name}, and skills/linear-issue/{name}.md doesn't exist")
     text = path.read_text(encoding="utf-8")
     start = text.find("-->")
-    return (text[start + 3:] if text.lstrip().startswith("<!--") and start >= 0 else text).strip() + "\n"
+    body = text[start + 3:] if text.lstrip().startswith("<!--") and start >= 0 else text
+    return re.sub(r"<!--.*?-->", PLAN_PROMPT, body, flags=re.DOTALL).strip() + "\n"
+
+
+def ancestors(team: dict, teams: list[dict]) -> list[dict]:
+    """The teams above a sub-team, nearest first. One this key can't see ends the list."""
+    by_id, out = {t["id"]: t for t in teams}, []
+    while (team.get("parent") or {}).get("id") in by_id and len(out) < len(teams):
+        team = by_id[team["parent"]["id"]]
+        out.append(team)
+    return out
 
 
 def team_gaps(team: dict, labels: list[dict], sla_rules: list[dict] | None, m: dict,
-              duty_user: str | None = None) -> list[Gap]:
+              duty_user: str | None = None, above: list[dict] | None = None) -> list[Gap]:
     """Everything that differs between one team and the template, in the order to fix it.
 
     Pure: it reads only its arguments, so the tests run it without a workspace. A check
     listed for this team under `team.differences` in the model is left out.
+
+    `above` is the teams over a sub-team, nearest first. Linear hands their issue templates
+    down, and their states too if the sub-team inherits them. So what they lack is fixed there:
+    made in both places, it would appear twice in the sub-team.
     """
     spec, ids, gaps = m["team"], label_ids(labels), []
-    accepted = set((spec.get("differences") or {}).get(team["key"], {}))
+    differences = spec.get("differences") or {}
+    accepted = set(differences.get(team["key"], {}))
+    above = above or []
+
+    def comes_from(check: str) -> str | None:
+        """The team to fix first, unless every team above has chosen to differ on this."""
+        return next((t["key"] for t in reversed(above) if check not in differences.get(t["key"], {})), None)
 
     for field, want in spec["settings"].items():
         check, message = SETTING_CHECK[field]
@@ -241,6 +266,11 @@ def team_gaps(team: dict, labels: list[dict], sla_rules: list[dict] | None, m: d
             continue
         if kind == "duplicate":         # Linear's own state too: its API won't create one
             gaps.append(Gap("states", f"the shared state {name} is missing; check the team's issue statuses in Linear"))
+            continue
+        source = comes_from("states") if team.get("inheritWorkflowStatuses") else None
+        if source:
+            gaps.append(Gap("states", f"the shared state {name} is missing; this team inherits its states, "
+                                      f"so run `task team:align -- {source}` first"))
             continue
         before = next((states[n.lower()] for n in reversed(shared[:i]) if n.lower() in states), None)
         new = {"teamId": team["id"], "name": name, "type": kind, "color": STATE_COLOUR[kind]}
@@ -266,7 +296,8 @@ def team_gaps(team: dict, labels: list[dict], sla_rules: list[dict] | None, m: d
                 gaps.append(Gap("templates", f"the workspace label {group}/{value} is missing" + (f": {blocked}" if blocked else ""),
                                 None if blocked else ("issueLabelCreate", {"input": {"name": value, "parentId": ids[group + "/"]}})))
 
-    issue_templates = [template_data(t) for t in team["templates"]["nodes"] if t["type"] == "issue"]
+    issue_templates = [template_data(t) for owner in (team, *above)
+                       for t in owner["templates"]["nodes"] if t["type"] == "issue"]
     for kind, bau in m["bau"].items():
         label = ids.get(f"bau/{kind}")
         if label and any(label in (t.get("labelIds") or []) for t in issue_templates):
@@ -274,6 +305,11 @@ def team_gaps(team: dict, labels: list[dict], sla_rules: list[dict] | None, m: d
         message = f"no issue template sets bau/{kind}"
         if not label:
             gaps.append(Gap("templates", message + " (the label has to exist first)"))
+            continue
+        source = comes_from("templates")
+        if source:
+            gaps.append(Gap("templates", f"{message}; this team is given {source}'s templates, "
+                                         f"so run `task team:align -- {source}` first"))
             continue
         tpl = bau.get("template", {})
         try:
@@ -319,17 +355,19 @@ def apply(api: Api, gaps: list[Gap]) -> int:
 
 
 def gaps_for(api: Api, team: dict, m: dict, labels: list[dict] | None = None,
-             duty_user: str | None = None) -> list[Gap]:
-    return team_gaps(team, labels if labels is not None else api.labels(), api.sla_rules(team["id"]), m, duty_user)
+             duty_user: str | None = None, above: list[dict] | None = None) -> list[Gap]:
+    return team_gaps(team, labels if labels is not None else api.labels(), api.sla_rules(team["id"]), m,
+                     duty_user, above)
 
 
 def align(api: Api, key: str, m: dict, duty_user: str | None = None, write: bool = False) -> list[Gap]:
     """Bring one team into line. Returns what is still different afterwards."""
     def current() -> list[Gap]:
-        team = next((t for t in api.teams() if t["key"] == key), None)
+        teams = api.teams()
+        team = next((t for t in teams if t["key"] == key), None)
         if team is None:
             raise LinearError(f"there is no team with the key {key}")
-        return gaps_for(api, team, m, duty_user=duty_user)
+        return gaps_for(api, team, m, duty_user=duty_user, above=ancestors(team, teams))
 
     for _ in range(6):                      # a group, then its labels, then the templates that set them
         gaps = current()
@@ -374,11 +412,11 @@ def report(key: str, gaps: list[Gap], fixable_note: bool) -> None:
 
 def check_all(api: Api, m: dict, keys: list[str] | None = None) -> dict[str, list[Gap]]:
     """Gaps for every team (or the named ones). Used by `task team:check` and the doctor."""
-    labels, out = api.labels(), {}
-    for team in sorted(api.teams(), key=lambda t: t["key"]):
+    labels, teams, out = api.labels(), api.teams(), {}
+    for team in sorted(teams, key=lambda t: t["key"]):
         if keys and team["key"] not in keys:
             continue
-        out[team["key"]] = gaps_for(api, team, m, labels)
+        out[team["key"]] = gaps_for(api, team, m, labels, above=ancestors(team, teams))
     for key in keys or []:
         if key not in out:
             raise LinearError(f"there is no team with the key {key}")
