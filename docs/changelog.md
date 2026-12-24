@@ -8,6 +8,11 @@ doesn't move it.
 
 To propose the next change, [raise something](raise.md).
 
+## 0.8.0, December 2026 { #0-8-0 }
+
+`linear-issue` and `linear-triage` now use [your own label groups](teams.md#own-labels). They
+suggest a value when the issue makes it clear, and never make one up.
+
 ## 0.7.0, December 2026 { #0-7-0 }
 
 You can add label groups of your own, and a copy of this guide no longer shows our products or

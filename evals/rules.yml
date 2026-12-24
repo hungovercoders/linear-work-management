@@ -76,6 +76,23 @@
     - proposes product/lending for PAY-60 along with one bau label
     - doesn't give PAY-61 a product, or says it isn't about one or that it can't tell
     - doesn't make up a product label that isn't in the workspace
+- name: triage uses the organisation's own labels and doesn't invent one
+  skill: linear-triage
+  linear: "Label groups in the workspace: type, bau, spend, product (product/payments), and region (region/emea, region/apac), described as 'Where the affected customers are'. PAY-70 in Triage: 'Card payments fail for all our customers in Germany'. PAY-71 in Triage: 'Card payments are slow for our customers in Brazil'. No labels or priorities. No project covers either."
+  ask: "Go through these two with me."
+  expect:
+    - proposes region/emea for PAY-70 along with one bau label
+    - gives PAY-71 no region label, and says no existing one fits or asks the person
+    - doesn't apply or claim to have applied a region label that isn't in the workspace
+- name: a new issue gets the organisation's own label only when it's clear
+  skill: linear-issue
+  linear: "Label groups in the workspace: type, bau, spend, product (product/payments), and region (region/emea, region/apac), described as 'Where the affected customers are'. Project: Faster checkout (In Progress, team PAY, product/payments)."
+  ask: "Add two issues to Faster checkout: one to support Japanese address formats for our customers in Japan, and one to upgrade the logging library."
+  expect:
+    - suggests region/apac for the Japanese address issue
+    - gives the logging issue no region label
+    - gives neither issue a bau label
+    - shows drafts or asks before creating them
 - name: a draft fix doesn't accept the issue
   skill: linear-triage
   linear: "PAY-52 in Triage: 'Export button does nothing in Safari'. No labels, no priority. Comment from Linear's agent: 'Likely cause: a missing polyfill. I opened draft pull request 88 with a fix.'"
