@@ -24,9 +24,14 @@ without `--apply` first, and it lists what it would create.
 task workspace:setup -- --apply
 ```
 
-It never touches the filter of a view that exists. If a view or label group still has an old
-name that [`model.yml`](model.yml) knows, it renames it, and the labels stay on their issues. `task workspace:check` says what is still missing, and
-`model.yml` lists each view with its filter under `workspace`.
+If a view or label group still has an old name that [`model.yml`](model.yml) knows, the command
+renames it, and the labels stay on their issues. Linear's filters look for a label group by its
+name, so the command puts the new name into the filters of the guide's own views. It changes
+nothing else in a filter. It lists any other shared view that still looks for the old name, for
+you to edit.
+
+`task workspace:check` says what is still missing, and `model.yml` lists each view with its
+filter under `workspace`.
 
 #### Workflow states: [States and labels](teams.md#the-shared-state-sets)
 

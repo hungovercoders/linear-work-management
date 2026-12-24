@@ -122,6 +122,9 @@ linear:
     Violated dependencies: 4c475feb-953d-466e-af97-9dcc29bc2cfc
     SLA health: c51ef229-df32-4d64-970e-335c369c81ac
     Delivery ranking: 4f97a6df-2be4-4e8a-b143-181cd18f7585
+    Waiting in Planning: 59dde6b8-6c30-4c20-a873-b4a3a3354d5f
+    Waiting in Todo: 636ee2f3-7bf8-4d12-99b1-8f543cc23fa2
+    Waiting in Review: a986e077-2140-4bd9-83ad-ac1f065f5368
 
 # What the whole workspace shares. `task workspace:setup` creates what is missing, and the
 # doctor reports it. The label groups above are part of it. See docs/setup.md.
@@ -139,7 +142,7 @@ workspace:
     Completed: completed
     Canceled: canceled
   # Shared views. `lists` is what the view lists, and `filter` is Linear's own filter for it.
-  # A view that already exists under the same name is left as it is.
+  # A view that already exists keeps its filter, except that a label group's old name is updated.
   views:
     - name: Unclassified issues
       lists: issues
