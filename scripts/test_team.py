@@ -35,6 +35,7 @@ class FakeLinear(lt.Api):
         team = {"id": self._id(), "key": key, "name": name, "triageEnabled": False,
                 "requirePriorityToLeaveTriage": False, "cyclesEnabled": False, "cycleDuration": 2,
                 "autoCloseParentIssues": False, "triageResponsibility": None,
+                "inheritWorkflowStatuses": False, "parent": None,
                 "states": {"nodes": []}, "templates": {"nodes": []}, "members": {"nodes": [{"id": "me"}]}}
         for i, (name_, kind) in enumerate([("Backlog", "backlog"), ("Todo", "unstarted"), ("In Progress", "started"),
                                            ("Done", "completed"), ("Canceled", "canceled"), ("Duplicate", "duplicate")]):
@@ -182,7 +183,46 @@ def t_templates_set_label_and_priority():
     assert by_name["Incident"]["labelIds"] == [ids["bau/incident"]] and by_name["Incident"]["priority"] == 1
     assert "priority" not in by_name["Vulnerability"]
     assert by_name["Defect"]["description"].startswith("## What's broken?")
-    assert "<!--" not in by_name["Incident"]["description"].split("## Plan")[0]
+    assert "<!--" not in by_name["Incident"]["description"]
+    assert by_name["Incident"]["description"].endswith(f"## Plan\n{lt.PLAN_PROMPT}\n")
+
+
+def sub_team(inherits_states=True):
+    """A parent that isn't set up yet, and a sub-team under it."""
+    api = FakeLinear()
+    top = api.new_team("TOP")
+    api.new_team("SUB", inheritWorkflowStatuses=inherits_states, parent={"id": top["id"], "key": "TOP"})
+    return api, top, api.team_list[1]
+
+
+def t_a_sub_team_waits_for_its_parent():
+    api, top, sub = sub_team()
+    _, out = run(api, "align", "SUB", "--apply")
+    assert not sub["templates"]["nodes"] and "Planning" not in [s["name"] for s in sub["states"]["nodes"]], out
+    assert "task team:align -- TOP" in out, out
+    run(api, "align", "TOP", "--apply")
+    assert len(top["templates"]["nodes"]) == len(M["bau"])
+    assert "templates" not in checks(api, "SUB"), "the parent's templates count for the sub-team"
+
+
+def t_a_sub_team_with_its_own_states_gets_them():
+    api, _, sub = sub_team(inherits_states=False)
+    run(api, "align", "SUB", "--apply")
+    assert "Planning" in [s["name"] for s in sub["states"]["nodes"]]
+
+
+def t_a_parent_that_chose_to_differ_does_not_hold_up_its_sub_team():
+    api, top, sub = sub_team()
+    run(api, "new", "--name", "Payments", "--key", "PAY", "--apply")      # makes the labels
+    m = {**M, "team": {**M["team"], "differences": {"TOP": {"templates": "none", "states": "its own"}}}}
+    gaps = lt.team_gaps(sub, api.label_list, [], m, above=[top])
+    wanted = [g for g in gaps if g.check in ("templates", "states") and "Triage" not in g.message]
+    assert wanted and all(g.action for g in wanted), wanted
+
+
+def t_ancestors_stop_at_a_team_the_key_cannot_see():
+    a, b = {"id": "a", "parent": {"id": "hidden"}}, {"id": "b", "parent": {"id": "a"}}
+    assert lt.ancestors(b, [a, b]) == [a] and lt.ancestors(a, [a, b]) == []
 
 
 def t_second_run_changes_nothing():

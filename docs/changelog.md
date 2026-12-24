@@ -8,6 +8,15 @@ doesn't move it.
 
 To propose the next change, [raise something](raise.md).
 
+## 0.8.1, December 2026 { #0-8-1 }
+
+`task team:align` no longer adds issue templates to a [sub-team](team-setup.md) that gets them
+from its parent, which could leave the sub-team with two of each. It asks you to align the parent
+first. The same goes for states the sub-team inherits.
+
+The Plan section of each issue template now has a prompt for people, in place of a note meant
+for agents.
+
 ## 0.8.0, December 2026 { #0-8-0 }
 
 `linear-issue` and `linear-triage` now use [your own label groups](teams.md#own-labels). They

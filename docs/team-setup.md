@@ -74,6 +74,10 @@ The command leaves the rest to you, and lists it when it finishes:
 For a team that already exists, `task team:align -- PAY --apply` makes the same changes and
 leaves everything else alone.
 
+Set up a parent team before its [sub-teams](how-teams-work.md). Linear hands a parent's issue
+templates down, and its states if the sub-team inherits them. Asked to align a sub-team first,
+the command leaves those out and names the parent to align.
+
 ### The template team { #the-template-team }
 
 A team called Template team (`TPL`) holds the recommended settings, and new teams copy it. It
