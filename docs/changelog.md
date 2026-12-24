@@ -8,6 +8,17 @@ doesn't move it.
 
 To propose the next change, [raise something](raise.md).
 
+## 0.7.0, December 2026 { #0-7-0 }
+
+You can add label groups of your own, and a copy of this guide no longer shows our products or
+our owner's name.
+
+- [Your own label groups](teams.md#own-labels) go under `own_labels` in `model.yml`. The setup
+  command creates them, the doctor checks they exist, and States and labels lists them.
+- [`task adopt`](adopt.md#make-it-yours) takes `--owner` and `--products`. Without them, a new
+  copy names your organisation as the owner and lists no products.
+- `task model:check` warns about a page that uses a product label you don't have.
+
 ## 0.6.1, December 2026 { #0-6-1 }
 
 `task workspace:setup` renamed the `flow/*` label group to `bau/*` but left the views looking

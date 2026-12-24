@@ -190,11 +190,13 @@ def has_kr_delta(description: str | None) -> bool:
 # ---- The checks ------------------------------------------------------------------------
 
 def taxonomy_findings(labels: list[dict]) -> tuple[list[Finding], bool]:
-    """Missing label groups and values, and whether every group is there at all."""
+    """Missing label groups and values, and whether bau/* is there, which rule 3 can't be checked without."""
     groups: dict[str, set[str]] = {}
     for lb in labels:
         if lb["parent"]:
             groups.setdefault(lb["parent"]["name"], set()).add(lb["name"])
+        elif lb.get("isGroup"):                         # one with no values yet, such as product/ in a new workspace
+            groups.setdefault(lb["name"], set())
     out = []
     for group, expected in EXPECTED_LABELS.items():
         was = MODEL["labels"][group].get("was")
@@ -204,7 +206,7 @@ def taxonomy_findings(labels: list[dict]) -> tuple[list[Finding], bool]:
         else:
             out += [("taxonomy", f"label `{group}/{missing}` is missing")
                     for missing in sorted((expected or set()) - groups[group])]
-    return out, all(g in groups for g in EXPECTED_LABELS)
+    return out, bool(groups.get("bau"))
 
 
 def is_stale(item: dict, limit: int) -> bool:
@@ -347,8 +349,8 @@ def examine(api: linear_api.Client) -> list[Finding]:
     for project in api.pages(Q_PROJECTS, "projects"):
         out += project_findings(project)
     if not classified:
-        out.append((RULE_3, "not checkable: the label taxonomy is absent (see `taxonomy` findings) — "
-                            "rule 3 is unsatisfiable until the groups exist"))
+        out.append((RULE_3, "not checkable: the workspace has no `bau/*` labels (see `taxonomy` findings), "
+                            "so no issue outside a project can meet rule 3"))
     for issue in api.pages(Q_ISSUES, "issues"):
         out += wait_findings(issue)                     # runs even before the labels exist
         if classified:

@@ -236,9 +236,23 @@ def overdue(m: dict, today: datetime.date) -> list[str]:
     return out
 
 
+def unknown_products(m: dict) -> list[str]:
+    """Pages that use a product label the model doesn't list, such as one from the copy this came from.
+
+    A warning, so that a new copy can publish before it has written a worked example of its own.
+    """
+    known, out = {p.lower() for p in model.products(m)}, []
+    for path in guide_pages() + skill_files():
+        used = set(re.findall(r"(?<![\w/.-])product/([A-Za-z0-9][\w-]*)", path.read_text(encoding="utf-8")))
+        out += [f"{path.relative_to(ROOT)} uses the label product/{p}, which isn't one of your products. Replace the "
+                "example with one of yours, or add the product under labels.product in docs/model.yml."
+                for p in sorted(used) if p.lower() not in known]
+    return out
+
+
 def main() -> int:
     m = model.load()
-    for warning in overdue(m, datetime.date.today()):
+    for warning in overdue(m, datetime.date.today()) + unknown_products(m):
         print(f"Warning: {warning}\n")
     problems = [f"{p}  [{check.__name__}]" for check in CHECKS for p in check(m)]
     if problems:

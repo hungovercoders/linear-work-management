@@ -6,7 +6,10 @@
 import contextlib
 import io
 import itertools
+import re
 import sys
+
+import yaml
 
 import linear_team as lt
 import linear_workspace as lw
@@ -320,6 +323,48 @@ def t_label_names_match_whatever_their_case():
         left, refused = lw.setup(api, m)
     assert not left and not refused, [g.message for g in left]
     assert [c for c in api.calls if c[1] == "Payments"] == [("issueLabelCreate", "Payments"), ("projectLabelCreate", "Payments")]
+
+
+def with_own(**own):
+    m = model.load()
+    m["own_labels"] = own
+    return model.with_own_labels(m)
+
+
+def t_your_own_label_groups_are_created():
+    m = with_own(region={"goes_on": "projects and their issues", "applies_to": ["issues", "projects"], "values": ["emea", "apac"]},
+                 funding={"goes_on": "projects", "applies_to": ["projects"], "values": "open"},
+                 channel={"goes_on": "BAU issues", "values": ["email"]})
+    api = FakeLinear()
+    with contextlib.redirect_stdout(io.StringIO()):
+        left, refused = lw.setup(api, m)
+    assert not left and not refused, [g.message for g in left]
+    issue, project = set(lt.label_ids(api.issue)), set(lt.label_ids(api.project))
+    assert {"region/emea", "region/apac", "channel/email"} <= issue and "funding/" not in issue
+    assert {"region/emea", "region/apac", "funding/"} <= project and "channel/" not in project
+    assert "| `region/*` | `emea` · `apac` | projects and their issues |" in model.expand("{{ own_labels }}", m)
+
+
+def t_a_bad_label_group_of_your_own_is_a_plain_message():
+    for own, expect in [({"BAU": {"goes_on": "x", "values": ["a"]}}, "has the name of a group"),
+                        ({"region": {"goes_on": "x", "values": []}}, "needs values"),
+                        ({"region": {"values": ["a"]}}, "needs goes_on"),
+                        ({"region": {"goes_on": "x", "values": ["a"], "applies_to": ["cycles"]}}, "can only list")]:
+        try:
+            with_own(**own)
+        except ValueError as err:
+            assert expect in str(err), err
+            continue
+        raise AssertionError(f"no error for {own}")
+
+
+def t_the_example_in_the_model_file_works():
+    text = model.MODEL_FILE.read_text(encoding="utf-8")
+    example = re.search(r"^#   own_labels:\n(?:#    .+\n)+", text, re.MULTILINE).group(0)
+    own = yaml.safe_load(re.sub(r"^#   ", "", example, flags=re.MULTILINE))["own_labels"]
+    m = with_own(**own)
+    assert "| `region/*` | `emea` · `apac` | Projects and their issues |" in model.expand("{{ own_labels }}", m)
+    assert "region" in m["workspace"]["project_labels"]
 
 
 def t_a_refusal_with_brackets_in_its_name_is_listed_once():
