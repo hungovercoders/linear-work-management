@@ -29,7 +29,7 @@ and create the issue. It creates the issue only once the person has seen the dra
 - A `type/*` for project issues, where `action` is the default (any work that needs doing) and
   `feature`, `bug`, `analysis` (a data question or report) or `spike` when it's specifically that.
 - A priority, Urgent → Low, so it orders against the others.
-- `product/*` inherited from the project, unchanged.
+- `product/*` copied from the project, unchanged. A BAU issue gets one if it's about a product.
 - A body that reads as a prompt: the problem and what "done" means, enough to act on. The plan
   for *how* is added at pickup, not now.
 
@@ -85,6 +85,8 @@ a project issue or a BAU issue. One or the other, never both.
   reported from outside, and `bau/query` an ad-hoc data question or report from outside a
   project: the BAU counterparts of `type/bug` and `type/analysis`, named differently because
   Linear label names are unique across groups.
+- If it's about a product, add that `product/*` label from the values the workspace already has.
+  If it isn't, or you can't tell, leave it off and say so.
 - Write the body from the template that matches the kind where one exists:
   [`template-bug.md`](template-bug.md) for `bau/defect`, [`template-analysis.md`](template-analysis.md)
   for `bau/query`, otherwise the general [`template-action.md`](template-action.md). Triage decides
@@ -96,7 +98,7 @@ a project issue or a BAU issue. One or the other, never both.
 3. Propose the native fields. They go on the issue itself, never in the description: the
 **team** (an issue belongs to exactly one, even when its project spans several), the
 **status** (Backlog for a project issue, Triage for a BAU issue), the project *or* `bau/*`
-classification, the `type/*` (project issues) and the inherited `product/*`. Suggest a
+classification, the `type/*` (project issues) and the `product/*`. Suggest a
 **priority** (Urgent → Low). Leave a project issue unassigned unless the person names
 someone, and leave a BAU issue's priority to whoever is on Triage duty unless it is urgent.
 

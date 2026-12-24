@@ -241,3 +241,6 @@
 
 /* The line at the foot of every page that raises an issue about it. */
 .md-typeset .lwm-raise { margin-top: 3rem; padding-top: .9rem; border-top: 1px solid var(--md-default-fg-color--lightest); font-size: .72rem; color: var(--md-default-fg-color--light); }
+
+/* A label name such as `product` stays on one line in a table. */
+.md-typeset table:not([class]) td:first-child code { white-space: nowrap; }

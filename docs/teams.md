@@ -27,10 +27,38 @@ Browse them in [Linear settings]({{ linear }}/settings/labels). Linear's docs ex
 | `type/*` | `action` · `feature` · `bug` · `analysis` · `spike` | Project issues |
 | `bau/*` | `incident` · `vulnerability` · `defect` · `query` · `compliance` · `support` · `toil` | BAU issues, one each |
 | `spend/*` | `capex` · `opex` | Projects |
-| `product/*` | `hungovercoders` · `dogadopt` · `woolwitch` · `cheeserater` · … | Projects, and their issues inherit it |
+| `product/*` | `hungovercoders` · `dogadopt` · `woolwitch` · `cheeserater` · … | Projects and their issues, and BAU issues about a product |
 
 An issue never has both a `type/*` and a `bau/*` label. The old Improvement label belongs to no
 group, so don't use it on new work.
+
+## Products { #products }
+
+Linear has no place for a product. It tracks work, and work finishes, while a product carries on
+for years. So we show which product work is for with a `product/*` label.
+
+A project
+:   Has one from `Planned` onwards. Its issues get the same label.
+
+A BAU issue
+:   Has one when it's about a product, set in [Triage](issues/triage.md).
+    Some aren't, such as a compliance request about the whole company, and they go without.
+
+Give an issue one product. If the work covers two, split it. If it can't be split, use the
+product it mainly serves. Add a value only for a real product, because a list full of features
+and components stops being useful.
+
+A label can't say who owns the product or what it's for. Write that in one
+[Linear document](issues/index.md#documents) for each product: its owner, its purpose, its
+service levels and its links. Keep it on the home page of the team that looks after it.
+
+Don't keep a project or an initiative open to stand for a product. Both need an end date
+([rule 5](hard-rules.md)), and a product hasn't got one.
+
+??? note "See everything for one product"
+    Make an issue view filtered to the product's label. It shows planned and unplanned work
+    together, and grouping it by label shows what kind of BAU keeps coming back. Linear keeps
+    project labels apart from issue labels, so the product's projects need a view of their own.
 
 ## States { #the-shared-state-sets }
 

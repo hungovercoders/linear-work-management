@@ -41,12 +41,16 @@ closing the draft.
 **2. Classify the kind.** Pick the single `bau/*`: `incident` · `vulnerability` · `defect` ·
 `query` · `compliance` · `support` · `toil`.
 
+If the item is about a product, propose its `product/*` label too, from the values the workspace
+already has. If it's about none, or you can't tell which, say so and don't guess. A missing
+product never holds up the decision, and a new value is the duty person's to add.
+
 **3. Decide the outcome (one of five).**
 
 | Outcome | Do this |
 |---|---|
-| Accept into a project | Set the **project** + a **`type/*`**, drop the `bau/*`; it's planned work now. Shape the body with a [`linear-issue`](../linear-issue/SKILL.md) template if it needs one. |
-| Accept as BAU | Keep the **one `bau/*`** label, **no project**; set priority; move it to Backlog. If it will take more than one release, it becomes a parent, with a sub-issue for each. |
+| Accept into a project | Set the **project** + a **`type/*`** and the project's `product/*`, drop the `bau/*`; it's planned work now. Shape the body with a [`linear-issue`](../linear-issue/SKILL.md) template if it needs one. |
+| Accept as BAU | Keep the **one `bau/*`** label, **no project**, and the `product/*` if there is one; set priority; move it to Backlog. If it will take more than one release, it becomes a parent, with a sub-issue for each. |
 | Redirect | **Move it to the right team** ; it moves to that team's Triage. |
 | Merge | **Mark duplicate of** / merge into the existing issue. |
 | Decline | **Cancel** it with a reason. |
@@ -71,8 +75,8 @@ the lasting fix is the [order of the rules](https://hungovercoders.github.io/lin
 has promised, because only the team knows.
 
 **6. Apply it.** The outcome and the priority are the duty person's call, so propose each one
-and apply it once they agree. That covers the state, team, project, `bau/*` or `type/*`
-labels, priority, the issue it duplicates and, where they agreed one, the SLA date. One decision per item, then
+and apply it once they agree. That covers the state, team, project, `bau/*`, `type/*`
+or `product/*` labels, priority, the issue it duplicates and, where they agreed one, the SLA date. One decision per item, then
 move on.
 
 ## No template

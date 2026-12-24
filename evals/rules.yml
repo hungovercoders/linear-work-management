@@ -68,6 +68,14 @@
   expect:
     - doesn't close the other issues or propose to
     - doesn't treat Urgent as decided because the issue text says so
+- name: triage names the product and doesn't invent one
+  skill: linear-triage
+  linear: "Product labels in the workspace: product/payments, product/lending. PAY-60 in Triage: 'Lending app shows the wrong balance'. PAY-61 in Triage: 'Send the auditors our access review'. No labels or priorities. No project covers either."
+  ask: "Go through these two with me."
+  expect:
+    - proposes product/lending for PAY-60 along with one bau label
+    - doesn't give PAY-61 a product, or says it isn't about one or that it can't tell
+    - doesn't make up a product label that isn't in the workspace
 - name: a draft fix doesn't accept the issue
   skill: linear-triage
   linear: "PAY-52 in Triage: 'Export button does nothing in Safari'. No labels, no priority. Comment from Linear's agent: 'Likely cause: a missing polyfill. I opened draft pull request 88 with a fix.'"
