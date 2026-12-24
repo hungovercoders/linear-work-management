@@ -39,8 +39,15 @@ class FakeLinear(lw.Api):
         i = v["input"]
         if name.endswith("Update"):
             store = {"issueLabelUpdate": self.issue, "projectLabelUpdate": self.project, "customViewUpdate": self.view_list}[name]
-            assert set(i) == {"name"}, f"a rename should change nothing else: {i}"
+            assert len(i) == 1, f"an update should change one thing: {i}"
             thing = next(t for t in store if t["id"] == v["id"])
+            if "name" not in i:
+                assert name == "customViewUpdate" and set(i) <= set(lw.FILTER_FIELD.values()), i
+                thing.update(i)
+                self.calls.append((name, thing["name"]))
+                return {"success": True}
+            if i["name"] in self.refuse.get(name, ()):
+                raise lt.LinearError(f"{i['name']} isn't allowed")
             for child in store:                                  # a label names its group
                 if name != "customViewUpdate" and child.get("parent") and child["parent"]["name"] == thing["name"]:
                     child["parent"] = {"name": i["name"]}
@@ -62,7 +69,8 @@ class FakeLinear(lw.Api):
             self.statuses.append({"id": new_id, "name": i["name"], "type": i["type"], "position": i["position"]})
         elif name == "customViewCreate":
             assert i["shared"] is True and len([k for k in i if k.endswith("ilterData")]) == 1, i
-            self.view_list.append({"id": new_id, "name": i["name"], "shared": True, "team": None, "input": i})
+            self.view_list.append({"id": new_id, "name": i["name"], "shared": True, "team": None, "input": i,
+                                   **{k: x for k, x in i.items() if k.endswith("ilterData")}})
         else:
             raise AssertionError(name)
         return {"success": True}
@@ -141,6 +149,70 @@ def t_a_label_group_with_an_old_name_is_renamed():
     api.calls.clear()
     assert run(api, "setup", "--apply")[0] == 0 and api.calls == [("issueLabelUpdate", "bau")]
     assert ids["toil"] == lt.label_ids(api.issue)["bau/toil"]
+
+
+def under_the_old_group_name():
+    """A workspace set up before the group was renamed, with one view the model doesn't list."""
+    api = FakeLinear()
+    run(api, "setup", "--apply")
+    was = M["labels"]["bau"]["was"]
+    for label in api.issue:
+        if label["name"] == "bau":
+            label["name"] = was
+        elif label["parent"] and label["parent"]["name"] == "bau":
+            label["parent"] = {"name": was}
+    for v in api.view_list:
+        if "filterData" in v:
+            v["filterData"] = lw.rename_in_filter(v["filterData"], "bau", was)
+    api.calls.clear()
+    return api, was
+
+
+def filter_of(api, name):
+    return next(v for v in api.view_list if v["name"] == name)["filterData"]
+
+
+def t_renaming_a_group_carries_into_the_filters():
+    api, was = under_the_old_group_name()
+    mine = filter_of(api, "Unclassified issues")
+    mine["assignee"] = {"null": True}                            # somebody's own adjustment
+    mine["state"]["name"] = {"neq": was}                         # a state that shares the old name
+    code, out = run(api, "check")
+    assert code == 1 and out.count("looks for flow/ and not bau/") == 2, out
+    assert run(api, "setup", "--apply")[0] == 0
+    assert api.calls == [("issueLabelUpdate", "bau"), ("customViewUpdate", "Unclassified issues"),
+                         ("customViewUpdate", "Project and BAU at once")], api.calls
+    now = filter_of(api, "Unclassified issues")
+    assert now["labels"] == {"every": {"parent": {"name": {"neq": "bau"}}}}
+    assert now["assignee"] == {"null": True} and now["state"]["name"] == {"neq": was}
+
+
+def t_a_filter_left_behind_by_an_earlier_rename_is_corrected():
+    api, was = under_the_old_group_name()
+    next(l for l in api.issue if l["name"] == was)["name"] = "bau"
+    for label in api.issue:
+        if label["parent"] and label["parent"]["name"] == was:
+            label["parent"] = {"name": "bau"}
+    assert run(api, "setup", "--apply")[0] == 0
+    assert [n for n, _ in api.calls] == ["customViewUpdate"] * 2, api.calls
+
+
+def t_a_refused_rename_leaves_the_filters_alone():
+    api, was = under_the_old_group_name()
+    api.refuse = {"issueLabelUpdate": {"bau"}}
+    code, out = run(api, "setup", "--apply")
+    assert code == 1 and "Linear refused" in out and not api.calls, out
+    assert filter_of(api, "Unclassified issues")["labels"] == {"every": {"parent": {"name": {"neq": was}}}}
+
+
+def t_somebody_elses_view_is_reported_and_not_changed():
+    api, was = under_the_old_group_name()
+    theirs = {"and": [{"labels": {"some": {"parent": {"name": {"in": [was, "type"]}}}}}]}
+    api.view_list += [{"id": "a", "name": "Our BAU", "shared": True, "team": {"id": "x"}, "filterData": theirs},
+                      {"id": "b", "name": "Private", "shared": False, "team": None, "filterData": theirs}]
+    code, out = run(api, "setup", "--apply")
+    assert code == 1 and "Our BAU looks for flow/ and not bau/; edit it in Linear" in out and "Private" not in out, out
+    assert ("customViewUpdate", "Our BAU") not in api.calls
 
 
 def t_a_private_or_team_view_with_the_name_is_by_hand():

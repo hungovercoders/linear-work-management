@@ -55,7 +55,9 @@ Stacks
 
 You only need a few shared views in Linear.
 
-1. One view for each waiting state: Waiting in Planning, Waiting in Todo and Waiting in Review.
+1. One view for each waiting state: [Waiting in Planning]({{ view: Waiting in Planning }}),
+   [Waiting in Todo]({{ view: Waiting in Todo }}) and
+   [Waiting in Review]({{ view: Waiting in Review }}).
    `task workspace:setup` creates them with their filters. Then sort each oldest first and
    turn on **time in status** in the [display options](https://linear.app/docs/display-options).
    The top issue is your longest wait.

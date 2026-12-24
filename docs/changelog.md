@@ -8,6 +8,13 @@ doesn't move it.
 
 To propose the next change, [raise something](raise.md).
 
+## 0.6.1, December 2026 { #0-6-1 }
+
+`task workspace:setup` renamed the `flow/*` label group to `bau/*` but left the views looking
+for `flow/*`. Unclassified issues then listed every BAU issue, and Project and BAU at once was
+always empty. The command now corrects those filters too. If you ran an earlier version, run it
+again.
+
 ## 0.6.0, December 2026 { #0-6-0 }
 
 A BAU issue about a product now carries that product's label, so you can see which products
