@@ -44,7 +44,9 @@ For everyone
     run `task workspace:setup -- --apply`.
 
 A group in the file appears in the table above, and the doctor reports it if it goes missing from
-Linear. Nothing checks that people use it, because the [five rules](hard-rules.md) only look at
+Linear. When an agent [writes up or triages an issue](skills/index.md), it suggests a value if the
+issue makes one clear. Give the group a description in Linear, so the agent knows what it's for.
+Nothing checks that people use the group, because the [five rules](hard-rules.md) only look at
 the shared groups. Add one when you have a question it will answer, such as how much work each region
 gets. Every extra label is one more thing to fill in.
 

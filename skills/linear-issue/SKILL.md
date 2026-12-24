@@ -95,10 +95,18 @@ a project issue or a BAU issue. One or the other, never both.
   the priority are what make the team's Linear SLA rule match, so a BAU issue of a kind that
   carries an SLA (`incident`, `vulnerability`, `support`) with no priority goes unmeasured.
 
+2c. The organisation's own labels. A workspace may have label groups beyond `type/*`, `bau/*`,
+`spend/*` and `product/*`, such as `region/*`. Read which ones it has and what their descriptions
+say they're for.
+
+- Suggest a value where the request or the project makes it clear, and say what made it clear.
+- If a group seems to apply but you can't tell the value, name the group and leave it off.
+- Use only values that exist. Never invent one, and never hold up the issue for one of these.
+
 3. Propose the native fields. They go on the issue itself, never in the description: the
 **team** (an issue belongs to exactly one, even when its project spans several), the
 **status** (Backlog for a project issue, Triage for a BAU issue), the project *or* `bau/*`
-classification, the `type/*` (project issues) and the `product/*`. Suggest a
+classification, the `type/*` (project issues), the `product/*` and any of the organisation's own labels. Suggest a
 **priority** (Urgent → Low). Leave a project issue unassigned unless the person names
 someone, and leave a BAU issue's priority to whoever is on Triage duty unless it is urgent.
 

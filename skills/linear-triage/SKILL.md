@@ -45,6 +45,10 @@ If the item is about a product, propose its `product/*` label too, from the valu
 already has. If it's about none, or you can't tell which, say so and don't guess. A missing
 product never holds up the decision, and a new value is the duty person's to add.
 
+The workspace may have label groups of its own as well, such as `region/*`. Do the same with
+those: propose an existing value where the item makes it clear, and otherwise leave it off and
+say so.
+
 **3. Decide the outcome (one of five).**
 
 | Outcome | Do this |
@@ -76,7 +80,7 @@ has promised, because only the team knows.
 
 **6. Apply it.** The outcome and the priority are the duty person's call, so propose each one
 and apply it once they agree. That covers the state, team, project, `bau/*`, `type/*`
-or `product/*` labels, priority, the issue it duplicates and, where they agreed one, the SLA date. One decision per item, then
+or `product/*` labels, any of the organisation's own, priority, the issue it duplicates and, where they agreed one, the SLA date. One decision per item, then
 move on.
 
 ## No template
