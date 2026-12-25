@@ -51,7 +51,8 @@ so feedback arrives in its Triage like any other unplanned work.
 7. Give them the issue's link. Tell them the person on Triage duty decides what happens next,
    and that a change they want sooner can be a pull request.
 
-Without the Linear MCP, give them the matching form instead:
+Without the Linear MCP, or if the workspace has no Template team, give them the matching form
+instead:
 
 - A fault in the guide: `https://github.com/hungovercoders/linear-work-management/issues/new?template=1-wrong.yml`
 - A change of practice: `https://github.com/hungovercoders/linear-work-management/issues/new?template=2-practice.yml`

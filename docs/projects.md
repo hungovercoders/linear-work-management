@@ -34,6 +34,8 @@ A project can also be `Paused` (with a reason and a review date) or `Canceled`.
 If everything shipped and the number hasn't moved, the idea behind the project was wrong. Say
 so in the update. Then try something else under the same project, or cancel it and record
 what you learned. Don't mark it `Completed`.
+The [`linear-project`](skills/index.md) skill goes through this with you when a project looks
+finished.
 
 ## Starting out: just an idea { #discovery-phase-is-there-something-here-idea-scoping }
 

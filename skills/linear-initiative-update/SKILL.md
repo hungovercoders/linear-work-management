@@ -42,6 +42,8 @@ Key Result movement is that evidence.
    once they confirm. Post it as a status update on the initiative, with the health set in its
    own field.
 
+On a schedule, with nobody there to confirm, send the owner the draft and stop. Don't post it.
+
 ## The update template
 
 [`template.md`](template.md) beside this skill is the single source of truth for the update

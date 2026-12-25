@@ -40,6 +40,8 @@ with evidence, and the issue and cycle progress is that evidence.
 5. Show the lead the draft and the health you propose. Health is their claim, so post only once
    they confirm. Post it as a status update on the project, with the health set in its own field.
 
+On a schedule, with nobody there to confirm, send the lead the draft and stop. Don't post it.
+
 ## The update template
 
 [`template.md`](template.md) beside this skill is the single source of truth for the update

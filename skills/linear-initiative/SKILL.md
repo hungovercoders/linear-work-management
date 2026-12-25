@@ -71,11 +71,11 @@ Challenge each one:
 5. Timeframe. A target date. Often a quarter; some run a year or more. Set it now.
 6. **State.** `Proposed` if not yet agreed; `Planned` once leadership agrees and the owner, KRs
    and date are all set. (`Active` comes later, when work starts against the date.)
-7. **Create it in Linear.** Set the name (the outcome), owner/lead, status and target date as
-   the initiative's native Linear fields, never as text, and connect the `#initiative-updates`
+7. **Hand it over.** The owner creates the initiative. Tell them to set the name (the outcome),
+   owner, status and target date in Linear's own fields, and to connect the `#initiative-updates`
    Slack channel so updates post there. Put only the description body (why · Key Results · out
-   of scope · context) from [`template.md`](template.md) into the description. Hand the filled
-   body to the user to create the initiative.
+   of scope · context) from [`template.md`](template.md) into the description
+   you hand them.
 8. Link the projects. Once the owner says the initiative exists, list the projects it grew
    from and ask whether to link them. On yes, link each one to
    the initiative. Each continues as a delivery project under it, or closes once its discovery job is done.

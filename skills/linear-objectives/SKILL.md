@@ -1,6 +1,6 @@
 ---
 name: linear-objectives
-description: Help a team choose its objectives for the quarter and draft them as Linear initiatives: review the mission, look at eight areas with real numbers, pick three objectives, give each three Key Results that stretch, mark which are must-haves, and form a first hypothesis for each. Use at the start of a quarter, when a team is setting OKRs, or when its current objectives no longer fit.
+description: Help a team choose its objectives for the quarter and draft them as Linear initiatives: review the mission, look at eight areas with real numbers, pick three objectives, give each three Key Results that stretch, mark which are must-haves, and form a first hypothesis for each. At the end of the quarter, score each Key Result against its evidence and record what was learned. Use at the start or end of a quarter, when a team is setting or scoring OKRs, or when its current objectives no longer fit.
 linear_skill: true
 ---
 
@@ -9,7 +9,7 @@ linear_skill: true
 # linear-objectives
 
 Coach a team through choosing three objectives for the quarter, then draft each as an
-initiative the team leads. The team chooses. This skill asks the questions and writes up the
+initiative the team leads. At the end of the quarter, help the team score them. The team chooses. This skill asks the questions and writes up the
 answers.
 
 **Requires:** the **Linear MCP server** connected, to read the team's current projects.
@@ -34,7 +34,7 @@ Not for one initiative by itself, or one that leadership owns. Use `linear-initi
   each group reads theirs out, then the team agrees one list.
 - The projects that follow are spread across the team, so that everyone leads one.
 
-## Flow
+## Choosing them
 
 1. Mission. Ask for the team's mission and tenets. They rarely change. If the team has none,
    write them first, in a sentence or two.
@@ -56,6 +56,24 @@ Not for one initiative by itself, or one that leadership owns. Use `linear-initi
 7. Write them up. Fill [`template.md`](template.md) once for the quarter. Then fill
    `linear-initiative`'s template for each objective (why it matters, the Key Results, what's
    out of scope), for its owner to create in Linear with the team as lead team.
+
+## Scoring them at the end
+
+1. Read each objective's initiative, its Key Results and its last update.
+2. For each Key Result, ask for the final figure from the evidence it names. If nobody has one,
+   write "not known" and leave it unscored.
+3. Score it. A measured one scores how much of the distance from baseline to target it covered,
+   from 0 to 1, and about 0.7 is a success for a stretching target. A committed one is done or not
+   done. Use the target set at the start, even if the team now thinks it was wrong.
+4. Ask whether each hypothesis held. Work that shipped without moving its Key Result is worth
+   recording, because it changes what the team tries next.
+5. Ask what happens to each objective: stop, carry on with a new target, or try something else.
+   Carrying one over is a decision for the team, and never the default.
+6. Fill [`template-score.md`](template-score.md). Hand each owner their scores for the initiative's
+   final update, which `linear-initiative-update` drafts. The owner then marks the initiative
+   `Completed`.
+
+A score is for learning. Don't compare people by it.
 
 ## The objectives template
 

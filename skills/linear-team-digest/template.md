@@ -9,6 +9,9 @@
 - In flight: <what's moving, anything at risk>
 - Stalled: <no movement since last digest; why, or "none">
 
+**Key Results**: <the Key Result · from → to · latest figure, or "no figure">, one for each project
+in progress
+
 **Triage**: <arrived> arrived · <decided> decided · <waiting> waiting · <late> past their decision time
 
 - Routed: <n> into projects · <n> as BAU · <n> redirected · <n> merged · <n> declined

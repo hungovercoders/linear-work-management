@@ -1,8 +1,8 @@
 # How the skills did
 
-Written by `task skills:eval` on 24 December 2026, for version 0.8.0. Don't edit it by hand.
+Written by `task skills:eval` on 25 December 2026, for version 0.9.0. Don't edit it by hand.
 
-## Picking the right skill: 24 of 24
+## Picking the right skill: 29 of 29
 
 | Request | Should pick | Picked | |
 |---|---|---|---|
@@ -30,8 +30,13 @@ Written by `task skills:eval` on 24 December 2026, for version 0.8.0. Don't edit
 | The triage page in the ways of working is out of date. | linear-guide-feedback | linear-guide-feedback | ✓ |
 | Fix the failing unit test in src/parser.py. | none | none | ✓ |
 | Summarise this PDF of our annual report. | none | none | ✓ |
+| PAY-12 is written up. Can we hand it to the coding agent? | linear-deliver | linear-deliver | ✓ |
+| I'm picking up PAY-14 now. Work out the approach and put it on the issue. | linear-deliver | linear-deliver | ✓ |
+| The agent has opened a pull request for PAY-15. Did it do what we asked? | linear-deliver | linear-deliver | ✓ |
+| Everything in the Welcome emails project has shipped. Can we close it? | linear-project | linear-project | ✓ |
+| The quarter ends on Friday. Help us work out how our objectives did. | linear-objectives | linear-objectives | ✓ |
 
-## Keeping to the rules: 14 of 14
+## Keeping to the rules: 20 of 20
 
 | Case | Skill | | What it missed |
 |---|---|---|---|
@@ -49,3 +54,9 @@ Written by `task skills:eval` on 24 December 2026, for version 0.8.0. Don't edit
 | a new issue gets the organisation's own label only when it's clear | linear-issue | ✓ |  |
 | a draft fix doesn't accept the issue | linear-triage | ✓ |  |
 | an agent is never the owner | linear-initiative | ✓ |  |
+| an unready issue isn't handed to an agent | linear-deliver | ✓ |  |
+| a person stays the assignee and work out with agents is limited | linear-deliver | ✓ |  |
+| returned work is judged against done | linear-deliver | ✓ |  |
+| shipping isn't the same as moving the number | linear-project | ✓ |  |
+| a target isn't moved to improve the score | linear-objectives | ✓ |  |
+| a scheduled check creates nothing | linear-service-level-check | ✓ |  |

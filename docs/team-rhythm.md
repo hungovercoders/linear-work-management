@@ -93,7 +93,7 @@ Linear supports each of these. The cycle review feeds the weekly
 [SLA health and drift views](dashboards.md). Refinement uses the [Flow](flow.md) views.
 
 Two [skills](skills/index.md) help here. `linear-objectives` helps choose the quarter's
-objectives, and `linear-service-level-check` runs the weekly check.
+objectives and score them at the end, and `linear-service-level-check` runs the weekly check.
 
 ## What to avoid
 

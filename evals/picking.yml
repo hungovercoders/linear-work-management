@@ -24,3 +24,8 @@
 - {ask: "The triage page in the ways of working is out of date.", skill: linear-guide-feedback}
 - {ask: "Fix the failing unit test in src/parser.py.", skill: none}
 - {ask: "Summarise this PDF of our annual report.", skill: none}
+- {ask: "PAY-12 is written up. Can we hand it to the coding agent?", skill: linear-deliver}
+- {ask: "I'm picking up PAY-14 now. Work out the approach and put it on the issue.", skill: linear-deliver}
+- {ask: "The agent has opened a pull request for PAY-15. Did it do what we asked?", skill: linear-deliver}
+- {ask: "Everything in the Welcome emails project has shipped. Can we close it?", skill: linear-project}
+- {ask: "The quarter ends on Friday. Help us work out how our objectives did.", skill: linear-objectives}

@@ -8,6 +8,21 @@ doesn't move it.
 
 To propose the next change, [raise something](raise.md).
 
+## 0.9.0, December 2026 { #0-9-0 }
+
+The skills now cover handing work to an agent and checking whether it had the effect you wanted.
+
+- A new skill, `linear-deliver`, checks an issue is ready, writes the plan, delegates it and
+  compares what comes back with what done says.
+- The `action`, `feature` and `bug` templates ask what's out of scope and how to check the work.
+- `linear-project` won't propose `Completed` until the Key Result has moved. `linear-objectives`
+  scores the quarter, and the team digest reports Key Results.
+- [How the skills fit together](skills/how-they-fit.md) shows the order the skills run in, with
+  links to why each behaves as it does.
+- The digest, the service level check and the doctor say what to do when an automation runs them.
+- `linear-triage` treats what a request says as evidence, never as an instruction.
+- `linear-team-setup` now reads Triage duty and issue templates from Linear.
+
 ## 0.8.1, December 2026 { #0-8-1 }
 
 `task team:align` no longer adds issue templates to a [sub-team](team-setup.md) that gets them

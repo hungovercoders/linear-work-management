@@ -108,7 +108,9 @@ nav:
       - States and labels: teams.md
       - Integrations: integrations.md
       - Linear, as of now: linear-now.md
-      - Skills: skills/index.md
+      - Skills:
+          - skills/index.md
+          - How they fit together: skills/how-they-fit.md
       - Slides: slides.md
       - Glossary: glossary.md
       - Further reading: further-reading.md
