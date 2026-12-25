@@ -22,7 +22,7 @@ Most skills ship a single `template.md`. Where the artefact's shape differs by a
 native field, a skill ships one template per value instead: `linear-issue` has one per `type/*`
 (`template-action.md` is the default and base, then `feature` · `bug` · `analysis` · `spike`).
 Skills that produce a decision or a report in their own words carry no template at all:
-`linear-doctor`, `linear-triage`, `linear-team-setup` and `linear-stakeholder-deck` are
+`linear-deliver`, `linear-doctor`, `linear-triage`, `linear-team-setup` and `linear-stakeholder-deck` are
 `SKILL.md`-only.
 
 The generated catalogue at `docs/skills/index.md` is built from each `SKILL.md` by
@@ -72,11 +72,12 @@ The generated catalogue at `docs/skills/index.md` is built from each `SKILL.md` 
 | `linear-project` | A project description (what & how + KR delta) | [Projects](https://hungovercoders.github.io/linear-work-management/projects/) |
 | `linear-project-update` | The weekly `#project-updates` update | [Projects](https://hungovercoders.github.io/linear-work-management/projects/) |
 | `linear-issue` | An issue description (the problem and what done means) | [Issues](https://hungovercoders.github.io/linear-work-management/issues/) |
+| `linear-deliver` | An issue taken from ready to accepted: the plan, the hand-over and the check on what came back | [Working with agents](https://hungovercoders.github.io/linear-work-management/agents/) |
 | `linear-triage` | A routing decision per inbound issue (five outcomes) | [Triage and BAU](https://hungovercoders.github.io/linear-work-management/issues/triage/) |
 | `linear-team-digest` | The weekly team digest (cycle + triage roll-up) | [Updates](https://hungovercoders.github.io/linear-work-management/communications/) |
 | `linear-doctor` | A drift report — hard rules, taxonomy, stale updates | [The five rules](https://hungovercoders.github.io/linear-work-management/hard-rules/) |
 | `linear-team-setup` | A setup report: what a team has in place and what is missing | [Set up a team](https://hungovercoders.github.io/linear-work-management/team-setup/) |
-| `linear-objectives` | A quarter's three objectives and their Key Results | [Run a team](https://hungovercoders.github.io/linear-work-management/team-rhythm/) |
+| `linear-objectives` | A quarter's three objectives and their Key Results, and the scores at the end | [Run a team](https://hungovercoders.github.io/linear-work-management/team-rhythm/) |
 | `linear-service-level-check` | The weekly report of BAU against its SLAs | [Set up a team](https://hungovercoders.github.io/linear-work-management/team-setup/) |
 | `linear-stakeholder-deck` | A Marp slide deck of the live portfolio | [Updates](https://hungovercoders.github.io/linear-work-management/communications/) |
 | `linear-guide-feedback` | An issue about the guide, in the owning team's Triage | [Raise something](https://hungovercoders.github.io/linear-work-management/raise/) |

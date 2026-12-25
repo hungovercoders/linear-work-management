@@ -15,7 +15,10 @@
 <the user value it delivers>
 
 ## Acceptance criteria
-<what must be true for it to be accepted — not merely shipped>
+<what must be true for it to be accepted, not merely shipped, and how to check each>
+
+## Out of scope
+<what to leave alone or not change, or "nothing">
 
 ## Context
 <background, constraints, decisions — any notes needed that don't fit above>

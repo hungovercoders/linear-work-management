@@ -1,6 +1,6 @@
 ---
 name: linear-project
-description: Draft or refine a Linear project to the Ways of Working standard: a bounded piece of work that names the Key Result(s) it moves and by how much, has a single named lead, start + target-end dates, a priority, and spend and product labels. Coaches the KR-delta and produces the project description ready to create in Linear. Use when starting a new project, graduating one out of discovery, or tidying an existing one.
+description: Draft or refine a Linear project to the Ways of Working standard: a bounded piece of work that names the Key Result(s) it moves and by how much, has a single named lead, start + target-end dates, a priority, and spend and product labels. Coaches the KR-delta and produces the project description ready to create in Linear. Use when starting a new project, graduating one out of discovery, tidying an existing one, or deciding whether one is finished.
 linear_skill: true
 ---
 
@@ -50,13 +50,16 @@ checklist to run every time:
   or start a new one), stay in `Scoping` until one fits, or drop (`Canceled`).
 - **Delivery** (`Planned` / `In Progress` / `Launching`): fully committed; every rule applies.
 
-So the flow forks up front into the three ways a project shows up, rather than assuming
+- Finishing (`Launching` → `Completed`): the work has shipped, and the question is whether the
+  Key Result moved.
+
+So the flow forks up front into the four ways a project shows up, rather than assuming
 a create-from-scratch path.
 
 ## Flow
 
 1. Locate it. Ask two things, *new or existing?* and *which phase is it in, or entering?*,
-then take one of three routes.
+then take one of four routes.
 
 **Route A · a new idea (enters discovery).** Draft the project for `Idea` (or `Scoping`) with a
 single named lead and a description of the question it's exploring. Set nothing else: no KR, no
@@ -74,6 +77,19 @@ exists in discovery; this is a transition, not a creation. Decide its fate at th
 
 **Route C · a new delivery project (born committed).** The outcome is already known, so it skips
 discovery. Run the gate checklist straight away.
+
+**Route D · finish a project.** `Completed` means delivered *and* the Key Result moved. Shipping
+everything isn't enough.
+
+- Read the Key Result, its baseline and its target, and ask for the figure now and where it comes
+  from. For a committed Key Result, check its definition of done instead.
+- List any issue still open. The lead decides whether each is finished, moved or dropped.
+- It moved → propose `Completed`, with a last update that gives the figure and what was learned.
+- It's too soon to tell → leave it in `Launching`, and agree when to look again.
+- It didn't move → don't propose `Completed`. Either try something else under the same project, or
+  propose `Canceled` and record what was learned.
+
+Never adjust the baseline or the target to fit the result. Go to the final step.
 
 The gate checklist (Routes B & C, rules 2 · 4 · 5):
 

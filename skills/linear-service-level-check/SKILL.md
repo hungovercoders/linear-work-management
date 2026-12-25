@@ -44,6 +44,16 @@ team's channel, use `linear-team-digest`.
    team's time, say so plainly. That is the evidence for making the cause an objective next
    quarter.
 
+## On a schedule
+
+An automation can run this with nobody there to answer. Then:
+
+- Take the team from the automation's instructions or its scope. If neither names one, stop and
+  say so.
+- Write "not checked" against the measures Linear can't see.
+- List the BAU issues you would propose, and create none of them. A priority is a person's to set.
+- Post the report where the instructions say, and change nothing in Linear.
+
 ## The check template
 
 [`template.md`](template.md) beside this skill is the report. Keep it short: name what needs a

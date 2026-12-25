@@ -183,6 +183,9 @@ def lists_are_whole(m: dict) -> list[str]:
     listed, claude = (ROOT / "skills/README.md").read_text(encoding="utf-8"), (ROOT / "CLAUDE.md").read_text(encoding="utf-8")
     out = [f"skills/README.md: the table doesn't list {p.parent.name}"
            for p in sorted((ROOT / "skills").glob("*/SKILL.md")) if f"| `{p.parent.name}` |" not in listed]
+    fit = (ROOT / "docs/skills/how-they-fit.md").read_text(encoding="utf-8")
+    out += [f"docs/skills/how-they-fit.md: doesn't explain {p.parent.name}"
+            for p in sorted((ROOT / "skills").glob("*/SKILL.md")) if f"\n`{p.parent.name}`\n" not in fit]
     tasks = yaml.safe_load((ROOT / "Taskfile.yml").read_text(encoding="utf-8"))["tasks"]
     return out + [f"CLAUDE.md: the task list doesn't name `task {task}`" for task in tasks
                   if not re.search(rf"^task {re.escape(task)}\s", claude, re.M)]

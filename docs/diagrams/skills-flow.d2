@@ -1,0 +1,42 @@
+# How the skills follow one another, and what each leaves for the next. Shown on the How the
+# skills fit together page (see `task diagrams`).
+...@shared/classes
+
+direction: down
+
+quarter: "Each quarter: choose what matters" {
+  class: band
+  label.near: top-left
+  objectives: "linear-objectives\nthree objectives" {class: key}
+  initiative: "linear-initiative\nwhy, and the Key Results" {class: key}
+  objectives -> initiative: "one each" {class: to-planned}
+}
+
+work: "As work comes up: shape it, then build it" {
+  class: band
+  label.near: top-right
+  project: "linear-project\nwhich Key Result, by how much" {class: planned}
+  issue: "linear-issue\nthe brief, split into releases" {class: planned}
+  triage: "linear-triage\none of five outcomes" {class: bau}
+  deliver: "linear-deliver\nready, plan, hand over, check" {class: done}
+  project -> issue: "parent issues" {class: to-planned}
+  issue -> deliver: "ready to start" {class: to-planned}
+  triage -> issue: "accepted into\na project" {class: to-quiet}
+  triage -> deliver: "accepted as BAU" {class: to-bau}
+}
+
+report: "Every week and month: say what moved" {
+  class: band
+  label.near: bottom-left
+  pupdate: "linear-project-update\nweekly" {class: planned}
+  digest: "linear-team-digest\nweekly" {class: planned}
+  sla: "linear-service-level-check\nweekly" {class: bau}
+  iupdate: "linear-initiative-update\nmonthly" {class: key}
+  pupdate -> iupdate: "feeds" {class: to-planned}
+  pupdate -> digest: "feeds" {class: to-planned}
+}
+
+quarter.initiative -> work.project: "the Key Result to move" {class: to-planned}
+work.deliver -> report.pupdate: "what shipped" {class: to-done}
+work.deliver -> report.sla: "BAU closed" {class: to-bau}
+report.iupdate -> quarter.objectives: "scored at the\nend of the quarter" {class: to-done}

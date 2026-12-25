@@ -8,7 +8,8 @@ lives in `docs/` and is the product; the notes here are about *building* it.
 Everything humans, agents and CI run goes through [Task](https://taskfile.dev), so versions and
 commands stay identical across contexts. Prefer a Taskfile target over an ad-hoc command.
 CI runs `task ci` and nothing else, so a check added there runs everywhere. `task model:check`
-fails if a task is missing from the list below, or a skill from `skills/README.md`.
+fails if a task is missing from the list below, or a skill from `skills/README.md` or
+`docs/skills/how-they-fit.md`.
 
 ```bash
 task setup         # create the virtualenv and install the tooling (other tasks run it for you)

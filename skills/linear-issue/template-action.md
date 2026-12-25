@@ -16,7 +16,10 @@
 <why it's needed / why now>
 
 ## When is it done?
-<how we'll know it's finished — not merely shipped>
+<how we'll know it's finished, not merely shipped, and how to check>
+
+## Out of scope
+<what to leave alone or not change, or "nothing">
 
 ## Context
 <background, constraints, decisions, caveats — any notes needed that don't fit above>

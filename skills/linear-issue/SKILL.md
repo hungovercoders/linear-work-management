@@ -30,7 +30,8 @@ and create the issue. It creates the issue only once the person has seen the dra
   `feature`, `bug`, `analysis` (a data question or report) or `spike` when it's specifically that.
 - A priority, Urgent → Low, so it orders against the others.
 - `product/*` copied from the project, unchanged. A BAU issue gets one if it's about a product.
-- A body that reads as a prompt: the problem and what "done" means, enough to act on. The plan
+- A body that reads as a prompt: the problem, what "done" means and what's out of scope, enough
+  for a person or an agent to act on. The plan
   for *how* is added at pickup, not now.
 
 ## Parent and sub-issues
@@ -40,7 +41,7 @@ released by itself. The parent holds the brief, the project and the `type/*` or 
 Each sub-issue is one branch and one release, and takes its project from the parent.
 
 - Capture the parent first. The split happens while the parent is in Planning, so offer it
-  then, and propose the sub-issues for the person to confirm. The parent moves to In
+  then, and propose the sub-issues. Create them once the person agrees. The parent moves to In
   Progress when its first sub-issue starts, and nobody picks the parent up.
 - Give each sub-issue a title that names what ships, and a line on how to tell it worked.
 - A task that is one release needs no sub-issues.
@@ -115,7 +116,7 @@ someone, and leave a BAU issue's priority to whoever is on Triage duty unless it
 Create the issue once they agree.
 
 That's capture, so stop here. The issue is down and classified. Two things happen *later*,
-not in this skill:
+and `linear-deliver` covers both:
 
 - Work it up: when the team commits, the issue moves **Backlog → Planning** for requirements,
   refinement and sizing, then to Todo once accepted as ready (the readiness gate). Nothing
@@ -131,9 +132,9 @@ body** at capture. Pick the one matching the type:
 
 | `type/*` | Template | Body |
 |---|---|---|
-| `action` (default/base) | [`template-action.md`](template-action.md) | What needs doing? / Why? / When is it done? / Context / Plan |
-| `feature` | [`template-feature.md`](template-feature.md) | What needs doing? / Why (user value) / Acceptance criteria / Context / Plan |
-| `bug` | [`template-bug.md`](template-bug.md) | What's broken? / Steps to reproduce / Expected vs actual / Impact / Context / Plan |
+| `action` (default/base) | [`template-action.md`](template-action.md) | What needs doing? / Why? / When is it done? / Out of scope / Context / Plan |
+| `feature` | [`template-feature.md`](template-feature.md) | What needs doing? / Why (user value) / Acceptance criteria / Out of scope / Context / Plan |
+| `bug` | [`template-bug.md`](template-bug.md) | What's broken? / Steps to reproduce / Expected vs actual / Impact / Out of scope / Context / Plan |
 | `analysis` | [`template-analysis.md`](template-analysis.md) | The question / Why it's needed / When it's answered / Context / Plan |
 | `spike` | [`template-spike.md`](template-spike.md) | The question / Why (what it unblocks) / Time box / Notes / Plan |
 

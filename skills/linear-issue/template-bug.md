@@ -20,6 +20,9 @@
 ## Impact
 <who or what it affects, and how badly — this is the "why now">
 
+## Out of scope
+<what to leave alone or not change, or "nothing">
+
 ## Context
 <environment, recent changes, related reports — any notes that don't fit above>
 

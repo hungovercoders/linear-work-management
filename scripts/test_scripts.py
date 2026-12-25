@@ -281,6 +281,7 @@ BREAKS = [                                                # check, file, what it
     ("whats_fixed", "docs/whats-fixed.md", "Cycle length", "Sprints"),
     ("lists_are_whole", "CLAUDE.md", "task slides  ", "task slide  "),
     ("lists_are_whole", "skills/README.md", "| `linear-doctor` |", "| the doctor |"),
+    ("lists_are_whole", "docs/skills/how-they-fit.md", "\n`linear-doctor`\n", "\nThe doctor\n"),
     ("shared_views", "docs/dashboards.md", "[SLA health](", "[Deadlines]("),
     ("dates_and_version", "docs/linear-now.md", "last checked on\n", "last checked before\n1 January 2020 and not on\n"),
     ("no_tool_names", "skills/linear-issue/SKILL.md", "# linear-issue\n", "# linear-issue\n\nCall `save_issue`.\n"),

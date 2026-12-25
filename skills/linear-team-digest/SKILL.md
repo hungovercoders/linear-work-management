@@ -22,6 +22,9 @@ service levels that slipped, use `linear-service-level-check`. The digest only c
 
 - The current cycle and its issues, for this team only: issues Done
   this week, In Progress or In Review, and anything stalled (no state change since last digest).
+- Key Results: for each project the team leads that is In Progress or Launching, the Key Result it
+  moves and the latest figure, from the project's last update. If the update gives no figure, say
+  "no figure". Don't work one out from the issues.
 - Triage activity: issues that arrived in Triage this week, how they were routed (accepted into a
   project, accepted as BAU, redirected, merged, declined), and what's still waiting, with the
   oldest item's age. Count those past their decision time, in working days: at once for an
@@ -44,6 +47,15 @@ service levels that slipped, use `linear-service-level-check`. The digest only c
    items worth a sentence, with counts for the rest.
 4. Hand it over to post to the team's channel. Team digests aren't a native Linear update type,
    so there's no connected-channel automation; the human posts it, or a scheduled agent does.
+
+## On a schedule
+
+An automation can run this with nobody there to answer. Then:
+
+- Take the team from the automation's instructions or its scope. If neither names one, stop and
+  say so.
+- Read only. Post the digest where the instructions say, and change nothing in Linear.
+- List anything you couldn't read at the end, and never fill a gap with a guess.
 
 ## Related
 

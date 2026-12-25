@@ -23,10 +23,9 @@ task team:align -- PAY --apply                       # bring an existing team in
 **Requires:** the **Linear MCP server** connected, to read the team, its states, labels and
 cycles.
 
-> Some of the setup lives in Linear's settings. SLA rules and the Slack asks channel can't be
-> read through the MCP, and issue templates and Triage responsibility only through some versions
-> of it. Read what you can. Ask the owner about those
-> and record their answers as stated, not as verified.
+> Read what you can and ask the owner about the rest. SLA rules, the Slack asks channel and a few
+> team settings can't be read through the MCP. Record those answers as stated, not as verified. An
+> older or restricted connection may offer less, so ask about anything else it can't reach.
 
 ## What good looks like
 
@@ -45,18 +44,20 @@ cycles.
      renamed shared state is a finding.
    - The four label groups exist with their values: `type/*`, `bau/*`,
      `spend/*`, `product/*`.
+   - Triage is on, and somebody is on Triage responsibility now.
+   - An issue template exists for each kind of BAU, and sets its `bau/*` label. A sub-team is given
+     its parent's templates.
    - Cycles are on, and their length is steady.
    - The team leads an initiative for each of this quarter's objectives, each with an owner, Key
      Results and a target date.
 3. Ask the owner about what Linear doesn't expose:
-   - Is Triage on, with Triage responsibility assigned to a named person?
+   - Must an issue have a priority before it leaves Triage (a team setting)?
    - Do parent issues close when their last sub-issue is done (a team setting)?
    - Is the team's asks channel connected in Slack, with templates switched on?
    - Is there an SLA rule for each kind of BAU the team handles? At least `bau/incident`,
      `bau/support`, and `bau/vulnerability` by priority (Urgent 7 days, High 30, Medium 90). Do
      those rules come before every rule Linear made itself? Only the first match applies, and
      Linear's own remove the SLA from a Medium or Low priority.
-   - Is there an issue template for each kind, setting its `bau/*` label and a priority?
    - Does each person have one home team, and does each lead a project?
    - Where does the team see its objectives every day?
 4. Report using the headings below. Put what to do next first.

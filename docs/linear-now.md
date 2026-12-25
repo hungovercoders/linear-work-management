@@ -69,7 +69,8 @@ are its owner's to decide, so the skills draft the description and the owner cre
 
 The skills work through [Linear's MCP server](https://linear.app/docs/mcp). When last checked it
 could read and change issues, projects, initiatives, their updates, labels, views, templates and
-cycles. It can't read SLA rules, so that check is in `task doctor`. An older or restricted connection may offer less. A skill that needs something
+cycles. It could read who is on Triage duty. It can't read SLA rules or some team settings, so
+those checks are in `task doctor`. An older or restricted connection may offer less. A skill that needs something
 it can't reach asks you for it.
 
 For an agent that should only report, connect it to `https://mcp.linear.app/mcp/readonly`. It

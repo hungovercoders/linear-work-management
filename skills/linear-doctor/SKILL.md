@@ -56,16 +56,17 @@ Plus the operational layer:
 
 ## Known limitations (say them, don't skip silently)
 
-- Initiatives: check whether your Linear MCP can read initiatives. If it can, check rule 1 and the initiative side of rules 4 and 5. If it
-  can't, say in the report that they weren't checked and that `task doctor` covers them.
+- Initiatives: read them and check rule 1 and the initiative side of rules 4 and 5. An older or
+  restricted connection may not reach them. Then say in the report that they weren't checked and
+  that `task doctor` covers them.
 - Triage-state exemption: issues sitting in **Triage** are in-flight and awaiting a decision,
   not rule-3 violations. Distinguish them from the truly unclassified.
 - Pre-model workspaces: if the taxonomy groups don't exist yet, report *that* (rule 3 is
   unsatisfiable until they do) instead of listing every issue.
 - Slack connections aren't API-visible, so note them as unverified.
 - Team setup: the headless script and `task team:check` check each team against the template
-  team (Triage, cycles, parents closing with their last sub-issue, the BAU templates, SLA
-  rules). This skill can't read those settings, so say so.
+  team. `linear-team-setup` checks one team by reading what it can and asking about the rest. This
+  skill doesn't check setup, so say so.
 - Languishing is a proxy: Linear stores no entered-state timestamp outside per-issue history,
   so the check reads last activity instead. Any touch resets it, meaning it understates the
   true wait and every finding is real. It also matches the shared state *names*, which is safe
@@ -82,6 +83,15 @@ Plus the operational layer:
 3. Apply the checks above to the slice.
 4. Report each finding with a direct link to the offending entity, grouped by rule, and state
    what this run could *not* check. Don't mutate anything.
+
+## On a schedule
+
+An automation can run this with nobody there to answer. Then:
+
+- Take the slice from the automation's instructions or its scope. If neither names one, stop and
+  say so. Never widen it to the whole workspace.
+- Post the report where the instructions say, and change nothing in Linear.
+- If nothing is wrong, say what was checked in one line.
 
 ## Related
 
