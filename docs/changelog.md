@@ -10,21 +10,21 @@ To propose the next change, [raise something](raise.md).
 
 ## 0.9.1, December 2026 { #0-9-1 }
 
-The skills are published in Linear. `task linear:skills -- --check` compares what they say, so it no
-longer reports the Markdown that Linear rewrites when it stores a skill. A label such as `type/*`
-in a skill's summary keeps its asterisk there too.
+The skills are now in Linear too. Linear rewrites some Markdown when it stores a skill, and
+`task linear:skills -- --check` no longer reports that as a change. A label such as `type/*` keeps
+its asterisk in a skill's summary.
 
 ## 0.9.0, December 2026 { #0-9-0 }
 
-The skills now cover handing work to an agent and checking whether it had the effect you wanted.
+The skills now help you hand work to an agent, and check whether the work moved a Key Result.
 
 - A new skill, `linear-deliver`, checks an issue is ready, writes the plan, delegates it and
-  compares what comes back with what done says.
+  checks what comes back against the issue.
 - The `action`, `feature` and `bug` templates ask what's out of scope and how to check the work.
 - `linear-project` won't propose `Completed` until the Key Result has moved. `linear-objectives`
   scores the quarter, and the team digest reports Key Results.
-- [How the skills fit together](skills/how-they-fit.md) shows the order the skills run in, with
-  links to why each behaves as it does.
+- [How the skills fit together](skills/how-they-fit.md) shows the order the skills run in, and
+  links to the reasons for their rules.
 - The digest, the service level check and the doctor say what to do when an automation runs them.
 - `linear-triage` treats what a request says as evidence, never as an instruction.
 - `linear-team-setup` now reads Triage duty and issue templates from Linear.

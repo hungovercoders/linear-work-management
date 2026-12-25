@@ -76,8 +76,8 @@ a default, so change it if your reviews are quick.
 4. Leave a comment saying what was done and what wasn't. A person reviews it. Merging moves
    it to Done, and the parent closes with its last sub-issue.
 
-The [`linear-deliver`](skills/index.md) skill takes an issue through these steps. It also checks
-the issue is ready, and compares what came back with what done says.
+The [`linear-deliver`](skills/index.md) skill takes an issue through these steps. It checks the
+issue is ready first, and at the end checks the work against what the issue asked for.
 
 ## Linear's own agents { #linears-own-agents }
 
