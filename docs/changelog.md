@@ -8,6 +8,12 @@ doesn't move it.
 
 To propose the next change, [raise something](raise.md).
 
+## 0.9.1, December 2026 { #0-9-1 }
+
+The skills are published in Linear. `task linear:skills -- --check` compares what they say, so it no
+longer reports the Markdown that Linear rewrites when it stores a skill. A label such as `type/*`
+in a skill's summary keeps its asterisk there too.
+
 ## 0.9.0, December 2026 { #0-9-0 }
 
 The skills now cover handing work to an agent and checking whether it had the effect you wanted.

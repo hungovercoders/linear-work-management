@@ -164,6 +164,16 @@ def t_the_skills_check_reports_drift():
     assert code == 1 and "not published" in out and not api.wrote
 
 
+def t_the_skills_check_ignores_linears_own_markdown():
+    ours = "_Set bau/\\* and type/\\*._\n\n- One `bau/*`\n\n| A | B |\n|---|---|\n| ~1 | [x](https://e.org/) |\n"
+    theirs = "*Set bau/\\* and type/\\*.*\n\n* One `bau/*`\n\n| A | B |\n| -- | -- |\n| \\~1 | [x](<https://e.org/>) |"
+    assert sync.plain(ours) == sync.plain(theirs)
+    assert sync.plain(ours) != sync.plain(theirs.replace("One", "Two"))
+    assert sync.plain(ours) != sync.plain(theirs.replace("type/\\*", "type/")), "a lost label asterisk is a change"
+    body = sync.build_body(sync.parse_skill(sync.SKILLS_DIR / "linear-issue/SKILL.md"))
+    assert r"type/\*" in body.splitlines()[0]
+
+
 # ---- The stakeholder deck ---------------------------------------------------------------
 
 def t_the_deck_reads_every_project():
