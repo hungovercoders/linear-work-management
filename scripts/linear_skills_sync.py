@@ -84,7 +84,8 @@ def build_body(skill: dict) -> str:
     body = TEMPLATE_LINK.sub(r"\1", body)             # drop links to files Linear can't see
     body = body.strip()
 
-    parts = [f"_{skill['description']}_", "", body]
+    summary = skill["description"].replace("*", r"\*")   # or Linear reads two labels like bau/* as italics
+    parts = [f"_{summary}_", "", body]
 
     templates = sorted(skill["dir"].glob("template*.md"))
     for tpl in templates:
@@ -189,12 +190,26 @@ def main(argv: list[str] | None = None, api: linear_api.Client | None = None, ma
     return 0
 
 
+def plain(body: str) -> str:
+    """A body without the Markdown that Linear rewrites when it stores one.
+
+    Linear swaps bullet and italic marks, escapes characters, re-spaces tables and wraps links in
+    angle brackets. The `*` in a label such as `bau/*` stays, because losing one changes the text.
+    """
+    text = body.replace("\\", "")
+    text = re.sub(r"^\s*\|[\s|:-]+\|\s*$", "", text, flags=re.M)      # the rule under a table's heading
+    text = re.sub(r"\]\(<([^>]*)>\)", r"](\1)", text)
+    text = re.sub(r"(?<!/)\*|_", "", text)
+    text = re.sub(r"^\s*- ", "", text, flags=re.M)
+    return " ".join(text.split())
+
+
 def check(opted: list[dict], live: dict[str, dict]) -> int:
     drift = []
     for s in opted:
         if s["name"] not in live:
             drift.append(f"  ✗ {s['name']}: not published to Linear yet")
-        elif build_body(s).strip() != (live[s["name"]].get("body") or "").strip():
+        elif plain(build_body(s)) != plain(live[s["name"]].get("body") or ""):
             drift.append(f"  ✗ {s['name']}: Linear body differs from repo (run `task linear:skills`)")
     if drift:
         print("Drift:")

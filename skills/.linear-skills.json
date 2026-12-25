@@ -1,6 +1,50 @@
 {
+  "linear-deliver": {
+    "id": "fe288058-24b5-4eac-b413-733f3ac4f9f9",
+    "slugId": "1154dd64168e"
+  },
+  "linear-doctor": {
+    "id": "1c6ffa96-6aab-4ecf-a5c5-e9cba90c5f99",
+    "slugId": "693307090ec7"
+  },
   "linear-initiative": {
     "id": "4b232c0a-10d0-44a4-bc78-ca1c246566dd",
     "slugId": "ab6a68ebce90"
+  },
+  "linear-initiative-update": {
+    "id": "697e4eb5-659b-46f1-a7aa-874872c6e4d1",
+    "slugId": "0262912cb804"
+  },
+  "linear-issue": {
+    "id": "3607ef00-c320-470d-be89-2e3e866dd986",
+    "slugId": "4b00b708bf4a"
+  },
+  "linear-objectives": {
+    "id": "d65d1d86-403d-4b0e-8a80-9f35b3e4183b",
+    "slugId": "3d3e8f689e16"
+  },
+  "linear-project": {
+    "id": "2d986a44-f922-4c69-ab6c-088c8c85006b",
+    "slugId": "f7e2797d0607"
+  },
+  "linear-project-update": {
+    "id": "bfde7784-5e57-4555-916b-2a48ce92645c",
+    "slugId": "b10e2b094b9c"
+  },
+  "linear-service-level-check": {
+    "id": "2f9b6727-85e3-4ecf-b9ef-6a38bd1c68c3",
+    "slugId": "26551c0fcacc"
+  },
+  "linear-team-digest": {
+    "id": "fe7c45ab-1a75-4d32-83c4-be5b282f5b14",
+    "slugId": "9a090418c643"
+  },
+  "linear-team-setup": {
+    "id": "23b9b3da-493b-4b97-8679-041994ed0fe6",
+    "slugId": "96005d8ac515"
+  },
+  "linear-triage": {
+    "id": "cfc57cc0-4802-4ba2-af26-d6371ce53ba4",
+    "slugId": "b7de0ae38a53"
   }
 }
