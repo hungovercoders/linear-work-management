@@ -5,7 +5,7 @@ an issue, working through the Triage inbox, posting an update. Ask for one by na
 example "run linear-doctor on my team".
 
 [How the skills fit together](how-they-fit.md) shows the order they run in, who decides at
-each step and why each behaves as it does.
+each step, and the reasons for their rules.
 
 Install them as a Claude Code plugin:
 
